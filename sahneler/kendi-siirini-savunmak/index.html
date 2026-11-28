@@ -182,10 +182,12 @@
   #stage { position: relative; flex: 1 1 auto; min-height: 200px; }
   #cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .sahne-panel { position: static; flex: none; margin: 0 auto 12px; width: min(720px, calc(100% - 24px)); box-sizing: border-box;
-    background: color-mix(in srgb, var(--surface-1) 88%, transparent); border: 1px solid var(--border); border-radius: 18px; padding: 12px 16px 14px;
+    --kart: 1;
+    background: color-mix(in srgb, var(--surface-1) calc(var(--kart) * 88%), transparent); border: 1px solid color-mix(in srgb, var(--border) calc(var(--kart) * 100%), transparent); border-radius: 18px; padding: 12px 16px 14px;
     display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
   #quote { font-family: "Fraunces Dost", Georgia, serif; font-style: italic; font-size: clamp(18px, 2.3vw, 26px); line-height: 1.35; margin: 0; max-width: 34em; min-height: 1.35em; }
   #cite { font-size: 13px; line-height: 1.4; color: var(--text-muted); margin: 0; max-width: 44em; }
+  .sahne-ipucu { margin: 0; font-size: 13px; line-height: 1.4; color: var(--text-secondary); max-width: 44em; }
   .sahne-kontrol { display: flex; align-items: center; gap: 12px; margin-top: 6px; flex-wrap: wrap; justify-content: center; }
   .sahne-kontrol label { font-size: 13px; color: var(--text-secondary); }
   .sahne-kontrol input[type=range] { width: min(200px, 42vw); min-height: 44px; accent-color: var(--accent-interactive); }
@@ -204,13 +206,38 @@
   /* Panel sahnenin üstünde (yarı saydam) yalnız tuval yeterince yüksekse durur; aksi hâlde nesnelerin tabanını örterdi: o zaman tuvalin altında akar. */
   @media (min-width: 641px) and (min-height: 900px) {
     .sahne-panel { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); margin: 0; }
+    main.sahne .sahne-panel { --kart: 1; }
+  }
+  /* Telefon, dikey (2026-11-28, mobil tarama S2/S4): kontroller (ipucu, sürgü, "Baştan") tuvalin hemen altında ve alt çubuğun üstünde, ilk ekranda; söz ve künye onların altında akar.
+     Ana alan, sabit alt çubuğun (57 px + güvenli alan) payını düşerek görünür alana sığar; tuval en az 200 px, görünür yüksekliğin %36'sı kadar. */
+  @media (max-width: 640px) and (orientation: portrait) {
+    main.sahne { min-height: calc(100svh - var(--mini-ust-h, 53px) - 57px - env(safe-area-inset-bottom, 0px)); }
+    .sahne-alan { min-height: 0; }
+    #stage { min-height: clamp(200px, 36svh, 340px); }
+    .sahne-ipucu { order: -2; }
+    .sahne-kontrol { order: -1; margin-top: 0; }
+  }
+  /* Telefon, yatay (S1): gezinme ile dil düğmeleri tek satırda; tuval görünür yüksekliği doldurur, panel (kontroller önce) yanında durur;
+     alt çubuk bu sayfalarda sabit durmaz (sayfa sonunda akar), yoksa 342 px'lik ekranın beşte birini yerdi. */
+  @media (orientation: landscape) and (max-height: 500px) {
+    body:has(main.sahne) { padding-bottom: 0; }
+    body:has(main.sahne) .mini-kabuk { position: static; }
+    body:has(main.sahne) .mini-ust { position: sticky; }   /* ortak yatay kuralı (üst çubuk static) sahnede uygulanmaz: tuval yüksekliği --mini-ust-h'ye (yalnız sticky iken yazılır) bağlı */
+    main.sahne { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "nav ust" "alan alan"; align-content: start; min-height: 0; }
+    main.sahne .ust { grid-area: ust; padding: 0 12px 0 0; }
+    main.sahne .sahne-nav { grid-area: nav; }
+    main.sahne .sahne-alan { grid-area: alan; flex-direction: row; align-items: flex-start; gap: 12px; min-height: 0; }
+    #stage { flex: 1 1 auto; min-width: 0; height: calc(100svh - var(--mini-ust-h, 53px) - 48px); min-height: 200px; }
+    .sahne-panel { flex: 0 0 min(340px, 42vw); width: auto; margin: 4px 12px 12px 0; }
+    .sahne-ipucu { order: -2; }
+    .sahne-kontrol { order: -1; margin-top: 0; }
   }
   @media print { .sahne-nav { display: none; } #cv { display: none; } .sahne-panel { position: static; transform: none; opacity: 1 !important; } #quote, #cite { opacity: 1 !important; } }
   :root { --sahne-gold-rim: #d99a12; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sahne-gold-rim: #ffc233; } }
   :root[data-theme="dark"] { --sahne-gold-rim: #ffc233; }
 
-  #stage { display: flex; align-items: center; justify-content: center; padding: 16px clamp(16px, 4vw, 40px); touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+  #stage { display: flex; align-items: center; justify-content: center; padding: 16px clamp(16px, 4vw, 40px); touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
   #stage.tutuyor { cursor: grabbing; }
   #cite { color: var(--text-secondary); }
   .dizi { position: relative; width: min(920px, 100%); padding: .2em 0; border-radius: 10px; outline: none; font-family: "Fraunces Dost", Georgia, serif; font-weight: 400; font-size: clamp(22px, 2.9vw + 8px, 40px); line-height: 1.3; letter-spacing: .004em; text-align: center; }
@@ -259,6 +286,7 @@
     </div>
     <div class="sahne-panel">
       <p id="cite">Tercümânü&#x27;l-Eşvâk, Önsöz&#x27;deki şiir, 12. beyit (Mahmut Kanık çevirisi; sayfa numarası bilinmiyor)</p>
+      <p class="sahne-ipucu">Parmağınızı yazının üzerinde yatay sürtün.</p>
       <div class="sahne-kontrol">
         <button id="replay" type="button">Baştan</button>
       </div>
