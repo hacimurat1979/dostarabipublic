@@ -178,6 +178,14 @@
 
   main.sahneler { max-width: 720px; margin: 0 auto; padding: 8px 16px 40px; }
   main.sahneler .ust { margin: 0 0 12px; padding: 4px 0; }
+  .g03-satir h1 { margin: 0; }
+  @media (max-width: 540px) {   /* P3: dil bağlantıları başlık satırına; sayfanın kendi dil satırı çubuk varken gizlenir */
+    html.mini-ust-var .g03-satir { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    html.mini-ust-var .g03-satir .nav-diller-ic { display: inline-flex; gap: 4px; }
+    html.mini-ust-var .g03-satir .nav-diller-ic a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; box-sizing: border-box; border: 1px solid var(--gridline); border-radius: 999px; color: var(--text-secondary); text-decoration: none; }
+    html.mini-ust-var .g03-satir .nav-diller-ic a[aria-current] { border-color: var(--accent-interactive); color: var(--text-primary); }
+    html.mini-ust-var main.sahneler > .ust { display: none; }
+  }
   ul.sahne-liste { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   ul.sahne-liste li { margin: 0; }
   ul.sahne-liste a { display: block; min-height: 44px; box-sizing: border-box; padding: 12px 16px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; color: var(--text-primary); text-decoration: none; }
@@ -202,7 +210,7 @@
       <a href="/sahneler/pt/" lang="pt-BR" hreflang="pt-BR" aria-current="page">PT</a>
     </nav>
   </div>
-  <h1>Cenas</h1>
+  <div class="g03-satir"><h1>Cenas</h1><span class="nav-diller-ic" role="group" aria-label="Dil / Language / Idioma"><a href="/sahneler/" lang="tr" hreflang="tr">TR</a><a href="/sahneler/en/" lang="en" hreflang="en">EN</a><a href="/sahneler/pt/" lang="pt-BR" hreflang="pt-BR" aria-current="page">PT</a></span></div>
   <ul class="sahne-liste" aria-label="Lista de cenas">
       <li><a href="/sahneler/pt/kandil/"><span class="ad">A Lamparina</span><span class="sahne-kunye">Futūḥāt al-Makkiyya, vol. 2, Vigésima quinta seção, p. 341 (tradução a partir do turco de Demirli)</span><span class="sahne-rozet" data-etkilesim="surgu">Com controle</span></a></li>
       <li><a href="/sahneler/pt/perde-zinciri/"><span class="ad">A Cadeia de Véus</span><span class="sahne-kunye">Futūḥāt al-Makkiyya, vol. 2, Vigésima quarta seção, pp. 288–289 (tradução a partir do turco de Demirli; um cabeçalho impresso de página cai no meio da frase e foi omitido)</span><span class="sahne-rozet" data-etkilesim="dokun">Por toque</span></a></li>

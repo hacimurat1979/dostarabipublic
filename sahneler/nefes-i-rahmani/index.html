@@ -200,9 +200,21 @@
   .sahne-nav a:hover { color: var(--text-primary); background: var(--surface-1); }
   .sahne-nav a:focus-visible { outline: 2px solid var(--accent-interactive); outline-offset: 2px; color: var(--text-primary); }
   .sahne-nav .nav-dizin { margin: 0 auto; }
+  /* P3 (2026-11-30): konum çubuğunda (assets/mini-ust.js) "Sahneler" kırıntısı kurulunca "Sahneler'e dön" aynı yere giden ikinci bağlantıdır: gizlenir.
+     Betik yoksa (çubuk kurulmaz) bağlantı yerinde kalır. */
+  body:has(.konum__bag[href*="/sahneler/"]) .sahne-nav .nav-dizin { display: none; }
+  .sahne-nav .nav-diller-ic, .g03-satir .nav-diller-ic { display: none; }
   .sahne-nav .ok { font-size: 18px; line-height: 1; }
   .sahne-nav .nav-once .ok { margin-right: 6px; } .sahne-nav .nav-sonra .ok { margin-left: 6px; }
   @media (max-width: 480px) { .sahne-nav { padding: 0 4px; } .sahne-nav a { padding: 0 10px; font-size: 13px; } }
+  /* P3: telefonda (≤540 px) dil bağlantıları ayrı bir bant yerine Önceki/Sonraki arasındaki yuvaya girer; sayfanın kendi dil satırı (.ust) çubuk varken gizlenir. */
+  @media (max-width: 540px) {
+    html.mini-ust-var .sahne-nav { display: grid; grid-template-columns: auto 1fr auto; }
+    html.mini-ust-var .sahne-nav .nav-diller-ic { display: inline-flex; justify-self: center; gap: 4px; }
+    html.mini-ust-var .sahne-nav .nav-diller-ic a { border: 1px solid var(--gridline); padding: 0; }
+    html.mini-ust-var .sahne-nav .nav-diller-ic a[aria-current] { border-color: var(--accent-interactive); }
+    html.mini-ust-var main.sahne > .ust { display: none; }
+  }
   /* Panel sahnenin üstünde (yarı saydam) yalnız tuval yeterince yüksekse durur; aksi hâlde nesnelerin tabanını örterdi: o zaman tuvalin altında akar. */
   @media (min-width: 641px) and (min-height: 900px) {
     .sahne-panel { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); margin: 0; }
@@ -268,6 +280,7 @@
   <nav class="sahne-nav" aria-label="Sahneler arasında gezinme">
     <a class="nav-once" rel="prev" href="/sahneler/halk-i-cedid/" aria-label="Önceki sahne: Halk-ı Cedîd"><span class="ok" aria-hidden="true">‹</span>Önceki</a>
     <a class="nav-dizin" href="/sahneler/">Sahneler&#x27;e dön</a>
+    <span class="nav-diller-ic" role="group" aria-label="Dil / Language / Idioma"><a href="/sahneler/nefes-i-rahmani/" lang="tr" hreflang="tr" aria-current="page">TR</a><a href="/sahneler/en/nefes-i-rahmani/" lang="en" hreflang="en">EN</a><a href="/sahneler/pt/nefes-i-rahmani/" lang="pt-BR" hreflang="pt-BR">PT</a></span>
     <a class="nav-sonra" rel="next" href="/sahneler/berzah/" aria-label="Sonraki sahne: Berzah: Çizgi Yok">Sonraki<span class="ok" aria-hidden="true">›</span></a>
   </nav>
   <div class="sahne-alan">
