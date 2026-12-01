@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 
+
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.clarity.ms https://c.bing.com https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://wispy-credit-852c.hacimurat-karaman.workers.dev https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://*.clarity.ms; object-src 'none'; base-uri 'self'">
 <title>Gizlilik — Dost Arabî</title>
 <meta name="description" content="Dost Arabî web sitesinin ve Android uygulamasının gizlilik bilgisi: hangi ölçüm araçlarının hangi koşulda yüklendiği, cihazda neyin tutulduğu.">
@@ -153,7 +154,7 @@
 
   <section id="tr" lang="tr">
     <h1>Gizlilik</h1>
-    <p class="tarih">Son güncelleme: 30 Kasım 2026</p>
+    <p class="tarih">Son güncelleme: 1 Aralık 2026</p>
 
     <h2>Web sitesi (dostarabi.com)</h2>
     <p>Sitede iki ziyaret ölçüm aracı var: Google Analytics ve Microsoft Clarity. Ölçüm <strong>varsayılan olarak açıktır</strong>. İlk ziyarette görünen bantta “Kapat” diyerek, aşağıdaki düğmeyle ya da tarayıcınızın Global Privacy Control / Do Not Track işaretiyle kapatabilirsiniz; kapalıyken bu araçlar yüklenmez, açıkken kapatırsanız durdurulur. Ölçülenler: açtığınız sayfa ve bölüm, sayfada geçirilen süre, kaydırma derinliği, tıklamalar, hangi araçların kullanıldığı (aşağıdaki “Kullanım olayları” bölümü), oturumun ekran kaydı (Clarity; arama kutusu, Defterim ve notlar gibi sizin yazdığınız alanlar maskelenir), dil, ekran sınıfı (telefon, tablet, masaüstü), tarayıcı ve cihaz türü, yaklaşık konum ve sayfa yükleme/hata ölçüleri. Reklam amaçlı hiçbir özellik açık değildir (Google sinyalleri ve reklam kişiselleştirme kapalı); hesap ya da kullanıcı kimliği yoktur; yazdığınız notlar ölçüme gönderilmez; arama sorgusu ölçüm olaylarına ve Google Analytics’e gönderilmez, ancak arama sırasında sorgu adres çubuğuna (<code>?ara=</code>) yazıldığından Clarity’nin oturum kaydında sayfa adresi olarak görünebilir. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre’den gelen ziyaretlerde Google Analytics, bantta “Tamam” demediğiniz sürece çerezsiz ve sınırlı çalışır. Android uygulamasında ve site sahibinin özel düzenleme kipinde ölçüm yapılmaz. Bu araçların topladığı veri, <a href="https://policies.google.com/privacy">Google</a> ve <a href="https://privacy.microsoft.com/privacystatement">Microsoft</a> gizlilik bildirimlerine tabidir.</p>
@@ -165,6 +166,20 @@
       <li>Bir okuma yüzeyi (Fütûhât, Füsûs, Mişkât, Kur’an, Hadis) ya da bir kavram sayfası/haritası açıldı: yalnız yüzeyin adı gider.</li>
     </ul>
     <p>Bu olaylara şunlar girmez: yazdığınız hiçbir şey (arama sorgusu, Defterim ve paragraf notları), hangi kısım, sûre, âyet, hadis ya da kavramı açtığınız, adres parametreleri. Olaylar yalnız gerçek tıklama, dokunma ya da klavye kullanımından üretilir; aynı olay bir sayfa yüklemesinde en çok bir kez, bir oturumda toplam en çok 40 olay gider. Olaylar bir hesaba ya da kullanıcı kimliğine bağlanmaz. Bilmenizde yarar olan sınırlar: Google Analytics her olaya, olayın geldiği sayfanın adresini kendisi ekler (arama sorgusu bu adresten ayıklanır), yani bir olay Analytics’te hangi sayfadayken gönderildiğiyle birlikte görünebilir; Google Analytics ve Clarity’nin kendi ürettiği rastgele tarayıcı ve oturum işaretleri (çerezler) ölçümün zaten bir parçasıdır ve olaylar da bunlarla birlikte sayılır; oturum kaydı (Clarity) bu olaylardan bağımsız olarak ekranda olanı kaydetmeye devam eder. Ölçümü kapattığınızda (bant, aşağıdaki düğme ya da tarayıcının izlememe işareti) bu olayların hiçbiri gönderilmez.</p>
+
+    <h3>Hata ve çökme kaydı</h3>
+    <p><strong>Durum:</strong> bu özellik bu sayfa yazılırken henüz etkin değildir: kayıt sunucusu kurulmadı ve siteden bu amaçla hiçbir şey gönderilmiyor. Aşağıdaki anlatım, etkinleştirildiğinde geçerli olacak olandır.</p>
+    <p>Ölçüm açıkken site, kendi kırıldığı yerleri kimliksiz öğrenebilmek için küçük bir kayıt sunucusuna hata, donma ve çökme kaydı da gönderir. Bu, Google Analytics ya da Clarity’den ayrı, site sahibinin kendi kurduğu bir kayıt alanıdır (Cloudflare Workers ve KV). Toplananlar hep sabit bir listeden ya da sayıdır:</p>
+    <ul>
+      <li>Ne oldu: bir JavaScript hatası; yüklenemeyen bir betik ya da stil dosyası; 3 saniyeden uzun (ya da kısa aralıkla tekrarlayan 1 saniyeden uzun) bir donma; yarım saniyeden geç yanıtlanan bir dokunma ya da tıklama; servis çalışanı hatası; ya da önceki oturumun temiz kapanmamış görünmesi. Sonuncusu bir kestirimdir, kanıt değildir: tarayıcı ya da telefon sekmeyi arka planda kapatmış, siz sekmeyi çoğaltmış ya da tarayıcıyı kapatıp oturumu hemen geri yüklemiş olabilirsiniz. Hata iletisi en çok 200 karakterdir; adresler, yollar, e-posta adresleri, tırnak içindeki metinler ve rakamlar iletiden çıkarılır; dosya adı ve satır numarası sitenin kendi betiklerine aittir.</li>
+      <li>Bağlam: sayfa türü (örneğin “Fütûhât okuma sayfası”; kısım, sûre ya da âyet numarası ve adres değil), kabuk (telefon, tablet, masaüstü), tarayıcı ailesi ve ana sürümü, ekran genişlik aralığı, dil, tema, çevrimdışı olup olmadığı, hareket durumu, sitenin yapı sürümü, en son kullanılan aracın sabit etiketi (yukarıdaki “Kullanım olayları” listesindekilerden biri), açık panelin adı ve kabaca ne kadar aşağı kaydırıldığı.</li>
+      <li>Yerleşim kesiti: ekran görüntüsü ALINMAZ. Onun yerine başlık, konum çubuğu, panel, ana içerik ve alt çubuk bölgelerinin adı, görünür olup olmadığı ve görünüm alanının yüzdesi olarak kaba bir kutusu kaydedilir; ekrandaki yazı, görsel ya da içerik okunmaz.</li>
+      <li>Clarity açıksa ve oturumu kaydediyorsa, o oturum “hata_kaydi” etiketiyle işaretlenir ve hata imzası etiket olarak eklenir (sahibin Clarity’de o oturumu bulabilmesi için). Clarity’nin oturum bağlantı numarası ya da herhangi bir kimlik kaydımıza alınmaz.</li>
+    </ul>
+    <p>Toplanmayanlar: IP adresi (kayıt sunucusunun kodu onu okumaz ve saklamaz), çerez, hesap ya da kimlik, yazdığınız hiçbir şey (arama sorgusu, Defterim ve paragraf notları dahil), hangi kısım, sûre, âyet, hadis ya da kavramı okuduğunuz, adres parametreleri, öğe metinleri, ekran görüntüsü. Cihazınızda yalnız sekme oturumuna özgü iki küçük işaret tutulur (<code>dost-oturum-acik</code>: önceki oturumun temiz kapanıp kapanmadığı; <code>dost-oturum-ozet</code>: kaç kayıt gönderildiğinin sayacı); sekme kapanınca silinirler.</p>
+    <p>Sınırlar ve denetim: aynı hata imzası bir oturumda en çok bir kez, bir oturumda toplam en çok 20, bir sayfa yüklemesinde en çok 10 kayıt gönderilir. Kayıtlar Cloudflare KV’de 90 gün tutulur ve sonra kendiliğinden silinir; aynı hata tek satırda sayaçla birleşir ve her hata için son beş örneğin bağlamı tutulur. Kayıtları yalnız site sahibi, düzenleme kipinde parola girerek okuyabilir. Ölçüm bu cihazda kapalıyken (bant, aşağıdaki düğme ya da tarayıcının izlememe işareti), Android uygulamasında, otomatik tarayıcılarda ve site sahibinin düzenleme kipinde hiçbir hata kaydı gönderilmez; kapalıyken bekleyen kayıt da tutulmaz. Yani aşağıdaki “Bu cihazda ölçüm durumu” satırında “açık” yazıyorsa ve kayıt sunucusu etkinse bu kayıt da açıktır; “kapalı” yazıyorsa kapalıdır.</p>
+    <p>Dürüst bir sınır: Cloudflare, bu kayıt kodunun dışında, her isteği kendi altyapısında (ağ düzeyinde IP adresi dahil) işler; sitenin kayıt kodu IP’yi okumaz ve saklamaz, ama Cloudflare’in o katmanı bizim denetimimizde değildir. Bu yüzden “kimliksiz” derken yalnız şunu kastediyoruz: kayıtlarda hesap, kimlik, çerez ya da IP yoktur ve kayıtlar bir kişiye bağlanmaz.</p>
+    <p>“Sorunu bildir”: arama, Ayarlar ve Hakkında bölümlerinde bulunan, isteğe bağlı bir düğme. Yalnız siz düğmeye basıp bir metin yazar ve “Gönder” derseniz, yazdığınız metin (en çok 500 karakter) kayıt sunucusuna gider; lütfen kişisel bilgi yazmayın. Ölçüm açıksa yukarıdaki bağlam da eklenir; açık değilse yalnız metniniz, sayfa türü ve dil gider. Bir oturumda en çok üç bildirim gönderilebilir. Ekran görüntüsü eklenmez.</p>
 
     <p>Sitede üyelik, giriş, form ya da yorum yok. Site GitHub Pages üzerinde barındırılan statik dosyalardan oluşur; sunucu kayıtları <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub gizlilik bildirimi</a> çerçevesinde GitHub tarafından tutulur.</p>
 
@@ -203,6 +218,7 @@
 <script src="/assets/mini-ust.js" defer></script>
 <script src="/assets/olcum.js" defer></script>
 <script src="/assets/olcum-olaylari.js" defer></script>
+<script src="/assets/hata-kaydi.js" defer></script>
 <script src="/assets/gizlilik-olcum.js" defer></script>
 <script src="/assets/olcum-durum.js" defer></script>
 </body>
