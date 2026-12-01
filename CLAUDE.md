@@ -7,7 +7,7 @@ ve `scripts/sync-to-live.py` ile buraya kopyalanır.
 Burada yapılan bir değişiklik bir sonraki senkronda kaybolur.
 
 Kuralların tam ve güncel hâli özel repodaki `CLAUDE.md`'dedir.
-Bu dosya yalnız onun özetidir (son güncelleme: 2026-11-10).
+Bu dosya yalnız onun özetidir (son güncelleme: 2026-12-01).
 
 ## Geçerli temel kurallar
 
@@ -115,14 +115,19 @@ Bu dosya yalnız onun özetidir (son güncelleme: 2026-11-10).
 - **Çizimler Şemalar'a katıldı (2026-11-18, kullanıcı kararı):** `/cizimler/` görünümü kaldırıldı; 12 şekil ve 371. Bab'ın dokuz haritası `/semalar/` içinde (Dost'un eli); eski `/cizimler/…` adresleri Şemalar'a yönlenir.
   Kaynak özel repoda; burada elle değişiklik yapılmaz.
 - **Derin Tarama 2 ve 3 (2026-11-18/19, kullanıcı onayı):** arama dizini ve INP, düz sayfa erişilebilirliği ve CSP, servis çalışanı/çevrimdışı davranışı, Kur'an/Hadis meal eşitleme (QuranEnc, değiştirilmeden), sitemap/JSON-LD, yayın hattı ve CI düzeltmeleri. Kaynak özel repoda.
+- **Kontrol mimarisi kaldırıldı (2026-12-01, kullanıcı kararı):** özel repodaki zorunlu tam kontrol zinciri (`scripts/kontrol.py`, önbellek, hızlı hat,
+  hat seçici, `pre-push` kancası, "yayın fişi" şartı) ve otomatik CI kapıları kalktı (tam zincir 30-40 dk sürüyordu). Güncellemeler yalnız gerekli olduğunda,
+  yalnız ilgili alanlarda hedefli testle yapılır; tam tarama ancak kullanıcı karar verirse. Üretici adımlar (SRI, rotalar) test değil üretimdir ve kalır.
+  Kaynak özel repoda (`scripts/TEST_REHBERI.md`); burada elle değişiklik yapılmaz.
 
-## Yayın akışı (2026-10-06)
+## Yayın akışı (2026-10-06, 2026-12-01'de sadeleşti)
 
 Önizleme adımı kaldırıldı.
-Özel repoda `npm run kontrol` temiz çıkınca
-`scripts/sync-to-live.py` çalıştırılır,
+Özel repoda değişiklik yapılır; gerekliyse yalnız ilgili hedefli test ve üretici adımlar
+(`python3 scripts/uret.py`: SRI, rotalar) koşar; zorunlu kontrol koşusu ya da "yayın fişi" şartı yoktur.
+Sonra `scripts/sync-to-live.py` çalıştırılır (kendi doğrulaması ve canlı duman testiyle),
 bu repoda commit edilip `main`'e gönderilir; onay beklenmez,
-ne yapıldığı kullanıcıya bildirilir.
+ne yapıldığı kullanıcıya bildirilir ve yayının bittiği doğrulanır.
 Asla force-push ya da amend yapılmaz
 (tek istisna: 2026-10-21'de kullanıcı onayıyla Daphne düz metnini
 geçmişten silmek için yapılan bir defalık force-push).
