@@ -99,7 +99,7 @@
   .muzik__not { margin-top: 10px; }
   .muzik__dinle { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; padding: 0 16px; border: 1px solid var(--accent-interactive); border-radius: 22px; text-decoration: none; }
   .muzik__dipnot { margin-top: 4px; font-size: 0.82rem; color: var(--text-muted); }
-  .galeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 8px; margin: 22px 0; }
+  .galeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 8px; margin: 22px 0; }
   .galeri figure { margin: 0; }
   /* Serif gövde Regular (400); kalın yalnız yazarın işaretlediği yerde (strong, 600) */
   .dize { font-family: "Fraunces Dost", Georgia, serif; font-weight: 400; font-size: 1.15rem; line-height: 1.75; margin: 22px 0; }
@@ -207,13 +207,24 @@
   .sahne-nav .ok { font-size: 18px; line-height: 1; }
   .sahne-nav .nav-once .ok { margin-right: 6px; } .sahne-nav .nav-sonra .ok { margin-left: 6px; }
   @media (max-width: 480px) { .sahne-nav { padding: 0 4px; } .sahne-nav a { padding: 0 10px; font-size: 13px; } }
-  /* P3: telefonda (≤540 px) dil bağlantıları ayrı bir bant yerine Önceki/Sonraki arasındaki yuvaya girer; sayfanın kendi dil satırı (.ust) çubuk varken gizlenir. */
+  /* P3: telefonda (≤540 px) dil bağlantıları ayrı bir bant yerine Önceki/Sonraki arasındaki yuvaya girer; sayfanın kendi dil satırı (.ust) çubuk varken gizlenir.
+     SGL-01 (2026-12-02, CLS 0,33-0,69): bu düzen eskiden yalnız mini-ust.js `html.mini-ust-var` ekleyince kuruluyordu; önce iki satırlı gezinme + dil satırı çiziliyor,
+     betik gelince tek satıra çöküp sahne ~50 px yukarı kayıyordu. Betik çalışacaksa (scripting: enabled) son düzen ilk çizimden başlar. Dil bağlantıları gezinmenin
+     içinde olduğu için betik gelmese de dil değişimi kaybolmaz; yalnız "Sahneler'e dön" (betik yoksa konum çubuğu da yok) bu kolda ilk çizimde gizlidir. */
   @media (max-width: 540px) {
     html.mini-ust-var .sahne-nav { display: grid; grid-template-columns: auto 1fr auto; }
     html.mini-ust-var .sahne-nav .nav-diller-ic { display: inline-flex; justify-self: center; gap: 4px; }
     html.mini-ust-var .sahne-nav .nav-diller-ic a { border: 1px solid var(--gridline); padding: 0; }
     html.mini-ust-var .sahne-nav .nav-diller-ic a[aria-current] { border-color: var(--accent-interactive); }
     html.mini-ust-var main.sahne > .ust { display: none; }
+  }
+  @media (max-width: 540px) and (scripting: enabled) {
+    .sahne-nav { display: grid; grid-template-columns: auto 1fr auto; }
+    .sahne-nav .nav-dizin { display: none; }
+    .sahne-nav .nav-diller-ic { display: inline-flex; justify-self: center; gap: 4px; }
+    .sahne-nav .nav-diller-ic a { border: 1px solid var(--gridline); padding: 0; }
+    .sahne-nav .nav-diller-ic a[aria-current] { border-color: var(--accent-interactive); }
+    main.sahne > .ust { display: none; }
   }
   /* Panel sahnenin üstünde (yarı saydam) yalnız tuval yeterince yüksekse durur; aksi hâlde nesnelerin tabanını örterdi: o zaman tuvalin altında akar. */
   @media (min-width: 641px) and (min-height: 900px) {
@@ -257,6 +268,11 @@
 
   #cite { color: var(--text-secondary); }
   .sahne-panel { background: color-mix(in srgb, var(--surface-1) calc(var(--kart) * 97%), transparent); }
+  /* DUZ-01/DUZ-12 (2026-12-02 taraması): ≥ 900 px yükseklikte panel tuvalin altında yarı saydam duruyor ve sahnenin öznesi olan kandili (alt orta) örtüyordu;
+     1366×768'de de alt çubuğun 7 px altına iniyordu. Kandil'de panel her boyda tuvalin ALTINDA akar (sahne yüksekliği panel kadar kısalır, kaynak/künye metni korunur). */
+  @media (min-width: 641px) { main.sahne .sahne-panel { position: static; transform: none; margin: 0 auto 12px; }
+    main.sahne { min-height: calc(100svh - var(--mini-ust-h, 87px) - 44px - 57px); } }   /* DUZ-12: yalnız Kandil; sabit 72+53 yerine gerçek üst çubuk + önceki/sonraki satırı + alt çubuk düşülür (panelin dibi alt çubuğun altına inmez) */
+  @media (scripting: enabled) { #cite { opacity: 1; } }   /* DUZ-11: künye satırı gecikmeli açılmaz (yalnız söz) */
 </style>
 <link rel="stylesheet" href="/assets/mini-ust.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "The Lamp", "url": "https://dostarabi.com/sahneler/en/kandil/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Dost Arabî", "url": "https://dostarabi.com/en/"}, "description": "A sentence from the Futūḥāt and a short wordless scene: the eye making out a room by the light of one lamp. (vol. 2, p. 341)", "breadcrumb": {"@id": "https://dostarabi.com/sahneler/en/kandil/#kirinti"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Dost Arabî", "item": "https://dostarabi.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Scenes", "item": "https://dostarabi.com/sahneler/en/"}, {"@type": "ListItem", "position": 3, "name": "The Lamp", "item": "https://dostarabi.com/sahneler/en/kandil/"}], "@id": "https://dostarabi.com/sahneler/en/kandil/#kirinti"}]}</script>
