@@ -11,7 +11,7 @@
  */
 "use strict";
 
-const CACHE_VERSION = "dost-sw-eb0188af3f4d";  // scripts/sri-guncelle.py yazar (içerik özeti) -- elle değiştirme
+const CACHE_VERSION = "dost-sw-1925d4c17cf3";  // scripts/sri-guncelle.py yazar (içerik özeti) -- elle değiştirme
 // F9 (2026-11-07): kurulumda yalnız ÇEKİRDEK önbelleğe girir (ilk ziyarette +924 KB yerine ≈ 0,5 MB, sayfanın zaten
 // indirdikleri); kabuğun geri kalanı (harita verisi/betiği, d3, sarmal, ek yazı tipleri) sayfa uygun bağlantıda ve
 // boştayken "kabuk-tamamla" mesajı gönderince iner (assets/view-loader.js). Veri tasarrufu / yavaş bağlantıda hiç inmez;
@@ -360,8 +360,8 @@ self.addEventListener("fetch", (event) => {
   if (req.headers.has(INDIR_BASLIGI)) return;      // "Bütün içeriği indir": doğrudan ağ.
 
   if (url.pathname.includes("/data/gizli/")) {
-    // 2026-11-12 (sahip araçları incelemesi G4/GF11): parola/manifest değişince eski cihaz bayat manifesti ya da .enc'yi görmesin
-    // (yeni parola reddedilirdi): önce ağ, yalnız çevrimdışıyken (ya da ağ hatasında) önbellek.
+    // 2026-11-12 (sahip araçları incelemesi G4/GF11): manifest/anahtar değişince eski cihaz bayat manifesti ya da .enc'yi görmesin
+    // (yeni anahtar reddedilirdi; 2026-12-03'te anahtar paroladan sabit türetmeye geçti, manifest bir kez değişti): önce ağ, yalnız çevrimdışıyken (ya da ağ hatasında) önbellek.
     event.respondWith(
       fetch(new Request(req, { cache: "no-cache" }))
         .then((resp) => {

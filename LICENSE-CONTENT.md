@@ -23,7 +23,7 @@ Atıf biçimi: "Dost Arabî (dostarabi.com), okuma özetleri" (sitenin "alıntı
   Hadis seçkisi: HadeethEnc.com (768 hadis; Arapça metin, tercüme ve derece kaynağın kendisinindir); şartlar (değiştirmeden yayımlama, yayıncı ve sürüm belirtme,
   sürüm bilgisini koruma) <https://hadeethenc.com/tr/home> adresindedir ve `research/kuran-hadis/hadeethenc-secki.json` üstverisinde yazılıdır.
   Bu verileri yeniden kullanan kişi o kaynakların şartlarına uymalıdır; CC BY-SA 4.0 bunların üzerine geçmez.
-- **Daphne'nin yazıları** ve onlardan yapılan alıntılar Daphne'ye aittir; Daphne verisi zaten parola kapısının arkasındadır.
+- **Daphne'nin yazıları** ve onlardan yapılan alıntılar Daphne'ye aittir; Daphne verisi sitede düz metin olarak durmaz, şifreli dosyalar olarak durur; ancak anahtar sitenin kodundan türer (parola yoktur), yani bu bir erişim engeli değil, gizlemedir.
 - **Gönül Defteri, Kenar notlarım, Özel Defter:** site sahibinin kendi sesidir; tüm hakları saklıdır.
 - **Üçüncü taraf bileşenler:** yazı tipleri (OFL), kütüphaneler kendi lisanslarıyla gelir.
 - **Kod:** MIT (bkz. `LICENSE`).
