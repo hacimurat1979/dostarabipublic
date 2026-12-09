@@ -448,6 +448,14 @@ function ozetliOnbellek(req) {
     .catch(() => null);
 }
 
+// 2026-12-09: ağ 4 sn'de yanıt vermeyince verilen yedek. ESKİDEN `caches.match(req)` (önbellek adı yok) idi: o, bütün önbelleklere
+// OLUŞTURULMA SIRASIYLA bakar, yani en eskisi kazanır -- "Bütün içeriği indir" paketi (ICERIK_CACHE) ya da eski bir GEZILEN kopyası güncel
+// sürümün önüne geçip bayat bir duzenle.css verebiliyordu (kurulu Edge uygulamasında dilim menüsü stilsiz, siyah disk; tarayıcı sekmesinde normal).
+// Şimdi önce GÜNCEL sürüm önbelleği, sonra yalnız sayfalar için GEZILEN; paket ancak ağ gerçekten başarısız olunca (cevrimdisiKaynak) devreye girer.
+function sonYedek(req) {
+  return onbellekte(req, CACHE_VERSION).then((r) => r || (req.mode === "navigate" ? onbellekte(req, GEZILEN) : undefined));
+}
+
 function agOnceYanit(event, req) {
   const isNavOrAsset = req.destination === "script" || req.destination === "style" || req.mode === "navigate";
   // Y1 (2026-11-07): ağ ~4 sn içinde yanıt vermezse (zayıf bağlantı) ve
@@ -465,7 +473,7 @@ function agOnceYanit(event, req) {
     ? Promise.race([
         ag,
         new Promise((coz) => setTimeout(() => coz(null), 4000)),
-      ]).then((r) => r || caches.match(req).then((c) => c || ag))
+      ]).then((r) => r || sonYedek(req).then((c) => c || ag))
     : ag;
   return (
     bekle
