@@ -1,0 +1,302 @@
+/* Kabuk V5 — Harita sekmesi: Hâller sarmalı + üç duraklı çekmece (tasarim/uygulama-v5/Harita.dc.html).
+ * Veri: data/ibn-arabi/hal.json (18 basamak, Nefs'ten Hayret'e; 9 bağ). Tasarımdaki dört karşıt çift (Kabz/Bast, Heybet/Üns…)
+ * örnektir; bizim verimizde yalnız üç çift basamak var ("Havf ve Recâ", "Cem ve Fark", "Fenâ ve Bekâ"). Sarmal bu yüzden
+ * gerçek 18 basamağı sırasıyla taşır; çift basamaklar iki iplik arasında bir basamakla (tasarımdaki yatay çizgi) gösterilir.
+ * Sarmal, hal.js'teki helixPoint/project fikrinin sade bir iki boyutlu izdüşümüdür: θ açısında x = merkez + A·sin θ,
+ * derinlik = cos θ (öndeki basamak iri ve parlak, arkadaki küçük ve soluk) — "dönüş var, tekrar yok".
+ * Kurulum: assets/uygulama-v5.js çağırır (DostV5Harita.kur(ekran, ortak)). Korunan dosyalara dokunmaz. */
+(function () {
+  "use strict";
+  if (window.DostV5Harita) return;
+  var NS = "http://www.w3.org/2000/svg";
+  var BAG = {
+    gerilim: { tr: "Sırayla çelişen bağ", en: "Bond contradicting the sequence", pt: "Vínculo que contradiz a sequência" },
+    dogurur: { tr: "Biri ötekini doğuruyor", en: "One gives rise to the other", pt: "Um dá origem ao outro" },
+    yanki: { tr: "Aynı hamlenin yankısı", en: "Echo of the same move", pt: "Eco do mesmo gesto" },
+  };
+  var M = {
+    baslik: { tr: "Hâller", en: "States", pt: "Estados" },
+    ayarlar: { tr: "Basamakların listesi", en: "List of the steps", pt: "Lista dos degraus" },
+    rozet: { tr: "Basamak %i / %n", en: "Step %i / %n", pt: "Degrau %i / %n" },
+    anlam: { tr: "Anlam", en: "Meaning", pt: "Sentido" },
+    kaynak: { tr: "Kaynak", en: "Source", pt: "Fonte" },
+    baglanti: { tr: "Bağlantı", en: "Connection", pt: "Conexão" },
+    cizimiAc: { tr: "Çizimi aç", en: "Open the drawing", pt: "Abrir o desenho" },
+    butunCizim: { tr: "Bütün çizimi aç", en: "Open the whole drawing", pt: "Abrir o desenho inteiro" },
+    cekmece: { tr: "Seçili basamak", en: "Selected step", pt: "Degrau selecionado" },
+    tutamak: { tr: "Çekmeceyi büyüt ya da küçült", en: "Expand or shrink the drawer", pt: "Expandir ou recolher a gaveta" },
+    sarmal: { tr: "Hâller sarmalı: %n basamak, %a’ten %b’e. Seçili: %s. Ok tuşlarıyla basamak değişir.", en: "Helix of states: %n steps, from %a to %b. Selected: %s. Arrow keys change the step.", pt: "Hélice dos estados: %n degraus, de %a a %b. Selecionado: %s. As setas mudam o degrau." },
+    kaynakYok: { tr: "Bu basamak için not ettiğimiz ayrı bir şârih okuması yok; anlamı yukarıdaki özetteki kaynaktan.", en: "We have not noted a separate commentator's reading for this step; its meaning comes from the source in the summary above.", pt: "Não anotamos uma leitura separada de comentador para este degrau; o sentido vem da fonte do resumo acima." },
+    bagYok: { tr: "Bu basamaktan sıranın dışına uzanan bir bağ kaydetmedik; yalnız önceki ve sonraki basamakla komşu.", en: "We have not recorded a bond from this step reaching outside the sequence; it only neighbours the previous and next steps.", pt: "Não registramos um vínculo deste degrau que saia da sequência; ele só é vizinho dos degraus anterior e seguinte." },
+    onceki: { tr: "Önceki basamak", en: "Previous step", pt: "Degrau anterior" },
+    sonraki: { tr: "Sonraki basamak", en: "Next step", pt: "Degrau seguinte" },
+    sira: { tr: "Sıradaki komşular", en: "Neighbours in the sequence", pt: "Vizinhos na sequência" },
+    baglar: { tr: "Sıranın dışındaki bağlar", en: "Bonds outside the sequence", pt: "Vínculos fora da sequência" },
+    okuma: { tr: "Okumalar", en: "Readings", pt: "Leituras" },
+    yuklenemedi: { tr: "Hâller verisi şu an yüklenemedi.", en: "The states data could not load right now.", pt: "Os dados dos estados não puderam carregar agora." },
+  };
+
+  function kur(ekran, o) {
+    var t = o.t, esc = o.esc;
+    var veri = null, secili = "havf-reca", segAd = "anlam", durak = 0, dugumler = [];
+    ekran.innerHTML = "";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "v5-harita-svg");
+    svg.setAttribute("tabindex", "0");
+    svg.setAttribute("role", "img");
+    ekran.appendChild(svg);
+    var bas = document.createElement("div");
+    bas.className = "v5-harita-bas";
+    ekran.appendChild(bas);
+    var cek = document.createElement("div");
+    cek.className = "v5-cekmece";
+    cek.setAttribute("role", "region");
+    ekran.appendChild(cek);
+
+    function yazBas() {
+      var n = veri ? veri.nodes.length : 0;
+      var alt = veri ? altBaslik() : "";
+      bas.innerHTML = '<div><h1 class="v5-h1">' + esc(t(M.baslik)) + '</h1><p class="v5-alt-baslik">' + esc(alt) + "</p></div>"
+        + '<button type="button" class="v5-yuvarlak" aria-label="' + esc(t(M.ayarlar)) + '"' + (n ? "" : " disabled") + ">" + o.svg("ayar", 22, 1.8) + "</button>";
+      bas.querySelector("button").onclick = listeAc;
+    }
+    // Alt başlık veriden: basamak sayısı ve zincirin iki ucu.
+    function altBaslik() {
+      var ns = veri.nodes, a = ns[0], b = ns[ns.length - 1];
+      return t({
+        tr: ns.length + " basamak, " + a.name.tr + "’ten " + b.name.tr + "’e",
+        en: ns.length + " steps, from " + a.name.en + " to " + b.name.en,
+        pt: ns.length + " degraus, de " + a.name.pt + " a " + b.name.pt,
+      });
+    }
+
+    // ── Sarmal ────────────────────────────────────────────────────────────
+    function geometri() {
+      var W = ekran.clientWidth || 390, H = ekran.clientHeight || 844;
+      var cubuk = document.querySelector(".v5-sekmeler");
+      var sh = (cubuk && cubuk.offsetHeight) || 84;
+      var kapaliUst = H - sh - 12 - 176;
+      return { W: W, H: H, sh: sh, kapaliUst: kapaliUst, cx: W / 2, A: 75 * Math.min(1, W / 390), ust: 134, alt: Math.max(260, kapaliUst - 30) };
+    }
+    function el(ad, at, ana) { var e = document.createElementNS(NS, ad); for (var k in at) e.setAttribute(k, at[k]); if (ana) ana.appendChild(e); return e; }
+    function cift(n) { var p = t(n.name).split(/ (?:ve|and|e) /); return p.length === 2 ? p : null; }
+    function ciz() {
+      if (!veri) return;
+      var g = geometri(), ns = veri.nodes, N = ns.length;
+      var dTheta = Math.PI / 3, th0 = Math.PI / 6;
+      var adim = (g.alt - g.ust - 20) / (N - 1);
+      var yAt = function (th) { return g.ust + 10 + ((th - th0) / dTheta) * adim; };
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      svg.setAttribute("viewBox", "0 0 " + g.W + " " + g.H);
+      var defs = el("defs", {}, svg);
+      var lg = el("linearGradient", { id: "v5h-fade", gradientUnits: "userSpaceOnUse", x1: 0, y1: g.ust, x2: 0, y2: g.alt }, defs);
+      el("stop", { offset: 0, "stop-color": "#eda100", "stop-opacity": ".15" }, lg);
+      el("stop", { offset: ".45", "stop-color": "#eda100", "stop-opacity": ".95" }, lg);
+      el("stop", { offset: 1, "stop-color": "#eda100", "stop-opacity": ".25" }, lg);
+      // İki iplik (ikincisi tasarımdaki gibi soluk).
+      var yol = function (faz) {
+        var d = "", a = th0 - dTheta * 0.6, b = th0 + dTheta * (N - 1) + dTheta * 0.6;
+        for (var th = a; th <= b + 1e-6; th += 0.06) d += (d ? "L" : "M") + (g.cx + g.A * Math.sin(th + faz)).toFixed(1) + " " + yAt(th).toFixed(1);
+        return d;
+      };
+      el("path", { d: yol(0), fill: "none", stroke: "url(#v5h-fade)", "stroke-width": 2.4, "stroke-linecap": "round" }, svg);
+      el("path", { d: yol(Math.PI), fill: "none", stroke: "url(#v5h-fade)", "stroke-width": 2.4, "stroke-linecap": "round", opacity: ".55" }, svg);
+      dugumler = [];
+      var katman = el("g", {}, svg), yazilar = el("g", { "font-family": "-apple-system,system-ui,sans-serif" }, svg);
+      ns.forEach(function (n, i) {
+        var th = th0 + i * dTheta, x = g.cx + g.A * Math.sin(th), y = yAt(th), z = Math.cos(th);
+        var sec = n.id === secili, c = cift(n);
+        var d = { n: n, i: i, x: x, y: y, z: z };
+        dugumler.push(d);
+        var es = c ? 2 * g.cx - x : null;
+        if (c) el("path", { d: "M" + Math.min(x, es) + " " + y + "H" + Math.max(x, es), stroke: sec ? "#eda100" : "rgba(244,238,223,.2)", "stroke-width": sec ? 1.6 : 1.2 }, katman);
+        var noktalar = c ? [[x, c[0]], [es, c[1]]] : [[x, t(n.name)]];
+        noktalar.forEach(function (p) {
+          if (sec) {
+            el("circle", { cx: p[0], cy: y, r: 26, fill: "#eda100", "fill-opacity": ".2" }, katman);
+            el("circle", { cx: p[0], cy: y, r: 10, fill: "#eda100" }, katman);
+          } else {
+            var on = c ? 1 : (z + 1) / 2;   // derinlik: arkadaki basamak küçük ve soluk
+            el("circle", { cx: p[0], cy: y, r: (4 + 2 * on).toFixed(1), fill: "#f4eedf", "fill-opacity": (0.3 + 0.3 * on).toFixed(2) }, katman);
+          }
+          var sol = p[0] < g.cx - 1 || (Math.abs(p[0] - g.cx) <= 1 && i % 2);
+          var tx = el("text", { x: sol ? p[0] - (sec ? 28 : 14) : p[0] + (sec ? 28 : 14), y: y + (sec ? 6 : 4.5), "text-anchor": sol ? "end" : "start",
+            "font-size": sec ? 16 : 13, "font-weight": sec ? 600 : 400, fill: sec ? "#f4eedf" : "#b5aa93" }, yazilar);
+          tx.textContent = p[1];
+        });
+      });
+      var sn = dugumBul(secili);
+      svg.setAttribute("aria-label", t(M.sarmal).replace("%n", N).replace("%a", t(ns[0].name)).replace("%b", t(ns[N - 1].name)).replace("%s", sn ? t(sn.n.name) : ""));
+    }
+    function dugumBul(id) { for (var i = 0; i < dugumler.length; i++) if (dugumler[i].n.id === id) return dugumler[i]; return null; }
+    function sec(id, dokunus) {
+      if (!id || id === secili) return;
+      secili = id;
+      if (dokunus) o.titret();
+      ciz();
+      cekmeceYaz();
+    }
+    // Dokunulan yere en yakın basamak (yakın basamaklarda tek tek küçük hedefler yerine).
+    svg.addEventListener("click", function (e) {
+      var r = svg.getBoundingClientRect(), g = geometri();
+      var px = (e.clientX - r.left) * (g.W / r.width), py = (e.clientY - r.top) * (g.H / r.height);
+      var en = null, ed = 44;
+      dugumler.forEach(function (d) {
+        var xs = cift(d.n) ? [d.x, 2 * g.cx - d.x] : [d.x];
+        xs.forEach(function (x) { var dd = Math.hypot(px - x, py - d.y); if (dd < ed) { ed = dd; en = d; } });
+      });
+      if (en) sec(en.n.id, true);
+    });
+    svg.addEventListener("keydown", function (e) {
+      var d = dugumBul(secili);
+      if (!d) return;
+      var y = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (e.key === "Enter") { e.preventDefault(); o.git("hal", secili); return; }
+      if (!y) return;
+      e.preventDefault();
+      var j = Math.max(0, Math.min(dugumler.length - 1, d.i + y));
+      sec(dugumler[j].n.id, true);
+    });
+
+    // ── Çekmece (üç durak: kapalı · yarım · tam) ─────────────────────────
+    function duraklar() {
+      var g = geometri();
+      var yarim = Math.round(g.H * 0.54);
+      return [0, -Math.max(0, yarim - 176), -Math.max(0, g.kapaliUst - 96)];
+    }
+    // Çekmecenin alt kenarı sekme çubuğunun üstünde sabit kalır; durak değiştikçe yüksekliği büyür (tasarımdaki 176 px kapalı hâl).
+    function konum(v) { cek.style.height = Math.round(176 - v) + "px"; }
+    function durakaGit(k, hiz) {
+      var d = duraklar(), hedef = d[k];
+      var simdi = suankiY();
+      durak = k;
+      cek.setAttribute("data-durak", ["kapali", "yarim", "tam"][k]);
+      var tm = cek.querySelector(".v5-tutamak");
+      if (tm) tm.setAttribute("aria-expanded", String(k > 0));
+      if (o.azHareket() || !cek.animate || Math.abs(simdi - hedef) < 1) { konum(hedef); return; }
+      // Yaylı varış: biraz aşar ve yerine oturur (hız arttıkça süre kısalır).
+      var sure = Math.max(260, Math.min(520, 520 - Math.abs(hiz || 0) * 120));
+      var a = cek.animate([{ height: (176 - simdi) + "px" }, { height: (176 - hedef) + "px" }], { duration: sure, easing: "cubic-bezier(.3,1.35,.5,1)" });
+      konum(hedef);
+      a.onfinish = function () { a.cancel(); };
+    }
+    function suankiY() { var h = parseFloat(cek.style.height); return isNaN(h) ? 0 : 176 - h; }
+    (function surukle() {
+      var y0 = null, b0 = 0, son = [], pid = null, tasindi = false;
+      cek.addEventListener("pointerdown", function (e) {
+        var govde = cek.querySelector(".v5-cekmece__govde");
+        if (govde && govde.contains(e.target) && durak === 2) return;   // tam açıkken gövde kendi içinde kayar
+        y0 = e.clientY; b0 = suankiY(); son = [[e.timeStamp, e.clientY]]; pid = e.pointerId; tasindi = false;
+      });
+      // Hareket pencereden dinlenir: parmak/fare çekmecenin dışına taşsa da sürükleme sürer (yakalama ancak eşikten sonra).
+      window.addEventListener("pointermove", function (e) {
+        if (y0 == null || e.pointerId !== pid) return;
+        var dy = e.clientY - y0;
+        if (!tasindi && Math.abs(dy) < 6) return;
+        if (!tasindi) { tasindi = true; o.gk(function () { cek.setPointerCapture(pid); }); cek.getAnimations && cek.getAnimations().forEach(function (a) { a.cancel(); }); }
+        var d = duraklar(), v = b0 + dy, ust = d[2], alt = d[0];
+        if (v < ust) v = ust - Math.sqrt(ust - v) * 2;      // uçlarda lastik direnç
+        if (v > alt) v = alt + Math.sqrt(v - alt) * 2;
+        konum(v);
+        son.push([e.timeStamp, e.clientY]);
+        if (son.length > 5) son.shift();
+      });
+      var birak = function (e) {
+        if (y0 == null) return;
+        y0 = null;
+        if (!tasindi) return;
+        var a = son[0], b = son[son.length - 1], hiz = (b[1] - a[1]) / Math.max(1, b[0] - a[0]);
+        var tahmin = suankiY() + hiz * 180, d = duraklar(), en = 0;
+        for (var k = 1; k < d.length; k++) if (Math.abs(d[k] - tahmin) < Math.abs(d[en] - tahmin)) en = k;
+        if (en !== durak) o.titret();
+        durakaGit(en, hiz);
+        cek._yut = true;
+        setTimeout(function () { cek._yut = false; }, 0);
+      };
+      window.addEventListener("pointerup", birak);
+      window.addEventListener("pointercancel", birak);
+      cek.addEventListener("click", function (e) { if (cek._yut) { e.stopPropagation(); e.preventDefault(); } }, true);
+    })();
+
+    function cekmeceYaz() {
+      var d = dugumBul(secili);
+      if (!d) return;
+      var n = d.n, N = veri.nodes.length;
+      cek.setAttribute("aria-label", t(M.cekmece));
+      cek.innerHTML = '<button type="button" class="v5-tutamak" aria-label="' + esc(t(M.tutamak)) + '" aria-expanded="' + (durak > 0) + '"></button>'
+        + '<div class="v5-cekmece__bas"><div class="v5-cekmece__ad" aria-live="polite">' + esc(t(n.name)) + '</div><span class="v5-rozet">'
+        + esc(t(M.rozet).replace("%i", d.i + 1).replace("%n", N)) + "</span></div>"
+        + '<div class="v5-seg" role="group">' + ["anlam", "kaynak", "baglanti"].map(function (s) {
+          return '<button type="button" data-seg="' + s + '" aria-pressed="' + (s === segAd) + '">' + esc(t(M[s])) + "</button>";
+        }).join("") + "</div>"
+        + '<button type="button" class="v5-cekmece__satir" data-ac><span>' + esc(t(M.cizimiAc)) + '</span><span style="color:#9b9078">' + o.svg("sag", 18, 2.2) + "</span></button>"
+        + '<div class="v5-cekmece__govde">' + govde(n, d.i) + "</div>";
+      cek.querySelector(".v5-tutamak").onclick = function () { if (cek._yut) return; o.titret(); durakaGit(durak === 0 ? 1 : 0); };
+      cek.querySelector("[data-ac]").onclick = function () { o.titret(); o.git("hal", n.id); };
+      cek.querySelectorAll("[data-seg]").forEach(function (b) {
+        b.onclick = function () {
+          segAd = b.dataset.seg;
+          o.titret();
+          cek.querySelectorAll("[data-seg]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          cek.querySelector(".v5-cekmece__govde").innerHTML = govde(n, d.i);
+          if (durak === 0) durakaGit(1);
+        };
+      });
+      cek.querySelector(".v5-cekmece__govde").onclick = function (e) { var b = e.target.closest("[data-git]"); if (b) { e.preventDefault(); sec(b.dataset.git, true); } };
+    }
+    function adi(id) { var n = veri.nodes.filter(function (x) { return x.id === id; })[0]; return n ? t(n.name) : id; }
+    function govde(n, i) {
+      if (segAd === "anlam") return '<p style="color:#f4eedf">' + esc(t(n.short)) + "</p><p>" + esc(t(n.summary)) + "</p>";
+      if (segAd === "kaynak") {
+        var ins = n.insights || [];
+        if (!ins.length) return '<p class="v5-kucuk-not">' + esc(t(M.kaynakYok)) + "</p>";
+        return "<h3>" + esc(t(M.okuma)) + "</h3>" + ins.map(function (x) { return '<p><strong style="color:#f4eedf">' + esc(t(x.label)) + "</strong><br>" + esc(t(x.text)) + "</p>"; }).join("");
+      }
+      var ns = veri.nodes, h = "<h3>" + esc(t(M.sira)) + "</h3>";
+      if (i > 0) h += '<p><a href="#" data-git="' + esc(ns[i - 1].id) + '" style="color:#eda100">‹ ' + esc(t(M.onceki)) + ": " + esc(t(ns[i - 1].name)) + "</a></p>";
+      if (i < ns.length - 1) h += '<p><a href="#" data-git="' + esc(ns[i + 1].id) + '" style="color:#eda100">' + esc(t(M.sonraki)) + ": " + esc(t(ns[i + 1].name)) + " ›</a></p>";
+      var bs = (veri.relations || []).filter(function (r) { return r.source === n.id || r.target === n.id; });
+      h += "<h3>" + esc(t(M.baglar)) + "</h3>";
+      if (!bs.length) return h + '<p class="v5-kucuk-not">' + esc(t(M.bagYok)) + "</p>";
+      return h + bs.map(function (r) {
+        var obur = r.source === n.id ? r.target : r.source;
+        return '<p><a href="#" data-git="' + esc(obur) + '" style="color:#eda100">' + esc(adi(obur)) + '</a> · <span style="color:#b5aa93">' + esc(t(BAG[r.kind] || { tr: r.kind })) + "</span><br>"
+          + esc(t(r.note)) + (r.cite ? '<br><span class="v5-kucuk-not" style="display:block;margin-top:4px">' + esc(r.cite) + "</span>" : "") + "</p>";
+      }).join("");
+    }
+    function listeAc() {
+      if (!veri) return;
+      o.titret();
+      var html = '<div class="v5-grup" style="margin-top:8px">' + veri.nodes.map(function (n, i) {
+        return '<button type="button" class="v5-satir" data-id="' + esc(n.id) + '"' + (n.id === secili ? ' aria-current="true"' : "") + '><span><span style="color:#9b9078;margin-right:10px">' + (i + 1) + "</span>" + esc(t(n.name))
+          + "<small>" + esc(t(n.short)) + "</small></span>" + (n.id === secili ? '<span style="color:#eda100">●</span>' : "") + "</button>";
+      }).join("") + '</div><button type="button" class="v5-satir" data-butun style="margin-top:12px;border-radius:20px;background:#1a1611;border:1px solid rgba(244,238,223,.09)"><span>' + esc(t(M.butunCizim)) + '</span><span class="v5-satir__ok">' + o.svg("sag", 18, 2.2) + "</span></button><div style=\"height:12px\"></div>";
+      o.sayfaAc(t(M.ayarlar), html, function (g) {
+        g.onclick = function (e) {
+          var b = e.target.closest("[data-id], [data-butun]");
+          if (!b) return;
+          o.sayfaKapat();
+          if (b.hasAttribute("data-butun")) o.git("hal"); else sec(b.dataset.id, true);
+        };
+      });
+    }
+
+    yazBas();
+    o.json("data/ibn-arabi/hal.json").then(function (d) {
+      veri = d;
+      if (!dugumBulVeri(secili)) secili = d.nodes[0].id;
+      yazBas();
+      ciz();
+      cekmeceYaz();
+      durakaGit(0);
+    }).catch(function () {
+      cek.innerHTML = '<p class="v5-kucuk-not" style="margin:18px 0">' + esc(t(M.yuklenemedi)) + "</p>";
+    });
+    function dugumBulVeri(id) { return veri.nodes.some(function (n) { return n.id === id; }); }
+    var rz = null;
+    window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (!ekran.hidden) { ciz(); konum(duraklar()[durak]); } }, 120); });
+    new MutationObserver(function () { if (!ekran.hidden && veri) { ciz(); konum(duraklar()[durak]); } }).observe(ekran, { attributes: true, attributeFilter: ["hidden"] });
+  }
+
+  window.DostV5Harita = { kur: kur };
+})();

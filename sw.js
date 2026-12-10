@@ -11,7 +11,7 @@
  */
 "use strict";
 
-const CACHE_VERSION = "dost-sw-5a4ad160299f";  // scripts/sri-guncelle.py yazar (içerik özeti) -- elle değiştirme
+const CACHE_VERSION = "dost-sw-5e552e287518";  // scripts/sri-guncelle.py yazar (içerik özeti) -- elle değiştirme
 // F9 (2026-11-07): kurulumda yalnız ÇEKİRDEK önbelleğe girir (ilk ziyarette +924 KB yerine ≈ 0,5 MB, sayfanın zaten
 // indirdikleri); kabuğun geri kalanı (harita verisi/betiği, d3, sarmal, ek yazı tipleri) sayfa uygun bağlantıda ve
 // boştayken "kabuk-tamamla" mesajı gönderince iner (assets/view-loader.js). Veri tasarrufu / yavaş bağlantıda hiç inmez;
@@ -50,6 +50,19 @@ const SHELL_SONRA = [
   "./assets/fonts/SourceSans3-Medium-static.woff2",
   "./assets/fonts/SourceSans3-SemiBold-static.woff2",
   "./assets/helix.js",
+  "./assets/uygulama-v5.css",
+  "./assets/app/v5-harita.js",
+  "./assets/app/v5-esma.js",
+  "./data/ibn-arabi/hal.json",
+  "./data/ibn-arabi/esma.json",
+  "./data/ibn-arabi/sorular.json",
+  "./data/ibn-arabi/bugun-terimler.json",
+  "./data/ibn-arabi/futuhat-atlas-index.json",
+  "./data/ibn-arabi/fusus-atlas-index.json",
+  "./assets/fonts/Newsreader-Latin-var.woff2",
+  "./assets/fonts/Newsreader-LatinExt-var.woff2",
+  "./assets/fonts/Newsreader-Italic-Latin-var.woff2",
+  "./assets/fonts/Amiri-Arabic-400.woff2",
   "./assets/olcum.js",
   "./assets/olcum-olaylari.js",
   "./assets/hata-kaydi.js",
@@ -69,6 +82,7 @@ const SHELL_SONRA = [
   "./assets/ipucu-yerlestir.js",
   "./assets/lightbox.js",
   "./assets/kademe.js",
+  "./assets/uygulama-v5.js",
   "./assets/konum.js",
   "./assets/font-scale.js",
   "./assets/reading-mode.js",

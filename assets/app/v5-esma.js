@@ -1,0 +1,180 @@
+/* Kabuk V5 — Esmâ sekmesi: doksan dokuz noktalı halka (tasarim/uygulama-v5/Esma.dc.html).
+ * Veri: data/ibn-arabi/esma.json (101 düğüm: Zât, Allah ve 99 isim). Dış halka 99 ismi verideki sırayla taşır; noktanın
+ * parlaklığı ismin kutbundan (cemâl / kemâl / celâl / nötr) gelir. İç halka (33 nokta) tasarımdaki gibi süstür, veri taşımaz.
+ * Merkezdeki "الله" tasarımın kendi yazısıdır. Seçili ismin Arapça yazımı verimizde YOK; tasarımdaki sağ üst Arapça ad
+ * bu yüzden gösterilmez (uydurulmaz). assets/esma.js (korunan dosya) kullanılmaz; ayrıntı için oraya bağlantı verilir.
+ * Kurulum: assets/uygulama-v5.js çağırır (DostV5Esma.kur(ekran, ortak)). */
+(function () {
+  "use strict";
+  if (window.DostV5Esma) return;
+  var M = {
+    baslik: { tr: "Esmâ", en: "Names", pt: "Nomes" },
+    alt: { tr: "Daire: O’ndan O’na.", en: "A circle: from Him to Him.", pt: "Um círculo: d’Ele para Ele." },
+    secili: { tr: "Seçili isim · halkada %i. nokta", en: "Selected name · point %i on the ring", pt: "Nome selecionado · ponto %i do anel" },
+    anlami: { tr: "Anlamı", en: "Meaning", pt: "Sentido" },
+    yerler: { tr: "Okuduğumuz yerler", en: "Where we read it", pt: "Onde o lemos" },
+    halka: { tr: "Doksan dokuz isimden oluşan halka. Seçili: %s, %i. nokta. Ok tuşları ya da halkada sürükleme ismi değiştirir.", en: "A ring of ninety-nine names. Selected: %s, point %i. Arrow keys or dragging on the ring change the name.", pt: "Um anel de noventa e nove nomes. Selecionado: %s, ponto %i. As setas ou arrastar no anel mudam o nome." },
+    haritada: { tr: "Esmâ haritasında aç", en: "Open in the Names map", pt: "Abrir no mapa dos Nomes" },
+    kaynakYok: { tr: "Bu isim için kaynak satırı yazmadık.", en: "We have not written a source line for this name.", pt: "Não escrevemos uma linha de fonte para este nome." },
+    kutup: { cemal: { tr: "Cemâl", en: "Beauty (jamal)", pt: "Beleza (jamal)" }, celal: { tr: "Celâl", en: "Majesty (jalal)", pt: "Majestade (jalal)" }, kemal: { tr: "Kemâl", en: "Perfection (kamal)", pt: "Perfeição (kamal)" } },
+    okumalar: { tr: "Okumalar", en: "Readings", pt: "Leituras" },
+    kutupAd: { tr: "Kutup", en: "Pole", pt: "Polo" },
+    yuklenemedi: { tr: "Esmâ verisi şu an yüklenemedi.", en: "The Names data could not load right now.", pt: "Os dados dos Nomes não puderam carregar agora." },
+  };
+  var PARLAKLIK = { cemal: 0.65, kemal: 0.47, celal: 0.3, neutral: 0.38 };
+
+  function kur(ekran, o) {
+    var t = o.t, esc = o.esc;
+    // <em> verinin kendi vurgusudur (esma.json); başka etiket geçmez.
+    var em = function (s) { return esc(s).replace(/&lt;(\/?)em&gt;/g, "<$1em>"); };
+    var isimler = [], sec = 0;
+    ekran.innerHTML = '<h1 class="v5-h1">' + esc(t(M.baslik)) + '</h1><p class="v5-alt-baslik">' + esc(t(M.alt)) + "</p>"
+      + '<div class="v5-halka" tabindex="0" role="slider" aria-valuemin="1" aria-valuemax="99" aria-valuenow="1"></div>'
+      + '<div class="v5-isim-kart" hidden><div class="v5-isim-kart__ad" aria-live="polite"></div><div class="v5-isim-kart__alt"></div>'
+      + '<div class="v5-isim-kart__dugmeler"><button type="button" class="v5-hap-dugme v5-hap-dugme--altin" data-a="anlam">' + esc(t(M.anlami)) + '</button><button type="button" class="v5-hap-dugme v5-hap-dugme--soluk" data-a="yer">' + esc(t(M.yerler)) + "</button></div></div>";
+    o.kucukBaslik(ekran, t(M.baslik));
+    var halka = ekran.querySelector(".v5-halka"), kart = ekran.querySelector(".v5-isim-kart");
+    var noktalar = [];
+
+    function geo() {
+      var W = halka.clientWidth || 390, s = Math.min(1, W / 390);
+      return { W: W, cx: W / 2, cy: 170, R: 150 * s, r: 98 * s };
+    }
+    function ciz() {
+      var g = geo();
+      halka.innerHTML = "";
+      noktalar = [];
+      var parca = document.createDocumentFragment();
+      isimler.forEach(function (n, i) {
+        var a = -Math.PI / 2 + (i * 2 * Math.PI) / isimler.length;
+        var d = document.createElement("div");
+        d.className = "v5-halka__nokta";
+        d.style.left = (g.cx + g.R * Math.cos(a) - 3).toFixed(1) + "px";
+        d.style.top = (g.cy + g.R * Math.sin(a) - 3).toFixed(1) + "px";
+        d.style.width = d.style.height = "6px";
+        d.style.background = "rgba(244,238,223," + (PARLAKLIK[n.pole] || 0.38) + ")";
+        noktalar.push(d);
+        parca.appendChild(d);
+      });
+      for (var k = 0; k < 33; k++) {
+        var b = -Math.PI / 2 + (k * 2 * Math.PI) / 33, e = document.createElement("div");
+        e.className = "v5-halka__nokta";
+        e.setAttribute("aria-hidden", "true");
+        e.style.left = (g.cx + g.r * Math.cos(b) - 2.5).toFixed(1) + "px";
+        e.style.top = (g.cy + g.r * Math.sin(b) - 2.5).toFixed(1) + "px";
+        e.style.width = e.style.height = "5px";
+        e.style.background = "rgba(237,161,0," + (0.25 + (k % 5) * 0.075).toFixed(2) + ")";
+        parca.appendChild(e);
+      }
+      var m = document.createElement("div");
+      m.className = "v5-halka__merkez";
+      m.setAttribute("lang", "ar");
+      m.setAttribute("aria-hidden", "true");
+      m.style.left = (g.cx - 50) + "px";
+      m.style.top = (g.cy - 50) + "px";
+      m.textContent = "الله";
+      parca.appendChild(m);
+      halka.appendChild(parca);
+      isaretle();
+    }
+    function isaretle() {
+      noktalar.forEach(function (d, i) {
+        var s = i === sec;
+        d.style.transform = s ? "scale(2.1667)" : "";
+        d.style.background = s ? "#eda100" : "rgba(244,238,223," + (PARLAKLIK[isimler[i].pole] || 0.38) + ")";
+        d.style.boxShadow = s ? "0 0 0 3.2px rgba(237,161,0,.22)" : "";
+        d.style.zIndex = s ? "2" : "";
+      });
+      var n = isimler[sec];
+      if (!n) return;
+      kart.hidden = false;
+      kart.querySelector(".v5-isim-kart__ad").textContent = t(n.name);
+      kart.querySelector(".v5-isim-kart__alt").textContent = t(M.secili).replace("%i", sec + 1);
+      halka.setAttribute("aria-valuenow", String(sec + 1));
+      halka.setAttribute("aria-valuetext", t(n.name));
+      halka.setAttribute("aria-label", t(M.halka).replace("%s", t(n.name)).replace("%i", sec + 1));
+    }
+    function sec2(i, dokunus) {
+      i = ((i % isimler.length) + isimler.length) % isimler.length;
+      if (i === sec) return;
+      sec = i;
+      if (dokunus) o.titret();
+      isaretle();
+    }
+    // Halkada dokunma ve sürükleme: parmağın açısı en yakın noktayı seçer (tek noktaya isabet ettirmek gerekmez).
+    function acidanSira(e) {
+      var r = halka.getBoundingClientRect(), g = geo();
+      var x = e.clientX - r.left - g.cx, y = e.clientY - r.top - g.cy;
+      var uz = Math.hypot(x, y);
+      if (uz < g.r * 0.55 || uz > g.R + 40) return -1;
+      var a = Math.atan2(y, x) + Math.PI / 2;
+      if (a < 0) a += 2 * Math.PI;
+      return Math.round((a / (2 * Math.PI)) * isimler.length) % isimler.length;
+    }
+    var surukle = false, pid = null;
+    halka.addEventListener("pointerdown", function (e) {
+      var i = acidanSira(e);
+      if (i < 0) return;
+      surukle = true; pid = e.pointerId;
+      o.gk(function () { halka.setPointerCapture(pid); });
+      sec2(i, true);
+    });
+    halka.addEventListener("pointermove", function (e) { if (!surukle || e.pointerId !== pid) return; var i = acidanSira(e); if (i >= 0) sec2(i, true); });
+    var bit = function () { surukle = false; };
+    halka.addEventListener("pointerup", bit);
+    halka.addEventListener("pointercancel", bit);
+    halka.addEventListener("keydown", function (e) {
+      var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, PageDown: 9, PageUp: -9 }[e.key];
+      if (e.key === "Home") { e.preventDefault(); sec2(0, true); return; }
+      if (e.key === "End") { e.preventDefault(); sec2(isimler.length - 1, true); return; }
+      if (e.key === "Enter") { e.preventDefault(); anlamAc(); return; }
+      if (!d) return;
+      e.preventDefault();
+      sec2(sec + d, true);
+    });
+    kart.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-a]");
+      if (!b) return;
+      o.titret();
+      if (b.dataset.a === "anlam") anlamAc(); else yerlerAc();
+    });
+    function anlamAc() {
+      var n = isimler[sec];
+      if (!n) return;
+      var kutup = M.kutup[n.pole];
+      var html = '<p style="color:#f4eedf">' + em(t(n.short)) + "</p>" + (kutup ? '<p class="v5-kucuk-not" style="font-size:13px;color:#b5aa93">' + esc(t(M.kutupAd)) + ": " + esc(t(kutup)) + "</p>" : "")
+        + "<p>" + em(t(n.summary)) + "</p>";
+      var ins = n.insights || [];
+      if (ins.length) html += "<h3>" + esc(t(M.okumalar)) + "</h3>" + ins.map(function (x) { return "<p><strong style=\"color:#f4eedf\">" + esc(t(x.label)) + "</strong><br>" + em(t(x.text)) + "</p>"; }).join("");
+      o.sayfaAc(t(n.name), html + haritaDugme(n), baglaHarita(n));
+    }
+    function yerlerAc() {
+      var n = isimler[sec];
+      if (!n) return;
+      var k = n.sources || [];
+      var html = k.length ? '<div class="v5-grup" style="margin-top:8px">' + k.map(function (s) { return '<div class="v5-grup__oge" style="font-size:15px;line-height:21px;color:#d8cfbb">' + esc(typeof s === "string" ? s : t(s)) + "</div>"; }).join("") + "</div>"
+        : '<p>' + esc(t(M.kaynakYok)) + "</p>";
+      o.sayfaAc(t(M.yerler) + " · " + t(n.name), html + haritaDugme(n), baglaHarita(n));
+    }
+    function haritaDugme() {
+      return '<button type="button" class="v5-satir" data-harita style="margin:16px 0 12px;border-radius:20px;background:#1a1611;border:1px solid rgba(244,238,223,.09)"><span>' + esc(t(M.haritada)) + '</span><span class="v5-satir__ok">' + o.svg("sag", 18, 2.2) + "</span></button>";
+    }
+    function baglaHarita(n) {
+      return function (g) { g.onclick = function (e) { if (e.target.closest("[data-harita]")) { o.sayfaKapat(true); o.git("esma", n.id); } }; };
+    }
+
+    o.json("data/ibn-arabi/esma.json").then(function (d) {
+      isimler = (d.nodes || []).filter(function (n) { return n.id !== "zat" && n.id !== "allah"; });
+      var r = -1;
+      isimler.forEach(function (n, i) { if (n.id === "rahman") r = i; });
+      sec = r >= 0 ? r : 0;
+      ciz();
+    }).catch(function () {
+      halka.innerHTML = '<p class="v5-bos" style="padding:0 16px">' + esc(t(M.yuklenemedi)) + "</p>";
+    });
+    var rz = null;
+    window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (isimler.length && !ekran.hidden) ciz(); }, 120); });
+  }
+
+  window.DostV5Esma = { kur: kur };
+})();
