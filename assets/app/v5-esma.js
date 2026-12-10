@@ -36,11 +36,55 @@
     var halka = ekran.querySelector(".v5-halka"), kart = ekran.querySelector(".v5-isim-kart");
     var noktalar = [];
 
+    // Yerleşim (2026-12-10, ilk gerçek cihaz geri bildirimi: Android ~450 px, tarayıcı çubukları açık): kart eskiden sabit top:508 px'teydi;
+    // kısa ekranda ve uzun (2-4 satıra saran) isimlerde düğmeler sekme çubuğunun altında kalıyordu. Artık halka ve kart, sekme çubuğunun
+    // üstündeki gerçek boşluğa göre kurulur: kart en çok 2 satırlık başlıkla (bkz. adSigdir) çubuğun 12 px üstüne sığar, halka kalan
+    // yüksekliği alır (en çok tasarımdaki 340 px). Boşluk 120 px'ten azsa (yatay ya da çok kısa ekran) halka 120 px kalır ve sayfa kayar.
+    var duzen = { top: 150, H: 340, alt: 9999, dar: false };
+    var pay = document.createElement("div");
+    pay.className = "v5-esma-pay";
+    pay.setAttribute("aria-hidden", "true");
+    ekran.appendChild(pay);
+    function altSinir() {
+      var er = ekran.getBoundingClientRect(), bar = document.querySelector(".v5-sekmeler");
+      var br = bar && !bar.hidden && bar.getClientRects().length ? bar.getBoundingClientRect().top : er.bottom;
+      return Math.min(br, er.bottom) - er.top - 12;
+    }
+    function duzenle() {
+      var ab = ekran.querySelector(".v5-alt-baslik");
+      var top = 150;
+      if (ab && ab.offsetHeight) top = Math.min(150, ab.offsetTop + ab.offsetHeight + 6);
+      var ad = kart.querySelector(".v5-isim-kart__ad");
+      var kh2 = kart.hidden ? 190 : kart.offsetHeight - ad.offsetHeight + 60;   // 2 satırlık başlıkla kart boyu
+      var alt = altSinir(), bos = alt - kh2 - 8 - top;
+      duzen = { top: top, H: Math.max(120, Math.min(340, bos)), alt: alt, dar: bos < 120 };
+      halka.style.top = top + "px";
+      halka.style.height = duzen.H + "px";
+    }
+    function kartYerlestir() {
+      if (kart.hidden) return;
+      var kt = duzen.top + duzen.H + 18;
+      if (!duzen.dar) kt = Math.max(duzen.top + duzen.H + 8, Math.min(kt, duzen.alt - kart.offsetHeight));
+      kart.style.top = kt.toFixed(0) + "px";
+      // Kart mutlak konumlu; yalnız sığmadığında içerik boyu kaydırmaya katılsın diye akıştaki pay öğesi uzatılır.
+      pay.style.height = duzen.dar ? Math.max(0, kt + kart.offsetHeight - pay.offsetTop) + "px" : "0px";
+    }
+    // Uzun isim (EN/PT'de 4 satıra kadar saran): yazı en çok 2 satıra sığana dek küçülür; yine sığmazsa CSS 2 satırda keser
+    // (tam ad aria-live metninde ve Anlamı sayfasının başlığında durur).
+    var BOYLAR = [[26, 30], [22, 26], [19, 23], [17, 21]];
+    function adSigdir(ad) {
+      for (var i = 0; i < BOYLAR.length; i++) {
+        ad.style.fontSize = BOYLAR[i][0] + "px"; ad.style.lineHeight = BOYLAR[i][1] + "px";
+        if (ad.scrollHeight <= BOYLAR[i][1] * 2 + 1) return;
+      }
+    }
     function geo() {
-      var W = halka.clientWidth || 390, s = Math.min(1, W / 390);
-      return { W: W, cx: W / 2, cy: 170, R: 150 * s, r: 98 * s };
+      var W = halka.clientWidth || 390, s = Math.min(1, W / 390), H = duzen.H;
+      var R = Math.min(150 * s, H / 2 - 14);
+      return { W: W, cx: W / 2, cy: H / 2, R: R, r: R * 98 / 150 };
     }
     function ciz() {
+      duzenle();
       var g = geo();
       halka.innerHTML = "";
       noktalar = [];
@@ -73,6 +117,7 @@
       m.style.left = (g.cx - 50) + "px";
       m.style.top = (g.cy - 50) + "px";
       m.textContent = "الله";
+      if (g.R < 150) m.style.fontSize = Math.max(26, Math.round(50 * g.R / 150)) + "px";   // küçülen halkada merkez yazısı iç halkaya taşmasın
       parca.appendChild(m);
       halka.appendChild(parca);
       isaretle();
@@ -87,9 +132,14 @@
       });
       var n = isimler[sec];
       if (!n) return;
+      var adEl = kart.querySelector(".v5-isim-kart__ad");
+      var ilk = kart.hidden;
       kart.hidden = false;
-      kart.querySelector(".v5-isim-kart__ad").textContent = t(n.name);
+      adEl.textContent = t(n.name);
       kart.querySelector(".v5-isim-kart__alt").textContent = t(M.secili).replace("%i", sec + 1);
+      adSigdir(adEl);
+      if (ilk) { ciz(); return; }
+      kartYerlestir();
       halka.setAttribute("aria-valuenow", String(sec + 1));
       halka.setAttribute("aria-valuetext", t(n.name));
       halka.setAttribute("aria-label", t(M.halka).replace("%s", t(n.name)).replace("%i", sec + 1));
