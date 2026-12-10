@@ -76,7 +76,10 @@
       var cubuk = document.querySelector(".v5-sekmeler");
       var sh = (cubuk && cubuk.offsetHeight) || 84;
       var kapaliUst = H - sh - 12 - 176;
-      return { W: W, H: H, sh: sh, kapaliUst: kapaliUst, cx: W / 2, A: 75 * Math.min(1, W / 390), ust: 134, alt: Math.max(260, kapaliUst - 30) };
+      // Başlığın üst boşluğu güvenli alan şeridine bağlı (--v5-ust: tasarımda 62 px, tarayıcı sekmesinde daha az): sarmalın tepesi (tasarımda 134)
+      // ve tam açık çekmecenin üst durağı (tasarımda 96) onunla birlikte kayar.
+      var bu = parseFloat(getComputedStyle(bas).paddingTop); if (!(bu > 0)) bu = 62;
+      return { W: W, H: H, sh: sh, kapaliUst: kapaliUst, cx: W / 2, A: 75 * Math.min(1, W / 390), ust: bu + 72, tamUst: bu + 34, alt: Math.max(260, kapaliUst - 30) };
     }
     function el(ad, at, ana) { var e = document.createElementNS(NS, ad); for (var k in at) e.setAttribute(k, at[k]); if (ana) ana.appendChild(e); return e; }
     function cift(n) { var p = t(n.name).split(/ (?:ve|and|e) /); return p.length === 2 ? p : null; }
@@ -162,7 +165,7 @@
     function duraklar() {
       var g = geometri();
       var yarim = Math.round(g.H * 0.54);
-      return [0, -Math.max(0, yarim - 176), -Math.max(0, g.kapaliUst - 96)];
+      return [0, -Math.max(0, yarim - 176), -Math.max(0, g.kapaliUst - g.tamUst)];
     }
     // Çekmecenin alt kenarı sekme çubuğunun üstünde sabit kalır; durak değiştikçe yüksekliği büyür (tasarımdaki 176 px kapalı hâl).
     function konum(v) { cek.style.height = Math.round(176 - v) + "px"; }

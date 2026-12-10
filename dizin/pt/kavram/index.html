@@ -95,7 +95,9 @@
 
   .v5d-ust, .v5d-sekmeler { display: none; }
   @media (max-width: 640px) and (orientation: portrait) {
-    :root { --v5d-ust-h: calc(46px + max(54px, env(safe-area-inset-top, 0px))); --v5d-sekme-h: calc(50px + max(34px, env(safe-area-inset-bottom, 0px)));
+    :root { --v5-ust-bant: max(env(safe-area-inset-top, 0px), 12px); --v5-alt: max(env(safe-area-inset-bottom, 0px), 0px);
+      --v5-sekme-ic: 49px; --v5-sekme-pad: 3px; --v5-sekme-oge: 46px;
+      --v5d-ust-h: calc(46px + var(--v5-ust-bant)); --v5d-sekme-h: calc(var(--v5-sekme-ic) + var(--v5-alt));
       --v5d-cubuk: rgba(245,238,221,.86); --v5d-cubuk-cizgi: rgba(42,34,24,.1); --v5d-yazi: #2a2218; --v5d-vurgu: #8a5a00;
       scroll-padding-top: calc(var(--v5d-ust-h) + 12px); scroll-padding-bottom: calc(var(--v5d-sekme-h) + 12px); }
     body { padding-top: var(--v5d-ust-h); padding-bottom: calc(var(--v5d-sekme-h) + 16px); }
@@ -104,7 +106,7 @@
     .ust .marka, .ust .kume { display: none; }
     .ust { justify-content: flex-end; }
     .v5d-ust { position: fixed; left: 0; right: 0; top: 0; z-index: 32; height: var(--v5d-ust-h); box-sizing: border-box;
-      padding: max(54px, env(safe-area-inset-top, 0px)) 8px 0; display: flex; align-items: center; justify-content: space-between;
+      padding: var(--v5-ust-bant) 8px 0; display: flex; align-items: center; justify-content: space-between;
       background: var(--v5d-cubuk); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
       border-bottom: 1px solid var(--v5d-cubuk-cizgi); color: var(--v5d-yazi); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
     .v5d-ust__geri { min-width: 76px; max-width: 34%; height: 44px; display: flex; align-items: center; color: var(--v5d-vurgu); font-size: 17px; line-height: 1; white-space: nowrap; overflow: hidden; text-decoration: none; }
@@ -113,12 +115,18 @@
     .v5d-ust__ad { flex: 1; min-width: 0; margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
     .v5d-ust__sag { width: 76px; height: 44px; display: flex; align-items: center; justify-content: flex-end; padding: 0 10px 0 0; color: var(--v5d-vurgu); }
     .v5d-sekmeler { position: fixed; left: 0; right: 0; bottom: 0; z-index: 32; height: var(--v5d-sekme-h); box-sizing: border-box; margin: 0;
-      padding: 8px max(6px, env(safe-area-inset-right, 0px)) 0 max(6px, env(safe-area-inset-left, 0px)); display: flex;
+      padding: var(--v5-sekme-pad) max(6px, env(safe-area-inset-right, 0px)) 0 max(6px, env(safe-area-inset-left, 0px)); display: flex;
       background: rgba(18,15,11,.84); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); border-top: 1px solid rgba(244,238,223,.1);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif; font-size: 11px; line-height: 13px; font-weight: 600; -webkit-font-smoothing: antialiased; }
-    .v5d-sekme { flex: 1; height: 50px; display: flex; flex-direction: column; align-items: center; gap: 3px; color: #a89d86; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    .v5d-sekme { flex: 1; height: var(--v5-sekme-oge); display: flex; flex-direction: column; align-items: center; gap: 3px; color: #a89d86; text-decoration: none; -webkit-tap-highlight-color: transparent; }
     .v5d-sekme svg { width: 26px; height: 26px; flex: none; }
     .v5d-ust a:focus-visible, .v5d-sekmeler a:focus-visible { outline: 2px solid #eda100; outline-offset: 2px; }
+  }
+  /* Güvenli alan şeritleri (assets/uygulama-v5.css ile aynı ad ve formül): betiksiz sayfa, ana ekrandan açılış yalnız medya sorgusuyla tanınır. */
+  @media (max-width: 640px) and (orientation: portrait) and (display-mode: standalone), (max-width: 640px) and (orientation: portrait) and (display-mode: fullscreen) {
+    :root { --v5-ust-bant: max(env(safe-area-inset-top, 0px), calc(54px - env(safe-area-inset-top, 0px) * 1000));
+      --v5-alt: max(env(safe-area-inset-bottom, 0px), calc(34px - env(safe-area-inset-bottom, 0px) * 1000));
+      --v5-sekme-ic: 50px; --v5-sekme-pad: 8px; --v5-sekme-oge: 50px; }
   }
   @media (max-width: 640px) and (orientation: portrait) and (prefers-color-scheme: dark) {
     :root { --v5d-cubuk: rgba(18,15,11,.84); --v5d-cubuk-cizgi: rgba(244,238,223,.1); --v5d-yazi: #f4eedf; --v5d-vurgu: #eda100; }

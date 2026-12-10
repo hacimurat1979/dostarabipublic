@@ -7,7 +7,7 @@
 
 
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.clarity.ms 'sha256-FymdAPeRJYNxSAbI40jRlTn474LDJzo0pXptmKOdL6k=' 'sha256-BnbsGSl7WyE1jgb27sXRPZP6WSj8J9lP8UDOe6/w81g=' 'sha256-5p9fEFSW4ipO0627r6QRZhoF0QEbZT1aHbQX+214xTs=' 'sha256-3qpOAhgoCkTGrcgfkBfXT459zvlhQBlNdRIbgvqP52c=' 'sha256-Y4uA5A85SlWr0l99JJijomiJJ9UbZgnszk+5HBCBePU=' 'sha256-I9myiFw/kpsSKl+DkgWeXveEp8xXxZ3EesVJcy3Ir+Q=' 'sha256-t0HWAZjK9QyBi5MEg4FhgpmMle9E0MdjOEr9M7yRiAU=' 'sha256-ikE07t9uJHA+BbC0vkdmGzleTJ26F06pfNHHFXboeas=' 'sha256-tQe2e9kpELajnP1Qa79d7lAkO1zVLJsolX/ccdBXDdc=' 'sha256-2XxCAwzF84pe9t92rItm8lmytos0BsBPnMRFsl3U0zs=' 'sha256-OAZAcGSTibJNjsBAg/BZjKhko+EOVH8xNBs7V6uEWqY=' 'sha256-9x0muhNKu3q09uXUeEiNF5kI+tFnK1T83SYqaFHIFEQ=' 'sha256-YPOoBj53el4b8to7myWxSVQtjhJuBz18PQ5iKL6xQCg=' 'sha256-jIT0ryJLCJig40cC+ytVPz6VYfBXWvbfD5x96eAutOM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.clarity.ms https://c.bing.com https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://wispy-credit-852c.hacimurat-karaman.workers.dev https://dost-hata-kaydi.hacimurat-karaman.workers.dev https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.clarity.ms 'sha256-FymdAPeRJYNxSAbI40jRlTn474LDJzo0pXptmKOdL6k=' 'sha256-BnbsGSl7WyE1jgb27sXRPZP6WSj8J9lP8UDOe6/w81g=' 'sha256-5p9fEFSW4ipO0627r6QRZhoF0QEbZT1aHbQX+214xTs=' 'sha256-3qpOAhgoCkTGrcgfkBfXT459zvlhQBlNdRIbgvqP52c=' 'sha256-Y4uA5A85SlWr0l99JJijomiJJ9UbZgnszk+5HBCBePU=' 'sha256-I9myiFw/kpsSKl+DkgWeXveEp8xXxZ3EesVJcy3Ir+Q=' 'sha256-HPk4tvf43Xamy4d3LZ62oXRVm2p8wZmi6GZEWqy/CDs=' 'sha256-ikE07t9uJHA+BbC0vkdmGzleTJ26F06pfNHHFXboeas=' 'sha256-tQe2e9kpELajnP1Qa79d7lAkO1zVLJsolX/ccdBXDdc=' 'sha256-2XxCAwzF84pe9t92rItm8lmytos0BsBPnMRFsl3U0zs=' 'sha256-OAZAcGSTibJNjsBAg/BZjKhko+EOVH8xNBs7V6uEWqY=' 'sha256-9x0muhNKu3q09uXUeEiNF5kI+tFnK1T83SYqaFHIFEQ=' 'sha256-YPOoBj53el4b8to7myWxSVQtjhJuBz18PQ5iKL6xQCg=' 'sha256-jIT0ryJLCJig40cC+ytVPz6VYfBXWvbfD5x96eAutOM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.clarity.ms https://c.bing.com https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://wispy-credit-852c.hacimurat-karaman.workers.dev https://dost-hata-kaydi.hacimurat-karaman.workers.dev https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms; object-src 'none'; base-uri 'self'">
 
 <base href="/">
 <script>try{location.protocol==="http:"&&/^(www\.)?dostarabi\.com$/.test(location.hostname)&&location.replace("https://"+location.hostname+location.pathname+location.search+location.hash)}catch{}try{var __d=document.documentElement,__s=localStorage.getItem("dost-theme");__d.setAttribute("data-theme",__s==="light"||__s==="dark"?__s:window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),__d.classList.add("tema-ilk");var __k=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){__d.classList.remove("tema-ilk")})})};document.readyState==="complete"?__k():window.addEventListener("load",__k)}catch{}</script>
@@ -148,6 +148,8 @@
         } catch (e) {}
         try { if (/^(?:v4|v3|v2|eski)$/.test(localStorage.getItem("dost-kabuk") || "")) v5 = false; } catch (e) {}
         if (v5 && document.documentElement.classList.contains("dost-uygulama") && matchMedia("(max-width: 640px) and (orientation: portrait)").matches) document.documentElement.classList.add("uyg-v5");
+        // Güvenli alan şeritleri: ana ekrandan açılınca tasarımın bantları (uygulama-v5.css --v5-ust-bant / --v5-alt), tarayıcı sekmesinde ince bant.
+        if (matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true) document.documentElement.classList.add("v5-tam-ekran");
         // Açılış ekranı: yalnız ana ekrandan (tam ekran) açılınca, kabuk ilk çizilene dek; uygulama-v5.js kaldırır, 4 sn sonra kendiliğinden de kalkar.
         if (document.documentElement.classList.contains("uyg-v5") && (matchMedia("(display-mode: standalone)").matches || navigator.standalone === true)) {
           var ac = document.createElement("div");
@@ -411,11 +413,11 @@
   <script src="assets/theme.js" defer integrity="sha384-+2bu/X6oDGtmbE6X5866mLu5oXjQvWbZGVdlzUTs+4gvrnlQBw0A6h9CSS5/fDjo"></script>
   <script src="assets/seyr.js" defer integrity="sha384-jBrbWeSN0TSWCI0mJ8tyHRlL5CYqe1tIG5dQFj12xS1qhzCRvnjDhenngjZ8Ddti"></script>
   <script src="assets/vendor/d3-custom.min.js" defer integrity="sha384-k/birSUpT26+T+9Bq9AtcVVDxNlh8ThhBxqX2iTUj656KnoUaNO07aGmVEBBpbpM"></script>
-  <script src="assets/i18n.js" defer integrity="sha384-rSOBSprIAP+fwxYa7tfJlRLT7gS8lIUbNWmscRmTVnQ9uf5EoEUEwSe8QRmqx4s0"></script>
+  <script src="assets/i18n.js" defer integrity="sha384-rl2p2jjqwGMwaLgBnGrPJEBq6N1oyJHLLDY4AP86C6o66IvouHhlXpAEyVrQ/iwK"></script>
   
-  <script src="assets/view-loader.js" defer integrity="sha384-v2L9+uLn+Qo3DvKWz7NtjplEaWQ4PdhNJCQ2/1ay7chLvsiZ0JcttUeQm00uaSV2"></script>
+  <script src="assets/view-loader.js" defer integrity="sha384-AP2y59h5UvONMIzQqDBywQZxTZOD+QyOG9bWch4NPAnXDCIwehTIWDRzPQSthU/c"></script>
   <script src="assets/view-status.js" defer integrity="sha384-Lg2rib8WJI+aBsijCGX4VFzV8bOCQnbZ5XGSQ1dsVXaC/eyMvO4MIxCu/rnN3n1u"></script>
-  <script src="assets/graph-utils.js" defer integrity="sha384-Y17CMudU8vIhJG69+8qVHEATg2wL35976j7cm44AVfg2sFaHu5BqRAqdRZC/z3NZ"></script>
+  <script src="assets/graph-utils.js" defer integrity="sha384-hb+0M310RWBHmiwKCfmXvb7z2QcNczGSaROdCedbxr7UzVEmiwiANFeAxwjE1pCn"></script>
   
   <script src="assets/seyr-bolgeler.js" defer integrity="sha384-JV0u3xVjas7/WXKnrm98cGzg2XjNS4K/p5gbL5LImhtULBJlMTOgg7FNIJmQ27q8"></script>
   <script src="assets/seyr-esik.js" defer integrity="sha384-Gd5PEEi7XMazJGMnDCFdfghs2P83GOiTJx6n8o4UScnedLm5Ai0Uma0UBoZCYk5l"></script>
@@ -441,6 +443,7 @@
   <script src="assets/honorifics.js" defer integrity="sha384-4pkOz7AhKz4hfayCjVwI0tC5sh9nK7UpMfHotTlHX3mZMHnNgeXPLaFRDrYQYoWq"></script>
   <script src="assets/anlamsal-yakin.js" defer integrity="sha384-cC2FA+K8gkvmcACNOyARMVcQBvxw6H6Mg//Uws+sJmcuOkPaVYalHfyu5R8km5qL"></script>
   
+  <script src="assets/yol-yok.js" defer integrity="sha384-yBFv7OUbWtrSUzRhmxwoqmUsdHq66yCxcriPyn2IzJ0TqA25YKuz/7W5jePxYo5u"></script>
   <script src="assets/ontology.js" defer integrity="sha384-INVb03dwNni8tL/FGoBJBKRZxCM6VIwvjVcw3+iTUfUyeaIS+tYE+gtL0/1RvKJn"></script>
   <script src="assets/hareket.js" defer integrity="sha384-lbyD3GDgRO1RrthK/obx0D6Ol12/Hva6Tv1eWlPUehk8fQV+0yqVbDie9RiXZpyy"></script>
   <script src="assets/harita-erisim.js" defer integrity="sha384-UGW1aqqCTAx6GszZcM+3Vz/wirm5MFQGF+y7MxHfE6ysklOCd1CsW8g6DE4PF4HH"></script>
