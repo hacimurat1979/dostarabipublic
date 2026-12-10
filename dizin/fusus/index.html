@@ -92,9 +92,42 @@
   ul.liste a { font-weight: 600; text-underline-offset: 3px; }
   .alt, .kunye, .ozet { display: block; color: var(--text-muted); font-size: 0.92rem; }
   .ozet { color: var(--text-secondary); margin-top: 2px; }
+
+  .v5d-ust, .v5d-sekmeler { display: none; }
+  @media (max-width: 640px) and (orientation: portrait) {
+    :root { --v5d-ust-h: calc(46px + max(54px, env(safe-area-inset-top, 0px))); --v5d-sekme-h: calc(50px + max(34px, env(safe-area-inset-bottom, 0px)));
+      --v5d-cubuk: rgba(245,238,221,.86); --v5d-cubuk-cizgi: rgba(42,34,24,.1); --v5d-yazi: #2a2218; --v5d-vurgu: #8a5a00;
+      scroll-padding-top: calc(var(--v5d-ust-h) + 12px); scroll-padding-bottom: calc(var(--v5d-sekme-h) + 12px); }
+    body { padding-top: var(--v5d-ust-h); padding-bottom: calc(var(--v5d-sekme-h) + 16px); }
+    main { padding-top: 16px; }
+    main li > a { min-width: 44px; box-sizing: border-box; }
+    .ust .marka, .ust .kume { display: none; }
+    .ust { justify-content: flex-end; }
+    .v5d-ust { position: fixed; left: 0; right: 0; top: 0; z-index: 32; height: var(--v5d-ust-h); box-sizing: border-box;
+      padding: max(54px, env(safe-area-inset-top, 0px)) 8px 0; display: flex; align-items: center; justify-content: space-between;
+      background: var(--v5d-cubuk); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+      border-bottom: 1px solid var(--v5d-cubuk-cizgi); color: var(--v5d-yazi); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    .v5d-ust__geri { min-width: 76px; max-width: 34%; height: 44px; display: flex; align-items: center; color: var(--v5d-vurgu); font-size: 17px; line-height: 1; white-space: nowrap; overflow: hidden; text-decoration: none; }
+    .v5d-ust__geri span { overflow: hidden; text-overflow: ellipsis; }
+    .v5d-ust__geri svg { flex: none; }
+    .v5d-ust__ad { flex: 1; min-width: 0; margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+    .v5d-ust__sag { width: 76px; height: 44px; display: flex; align-items: center; justify-content: flex-end; padding: 0 10px 0 0; color: var(--v5d-vurgu); }
+    .v5d-sekmeler { position: fixed; left: 0; right: 0; bottom: 0; z-index: 32; height: var(--v5d-sekme-h); box-sizing: border-box; margin: 0;
+      padding: 8px max(6px, env(safe-area-inset-right, 0px)) 0 max(6px, env(safe-area-inset-left, 0px)); display: flex;
+      background: rgba(18,15,11,.84); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); border-top: 1px solid rgba(244,238,223,.1);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif; font-size: 11px; line-height: 13px; font-weight: 600; -webkit-font-smoothing: antialiased; }
+    .v5d-sekme { flex: 1; height: 50px; display: flex; flex-direction: column; align-items: center; gap: 3px; color: #a89d86; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    .v5d-sekme svg { width: 26px; height: 26px; flex: none; }
+    .v5d-ust a:focus-visible, .v5d-sekmeler a:focus-visible { outline: 2px solid #eda100; outline-offset: 2px; }
+  }
+  @media (max-width: 640px) and (orientation: portrait) and (prefers-color-scheme: dark) {
+    :root { --v5d-cubuk: rgba(18,15,11,.84); --v5d-cubuk-cizgi: rgba(244,238,223,.1); --v5d-yazi: #f4eedf; --v5d-vurgu: #eda100; }
+  }
+  @media print { .v5d-ust, .v5d-sekmeler { display: none !important; } }
 </style>
 </head>
 <body>
+<header class="v5d-ust" aria-label="Sayfa üstü"><a class="v5d-ust__geri" href="/dizin/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg><span>Dizin</span></a><p class="v5d-ust__ad" aria-hidden="true">Füsûsu&#x27;l-Hikem nedir? 27 Fass Dizini</p><a class="v5d-ust__sag" href="/?v5=ara" aria-label="Ara"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a></header>
 <main>
   <div class="ust"><a class="marka" href="/"><span class="halka" aria-hidden="true"></span>Dost Arabî</a><span class="kume"><a class="d" href="/?menu=1&don=%2Fdizin%2Ffusus%2F" rel="nofollow" title="Menü"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><line x1="5" y1="7" x2="19" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="5" y1="17" x2="19" y2="17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="ad">Menü</span></a><a class="d" href="/?ara=&don=%2Fdizin%2Ffusus%2F" rel="nofollow" title="Ara"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="15" y1="15" x2="20" y2="20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="ad">Ara</span></a><a class="d" href="/?defter=1&don=%2Fdizin%2Ffusus%2F" rel="nofollow" title="Defterim"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.6l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span class="ad">Defterim</span></a></span><span class="dil-sec" role="group" aria-label="Dil / Language / Idioma"><a href="/dizin/fusus/" hreflang="tr" lang="tr" aria-current="true">TR</a> <a href="/dizin/en/fusus/" hreflang="en" lang="en">EN</a> <a href="/dizin/pt/fusus/" hreflang="pt-BR" lang="pt-BR">PT</a></span></div>
   <nav class="dizinler" aria-label="Dizin / Index / Índice"><a href="/dizin/">Dizin</a><a href="/dizin/futuhat/">Fütûhât</a><a href="/dizin/fusus/" aria-current="page">Füsûs</a><a href="/dizin/miskat/">Mişkât</a><a href="/dizin/kavram/">Kavramlar</a><a href="/dizin/mesnevi/">Mesnevî</a></nav>
@@ -135,5 +168,6 @@
   <p class="giris" style="margin-top:28px"><a href="/fusus/">Füsûs haritası</a> · <a href="/dizin/mesnevi/">Konuk&#x27;un Füsûs şerhinde Mesnevî&#x27;ye gönderilen yerler</a> · <a href="/dizin/">Dizin</a></p>
 
 </main>
+<nav class="v5d-sekmeler" aria-label="Ana sekmeler"><a class="v5d-sekme" href="/?v5=bugun"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg><span>Bugün</span></a><a class="v5d-sekme" href="/?v5=oku"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path stroke-linejoin="round" d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg><span>Oku</span></a><a class="v5d-sekme" href="/?v5=harita"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/></svg><span>Harita</span></a><a class="v5d-sekme" href="/?v5=esma"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="1.5 3.3"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg><span>Esmâ</span></a><a class="v5d-sekme" href="/?v5=sen"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span>Sen</span></a></nav>
 </body>
 </html>
