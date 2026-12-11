@@ -36,6 +36,7 @@
     yuklenemedi: { tr: "Hâller verisi şu an yüklenemedi.", en: "The states data could not load right now.", pt: "Os dados dos estados não puderam carregar agora." },
   };
 
+  var SATIR_MIN = 24;
   function kur(ekran, o) {
     var t = o.t, esc = o.esc;
     var veri = null, secili = "havf-reca", segAd = "anlam", durak = 0, dugumler = [];
@@ -46,7 +47,11 @@
     // A-13 (2026-12-11): odaklanabilen ve oklarla basamak seçilen bir sarmal "img" olamaz (img rolü etkileşimsizdir); adlandırılmış bir grup.
     svg.setAttribute("role", "group");
     svg.setAttribute("aria-roledescription", t({ tr: "sarmal", en: "spiral", pt: "espiral" }));
-    ekran.appendChild(svg);
+    // Dalga 4 (D-07, A-11): dar/kısa ekranda basamaklar arası en az SATIR_MIN px korunur; sığmazsa sarmal uzar ve bu kap dikey kayar.
+    var kap = document.createElement("div");
+    kap.className = "v5-harita-kap";
+    kap.appendChild(svg);
+    ekran.appendChild(kap);
     var bas = document.createElement("div");
     bas.className = "v5-harita-bas";
     ekran.appendChild(bas);
@@ -89,10 +94,13 @@
       if (!veri) return;
       var g = geometri(), ns = veri.nodes, N = ns.length;
       var dTheta = Math.PI / 3, th0 = Math.PI / 6;
-      var adim = (g.alt - g.ust - 20) / (N - 1);
+      var adim = (g.alt - g.ust - 20) / (N - 1), SH = g.H;
+      if (adim < SATIR_MIN) { SH = g.H + Math.ceil(SATIR_MIN * (N - 1) - (g.alt - g.ust - 20)); adim = SATIR_MIN; g.alt = g.ust + 20 + adim * (N - 1); }
+      svg.style.height = SH > g.H ? SH + "px" : "";
+      g.SH = SH;
       var yAt = function (th) { return g.ust + 10 + ((th - th0) / dTheta) * adim; };
       while (svg.firstChild) svg.removeChild(svg.firstChild);
-      svg.setAttribute("viewBox", "0 0 " + g.W + " " + g.H);
+      svg.setAttribute("viewBox", "0 0 " + g.W + " " + SH);
       var defs = el("defs", {}, svg);
       var lg = el("linearGradient", { id: "v5h-fade", gradientUnits: "userSpaceOnUse", x1: 0, y1: g.ust, x2: 0, y2: g.alt }, defs);
       el("stop", { offset: 0, "stop-color": "#eda100", "stop-opacity": ".15" }, lg);
@@ -128,10 +136,36 @@
           var tx = el("text", { x: sol ? p[0] - (sec ? 28 : 14) : p[0] + (sec ? 28 : 14), y: y + (sec ? 6 : 4.5), "text-anchor": sol ? "end" : "start",
             "font-size": sec ? 16 : 13, "font-weight": sec ? 600 : 400, style: sec ? "fill:var(--v5-yazi)" : "fill:var(--v5-ikincil)" }, yazilar);
           tx.textContent = p[1];
+          sigdir(tx, p[1], sol, !!c, g.W);
+          var bb = tx.getBBox();
+          d.kutular = (d.kutular || []).concat([[bb.x - 6, bb.y - 4, bb.x + bb.width + 6, bb.y + bb.height + 4]]);
         });
       });
       var sn = dugumBul(secili);
+      if (sn && SH > g.H) gorunurYap(sn.y, g);
       svg.setAttribute("aria-label", t(M.sarmal).replace("%n", N).replace("%a", t(ns[0].name)).replace("%b", t(ns[N - 1].name)).replace("%s", sn ? t(sn.n.name) : ""));
+    }
+    // Etiket ekrandan taşıyorsa: (tek basamakta) öbür yana geç; olmazsa yazıyı 11 px'e dek küçült; yine olmazsa kısalt (tam ad <title>'da).
+    function sigdir(tx, ad, sol, cift2, W) {
+      var PAY = 4, tasar = function () { var bb = tx.getBBox(); return bb.x < PAY || bb.x + bb.width > W - PAY; };
+      if (!tasar()) return;
+      if (!cift2) {
+        var x = +tx.getAttribute("x"), bosluk = +tx.getAttribute("font-size") === 16 ? 28 : 14, nokta = sol ? x + bosluk : x - bosluk;
+        tx.setAttribute("x", sol ? nokta + bosluk : nokta - bosluk);
+        tx.setAttribute("text-anchor", sol ? "start" : "end");
+        if (!tasar()) return;
+        tx.setAttribute("x", x); tx.setAttribute("text-anchor", sol ? "end" : "start");
+      }
+      for (var fs = +tx.getAttribute("font-size") - 1; fs >= 11 && tasar(); fs--) tx.setAttribute("font-size", fs);
+      if (!tasar()) return;
+      for (var k = ad.length - 1; k > 2 && tasar(); k--) tx.textContent = ad.slice(0, k) + "…";
+      var ttl = document.createElementNS(NS, "title"); ttl.textContent = ad; tx.appendChild(ttl);
+    }
+    // Uzamış sarmalda seçili basamak kapalı çekmecenin üstünde görünür kalır.
+    function gorunurYap(y, g) {
+      var ust = kap.scrollTop + g.ust, alt = kap.scrollTop + g.kapaliUst - 8;
+      if (y < ust) kap.scrollTop = Math.max(0, y - g.ust);
+      else if (y > alt) kap.scrollTop = y - g.kapaliUst + 8 + 24;
     }
     function dugumBul(id) { for (var i = 0; i < dugumler.length; i++) if (dugumler[i].n.id === id) return dugumler[i]; return null; }
     function sec(id, dokunus) {
@@ -141,14 +175,18 @@
       ciz();
       cekmeceYaz();
     }
-    // Dokunulan yere en yakın basamak (yakın basamaklarda tek tek küçük hedefler yerine).
+    // Dokunulan yere en yakın basamak (yakın basamaklarda tek tek küçük hedefler yerine). C-12 (Dalga 4): etiketin kendisine (tam genişliği,
+    // birkaç px payla) dokunmak da o basamağı seçer; noktaya yakınlıkta dikey sapma daha ağır sayılır (satırlar dikey dizilidir: A-11, 6 px kayık dokunuş).
     svg.addEventListener("click", function (e) {
-      var r = svg.getBoundingClientRect(), g = geometri();
-      var px = (e.clientX - r.left) * (g.W / r.width), py = (e.clientY - r.top) * (g.H / r.height);
+      var r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, g = geometri();
+      var px = (e.clientX - r.left) * (vb.width / r.width), py = (e.clientY - r.top) * (vb.height / r.height);
       var en = null, ed = 44;
       dugumler.forEach(function (d) {
+        (d.kutular || []).forEach(function (k) { if (px >= k[0] && px <= k[2] && py >= k[1] && py <= k[3]) { var dd = Math.abs(py - d.y); if (dd < ed) { ed = dd; en = d; } } });
+      });
+      if (!en) dugumler.forEach(function (d) {
         var xs = cift(d.n) ? [d.x, 2 * g.cx - d.x] : [d.x];
-        xs.forEach(function (x) { var dd = Math.hypot(px - x, py - d.y); if (dd < ed) { ed = dd; en = d; } });
+        xs.forEach(function (x) { var dd = Math.hypot((px - x) * 0.5, (py - d.y) * 1.5); if (dd < ed) { ed = dd; en = d; } });
       });
       if (en) sec(en.n.id, true);
     });
@@ -236,6 +274,7 @@
         }).join("") + "</div>"
         + '<button type="button" class="v5-cekmece__satir" data-ac><span>' + esc(t(M.cizimiAc)) + '</span><span style="color:var(--v5-soluk)">' + o.svg("sag", 18, 2.2) + "</span></button>"
         + '<div class="v5-cekmece__govde">' + govde(n, d.i) + "</div>";
+      adSigdir();
       cek.querySelector(".v5-tutamak").onclick = function () { if (cek._yut) return; o.titret(); durakaGit(durak === 0 ? 1 : 0); };
       cek.querySelector("[data-ac]").onclick = function () { o.titret(); o.git("hal", n.id); };
       cek.querySelectorAll("[data-seg]").forEach(function (b) {
@@ -248,6 +287,12 @@
         };
       });
       cek.querySelector(".v5-cekmece__govde").onclick = function (e) { var b = e.target.closest("[data-git]"); if (b) { e.preventDefault(); sec(b.dataset.git, true); } };
+    }
+    function adSigdir() {
+      var a = cek.querySelector(".v5-cekmece__ad");
+      if (!a || !a.clientWidth) return;
+      a.classList.remove("v5-cekmece__ad--uzun");
+      if (a.scrollWidth > a.clientWidth + 1) a.classList.add("v5-cekmece__ad--uzun");
     }
     function adi(id) { var n = veri.nodes.filter(function (x) { return x.id === id; })[0]; return n ? t(n.name) : id; }
     function govde(n, i) {
@@ -300,8 +345,8 @@
     });
     function dugumBulVeri(id) { return veri.nodes.some(function (n) { return n.id === id; }); }
     var rz = null;
-    window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (!ekran.hidden) { ciz(); konum(duraklar()[durak]); } }, 120); });
-    new MutationObserver(function () { if (!ekran.hidden && veri) { ciz(); konum(duraklar()[durak]); } }).observe(ekran, { attributes: true, attributeFilter: ["hidden"] });
+    window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (!ekran.hidden) { ciz(); konum(duraklar()[durak]); adSigdir(); } }, 120); });
+    new MutationObserver(function () { if (!ekran.hidden && veri) { ciz(); konum(duraklar()[durak]); adSigdir(); } }).observe(ekran, { attributes: true, attributeFilter: ["hidden"] });
   }
 
   window.DostV5Harita = { kur: kur };
