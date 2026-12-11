@@ -278,8 +278,9 @@
         g.onclick = function (e) {
           var b = e.target.closest("[data-id], [data-butun]");
           if (!b) return;
-          o.sayfaKapat();
-          if (b.hasAttribute("data-butun")) o.git("hal"); else sec(b.dataset.id, true);
+          // A-05: sayfanın tarih adımı geri alındıktan sonra gezinilir (geri al / it yarışı olmasın).
+          if (b.hasAttribute("data-butun")) o.sayfaKapat(false, function () { o.git("hal"); });
+          else { o.sayfaKapat(); sec(b.dataset.id, true); }
         };
       });
     }

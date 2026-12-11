@@ -45,10 +45,15 @@
     pay.className = "v5-esma-pay";
     pay.setAttribute("aria-hidden", "true");
     ekran.appendChild(pay);
+    // Alt sınır (A-04, 2026-12-11): sekme çubuğu, onun üstüne binen ölçüm bildirimi şeridi (tam ya da küçük hap) ve "Ana ekrana ekle"
+    // kartı -- hangisi en yukarıdaysa. Şerit/kart açılıp kapanınca uygulama-v5.js "dost-v5-alt" olayını yollar, yerleşim tazelenir.
     function altSinir() {
-      var er = ekran.getBoundingClientRect(), bar = document.querySelector(".v5-sekmeler");
-      var br = bar && !bar.hidden && bar.getClientRects().length ? bar.getBoundingClientRect().top : er.bottom;
-      return Math.min(br, er.bottom) - er.top - 12;
+      var er = ekran.getBoundingClientRect(), ust = er.bottom;
+      [".v5-sekmeler", "#consent-banner", ".v5-yukle"].forEach(function (q) {
+        var x = document.querySelector(q);
+        if (x && !x.hidden && x.getClientRects().length) ust = Math.min(ust, x.getBoundingClientRect().top);
+      });
+      return ust - er.top - 12;
     }
     function duzenle() {
       var ab = ekran.querySelector(".v5-alt-baslik");
@@ -210,7 +215,7 @@
       return '<button type="button" class="v5-satir" data-harita style="margin:16px 0 12px;border-radius:20px;background:#1a1611;border:1px solid rgba(244,238,223,.09)"><span>' + esc(t(M.haritada)) + '</span><span class="v5-satir__ok">' + o.svg("sag", 18, 2.2) + "</span></button>";
     }
     function baglaHarita(n) {
-      return function (g) { g.onclick = function (e) { if (e.target.closest("[data-harita]")) { o.sayfaKapat(true); o.git("esma", n.id); } }; };
+      return function (g) { g.onclick = function (e) { if (e.target.closest("[data-harita]")) { o.sayfaKapat(true, function () { o.git("esma", n.id); }); } }; };
     }
 
     o.json("data/ibn-arabi/esma.json").then(function (d) {
@@ -224,6 +229,7 @@
     });
     var rz = null;
     window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (isimler.length && !ekran.hidden) ciz(); }, 120); });
+    window.addEventListener("dost-v5-alt", function () { clearTimeout(rz); rz = setTimeout(function () { if (isimler.length && !ekran.hidden) ciz(); }, 60); });
   }
 
   window.DostV5Esma = { kur: kur };
