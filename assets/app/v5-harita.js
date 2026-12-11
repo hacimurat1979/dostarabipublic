@@ -43,7 +43,9 @@
     var svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", "v5-harita-svg");
     svg.setAttribute("tabindex", "0");
-    svg.setAttribute("role", "img");
+    // A-13 (2026-12-11): odaklanabilen ve oklarla basamak seçilen bir sarmal "img" olamaz (img rolü etkileşimsizdir); adlandırılmış bir grup.
+    svg.setAttribute("role", "group");
+    svg.setAttribute("aria-roledescription", t({ tr: "sarmal", en: "spiral", pt: "espiral" }));
     ekran.appendChild(svg);
     var bas = document.createElement("div");
     bas.className = "v5-harita-bas";
@@ -112,7 +114,7 @@
         var d = { n: n, i: i, x: x, y: y, z: z };
         dugumler.push(d);
         var es = c ? 2 * g.cx - x : null;
-        if (c) el("path", { d: "M" + Math.min(x, es) + " " + y + "H" + Math.max(x, es), stroke: sec ? "#eda100" : "rgba(244,238,223,.2)", "stroke-width": sec ? 1.6 : 1.2 }, katman);
+        if (c) el("path", { d: "M" + Math.min(x, es) + " " + y + "H" + Math.max(x, es), style: sec ? "stroke:var(--v5-altin-zemin)" : "stroke:rgb(var(--v5-yazi-rgb) / .2)", "stroke-width": sec ? 1.6 : 1.2 }, katman);
         var noktalar = c ? [[x, c[0]], [es, c[1]]] : [[x, t(n.name)]];
         noktalar.forEach(function (p) {
           if (sec) {
@@ -120,11 +122,11 @@
             el("circle", { cx: p[0], cy: y, r: 10, fill: "#eda100" }, katman);
           } else {
             var on = c ? 1 : (z + 1) / 2;   // derinlik: arkadaki basamak küçük ve soluk
-            el("circle", { cx: p[0], cy: y, r: (4 + 2 * on).toFixed(1), fill: "#f4eedf", "fill-opacity": (0.3 + 0.3 * on).toFixed(2) }, katman);
+            el("circle", { cx: p[0], cy: y, r: (4 + 2 * on).toFixed(1), style: "fill:var(--v5-yazi)", "fill-opacity": (0.3 + 0.3 * on).toFixed(2) }, katman);
           }
           var sol = p[0] < g.cx - 1 || (Math.abs(p[0] - g.cx) <= 1 && i % 2);
           var tx = el("text", { x: sol ? p[0] - (sec ? 28 : 14) : p[0] + (sec ? 28 : 14), y: y + (sec ? 6 : 4.5), "text-anchor": sol ? "end" : "start",
-            "font-size": sec ? 16 : 13, "font-weight": sec ? 600 : 400, fill: sec ? "#f4eedf" : "#b5aa93" }, yazilar);
+            "font-size": sec ? 16 : 13, "font-weight": sec ? 600 : 400, style: sec ? "fill:var(--v5-yazi)" : "fill:var(--v5-ikincil)" }, yazilar);
           tx.textContent = p[1];
         });
       });
@@ -232,7 +234,7 @@
         + '<div class="v5-seg" role="group">' + ["anlam", "kaynak", "baglanti"].map(function (s) {
           return '<button type="button" data-seg="' + s + '" aria-pressed="' + (s === segAd) + '">' + esc(t(M[s])) + "</button>";
         }).join("") + "</div>"
-        + '<button type="button" class="v5-cekmece__satir" data-ac><span>' + esc(t(M.cizimiAc)) + '</span><span style="color:#9b9078">' + o.svg("sag", 18, 2.2) + "</span></button>"
+        + '<button type="button" class="v5-cekmece__satir" data-ac><span>' + esc(t(M.cizimiAc)) + '</span><span style="color:var(--v5-soluk)">' + o.svg("sag", 18, 2.2) + "</span></button>"
         + '<div class="v5-cekmece__govde">' + govde(n, d.i) + "</div>";
       cek.querySelector(".v5-tutamak").onclick = function () { if (cek._yut) return; o.titret(); durakaGit(durak === 0 ? 1 : 0); };
       cek.querySelector("[data-ac]").onclick = function () { o.titret(); o.git("hal", n.id); };
@@ -249,21 +251,21 @@
     }
     function adi(id) { var n = veri.nodes.filter(function (x) { return x.id === id; })[0]; return n ? t(n.name) : id; }
     function govde(n, i) {
-      if (segAd === "anlam") return '<p style="color:#f4eedf">' + esc(t(n.short)) + "</p><p>" + esc(t(n.summary)) + "</p>";
+      if (segAd === "anlam") return '<p style="color:var(--v5-yazi)">' + esc(t(n.short)) + "</p><p>" + esc(t(n.summary)) + "</p>";
       if (segAd === "kaynak") {
         var ins = n.insights || [];
         if (!ins.length) return '<p class="v5-kucuk-not">' + esc(t(M.kaynakYok)) + "</p>";
-        return "<h3>" + esc(t(M.okuma)) + "</h3>" + ins.map(function (x) { return '<p><strong style="color:#f4eedf">' + esc(t(x.label)) + "</strong><br>" + esc(t(x.text)) + "</p>"; }).join("");
+        return "<h3>" + esc(t(M.okuma)) + "</h3>" + ins.map(function (x) { return '<p><strong style="color:var(--v5-yazi)">' + esc(t(x.label)) + "</strong><br>" + esc(t(x.text)) + "</p>"; }).join("");
       }
       var ns = veri.nodes, h = "<h3>" + esc(t(M.sira)) + "</h3>";
-      if (i > 0) h += '<p><a href="#" data-git="' + esc(ns[i - 1].id) + '" style="color:#eda100">‹ ' + esc(t(M.onceki)) + ": " + esc(t(ns[i - 1].name)) + "</a></p>";
-      if (i < ns.length - 1) h += '<p><a href="#" data-git="' + esc(ns[i + 1].id) + '" style="color:#eda100">' + esc(t(M.sonraki)) + ": " + esc(t(ns[i + 1].name)) + " ›</a></p>";
+      if (i > 0) h += '<p><a href="#" data-git="' + esc(ns[i - 1].id) + '" style="color:var(--v5-altin)">‹ ' + esc(t(M.onceki)) + ": " + esc(t(ns[i - 1].name)) + "</a></p>";
+      if (i < ns.length - 1) h += '<p><a href="#" data-git="' + esc(ns[i + 1].id) + '" style="color:var(--v5-altin)">' + esc(t(M.sonraki)) + ": " + esc(t(ns[i + 1].name)) + " ›</a></p>";
       var bs = (veri.relations || []).filter(function (r) { return r.source === n.id || r.target === n.id; });
       h += "<h3>" + esc(t(M.baglar)) + "</h3>";
       if (!bs.length) return h + '<p class="v5-kucuk-not">' + esc(t(M.bagYok)) + "</p>";
       return h + bs.map(function (r) {
         var obur = r.source === n.id ? r.target : r.source;
-        return '<p><a href="#" data-git="' + esc(obur) + '" style="color:#eda100">' + esc(adi(obur)) + '</a> · <span style="color:#b5aa93">' + esc(t(BAG[r.kind] || { tr: r.kind })) + "</span><br>"
+        return '<p><a href="#" data-git="' + esc(obur) + '" style="color:var(--v5-altin)">' + esc(adi(obur)) + '</a> · <span style="color:var(--v5-ikincil)">' + esc(t(BAG[r.kind] || { tr: r.kind })) + "</span><br>"
           + esc(t(r.note)) + (r.cite ? '<br><span class="v5-kucuk-not" style="display:block;margin-top:4px">' + esc(r.cite) + "</span>" : "") + "</p>";
       }).join("");
     }
@@ -271,9 +273,9 @@
       if (!veri) return;
       o.titret();
       var html = '<div class="v5-grup" style="margin-top:8px">' + veri.nodes.map(function (n, i) {
-        return '<button type="button" class="v5-satir" data-id="' + esc(n.id) + '"' + (n.id === secili ? ' aria-current="true"' : "") + '><span><span style="color:#9b9078;margin-right:10px">' + (i + 1) + "</span>" + esc(t(n.name))
-          + "<small>" + esc(t(n.short)) + "</small></span>" + (n.id === secili ? '<span style="color:#eda100">●</span>' : "") + "</button>";
-      }).join("") + '</div><button type="button" class="v5-satir" data-butun style="margin-top:12px;border-radius:20px;background:#1a1611;border:1px solid rgba(244,238,223,.09)"><span>' + esc(t(M.butunCizim)) + '</span><span class="v5-satir__ok">' + o.svg("sag", 18, 2.2) + "</span></button><div style=\"height:12px\"></div>";
+        return '<button type="button" class="v5-satir" data-id="' + esc(n.id) + '"' + (n.id === secili ? ' aria-current="true"' : "") + '><span><span style="color:var(--v5-soluk);margin-right:10px">' + (i + 1) + "</span>" + esc(t(n.name))
+          + "<small>" + esc(t(n.short)) + "</small></span>" + (n.id === secili ? '<span style="color:var(--v5-altin)">●</span>' : "") + "</button>";
+      }).join("") + '</div><button type="button" class="v5-satir" data-butun style="margin-top:12px;border-radius:20px;background:var(--v5-kart);border:1px solid var(--v5-kart-cizgi)"><span>' + esc(t(M.butunCizim)) + '</span><span class="v5-satir__ok">' + o.svg("sag", 18, 2.2) + "</span></button><div style=\"height:12px\"></div>";
       o.sayfaAc(t(M.ayarlar), html, function (g) {
         g.onclick = function (e) {
           var b = e.target.closest("[data-id], [data-butun]");

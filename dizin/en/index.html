@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-f4XQgh+4h1dtAawje4KDJgyQFdXKCrlJ7F8MH09wHfk='; style-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>Index — Dost Arabî</title>
 <meta name="description" content="Links to every section of Dost Arabî and to its 226 Futuhat parts, 27 Fusus bezels, 101 Mishkat hadiths and 211 concept pages.">
 <link rel="canonical" href="https://dostarabi.com/dizin/en/">
@@ -18,6 +18,7 @@
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#f8f3e6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15110c" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var e=localStorage.getItem("dost-theme");if(e!=="light"&&e!=="dark"){var t=localStorage.getItem("dost-v5-tema");e=t==="gece"?"dark":t==="kagit"||t==="gun"?"light":null}if(!e)return;document.documentElement.setAttribute("data-theme",e);var r=e==="dark"?"#15110c":"#f8f3e6";Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"]'),function(a){a.setAttribute("content",r)})}catch{}})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dost Arabî">
 <meta property="og:locale" content="en_US">
@@ -46,6 +47,17 @@
       --text-secondary: #cfc3a6; --text-muted: #898781; --gridline: #3a2f1c;
       --accent-interactive: #c98500;
     }
+  }
+  /* B-18 (2026-12-11): elle seçilmiş site teması (localStorage; TEMA_BETIK) sistem temasının önüne geçer. */
+  :root[data-theme="light"] {
+    --page-plane: #f8f3e6; --surface-1: #fcf9f2; --text-primary: #2a2113;
+    --text-secondary: #4c4130; --text-muted: #5f5240; --gridline: #e0d4b6;
+    --accent-interactive: #8a6100; color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --page-plane: #15110c; --surface-1: #211d18; --text-primary: #f1e7cf;
+    --text-secondary: #cfc3a6; --text-muted: #898781; --gridline: #3a2f1c;
+    --accent-interactive: #c98500; color-scheme: dark;
   }
   * { box-sizing: border-box; }
   html { scrollbar-width: none; } html::-webkit-scrollbar { width: 0; height: 0; display: none; }
@@ -116,9 +128,9 @@
     .v5d-ust__sag { width: 76px; height: 44px; display: flex; align-items: center; justify-content: flex-end; padding: 0 10px 0 0; color: var(--v5d-vurgu); }
     .v5d-sekmeler { position: fixed; left: 0; right: 0; bottom: 0; z-index: 32; height: var(--v5d-sekme-h); box-sizing: border-box; margin: 0;
       padding: var(--v5-sekme-pad) max(6px, env(safe-area-inset-right, 0px)) 0 max(6px, env(safe-area-inset-left, 0px)); display: flex;
-      background: rgba(18,15,11,.84); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); border-top: 1px solid rgba(244,238,223,.1);
+      background: var(--v5d-cubuk); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); border-top: 1px solid var(--v5d-cubuk-cizgi);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif; font-size: 11px; line-height: 13px; font-weight: 600; -webkit-font-smoothing: antialiased; }
-    .v5d-sekme { flex: 1; height: var(--v5-sekme-oge); display: flex; flex-direction: column; align-items: center; gap: 3px; color: #a89d86; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    .v5d-sekme { flex: 1; height: var(--v5-sekme-oge); display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--v5d-pasif, #635742); text-decoration: none; -webkit-tap-highlight-color: transparent; }
     .v5d-sekme svg { width: 26px; height: 26px; flex: none; }
     .v5d-ust a:focus-visible, .v5d-sekmeler a:focus-visible { outline: 2px solid #eda100; outline-offset: 2px; }
   }
@@ -129,7 +141,12 @@
       --v5-sekme-ic: 50px; --v5-sekme-pad: 8px; --v5-sekme-oge: 50px; }
   }
   @media (max-width: 640px) and (orientation: portrait) and (prefers-color-scheme: dark) {
-    :root { --v5d-cubuk: rgba(18,15,11,.84); --v5d-cubuk-cizgi: rgba(244,238,223,.1); --v5d-yazi: #f4eedf; --v5d-vurgu: #eda100; }
+    :root { --v5d-cubuk: rgba(18,15,11,.84); --v5d-cubuk-cizgi: rgba(244,238,223,.1); --v5d-yazi: #f4eedf; --v5d-vurgu: #eda100; --v5d-pasif: #a89d86; }
+  }
+  /* B-18 (2026-12-11): sitede elle seçilen tema (TEMA_BETIK data-theme koyar) sistem temasının önüne geçer. */
+  @media (max-width: 640px) and (orientation: portrait) {
+    :root[data-theme="dark"] { --v5d-cubuk: rgba(18,15,11,.84); --v5d-cubuk-cizgi: rgba(244,238,223,.1); --v5d-yazi: #f4eedf; --v5d-vurgu: #eda100; --v5d-pasif: #a89d86; }
+    :root[data-theme="light"] { --v5d-cubuk: rgba(245,238,221,.86); --v5d-cubuk-cizgi: rgba(42,34,24,.1); --v5d-yazi: #2a2218; --v5d-vurgu: #8a5a00; --v5d-pasif: #635742; }
   }
   @media print { .v5d-ust, .v5d-sekmeler { display: none !important; } }
 </style>

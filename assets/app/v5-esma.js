@@ -15,6 +15,8 @@
     yerler: { tr: "Okuduğumuz yerler", en: "Where we read it", pt: "Onde o lemos" },
     halka: { tr: "Doksan dokuz isimden oluşan halka. Seçili: %s, %i. nokta. Ok tuşları ya da halkada sürükleme ismi değiştirir.", en: "A ring of ninety-nine names. Selected: %s, point %i. Arrow keys or dragging on the ring change the name.", pt: "Um anel de noventa e nove nomes. Selecionado: %s, ponto %i. As setas ou arrastar no anel mudam o nome." },
     haritada: { tr: "Esmâ haritasında aç", en: "Open in the Names map", pt: "Abrir no mapa dos Nomes" },
+    // A-17 (2026-12-11): kaynak satırları okuduğumuz Türkçe baskıların adlarıdır; EN/PT'de bunu söyleyip satırları lang="tr" ile işaretleriz (uydurma çeviri yok).
+    kaynakTr: { tr: "Bu eserleri Türkçe baskılarından okuduk.", en: "We read these works in their Turkish editions; the lines below give those editions' titles in Turkish.", pt: "Lemos estas obras em suas edições turcas; as linhas abaixo trazem os títulos dessas edições em turco." },
     kaynakYok: { tr: "Bu isim için kaynak satırı yazmadık.", en: "We have not written a source line for this name.", pt: "Não escrevemos uma linha de fonte para este nome." },
     kutup: { cemal: { tr: "Cemâl", en: "Beauty (jamal)", pt: "Beleza (jamal)" }, celal: { tr: "Celâl", en: "Majesty (jalal)", pt: "Majestade (jalal)" }, kemal: { tr: "Kemâl", en: "Perfection (kamal)", pt: "Perfeição (kamal)" } },
     okumalar: { tr: "Okumalar", en: "Readings", pt: "Leituras" },
@@ -101,7 +103,7 @@
         d.style.left = (g.cx + g.R * Math.cos(a) - 3).toFixed(1) + "px";
         d.style.top = (g.cy + g.R * Math.sin(a) - 3).toFixed(1) + "px";
         d.style.width = d.style.height = "6px";
-        d.style.background = "rgba(244,238,223," + (PARLAKLIK[n.pole] || 0.38) + ")";
+        d.style.background = "rgb(var(--v5-yazi-rgb) / " + (PARLAKLIK[n.pole] || 0.38) + ")";
         noktalar.push(d);
         parca.appendChild(d);
       });
@@ -131,7 +133,7 @@
       noktalar.forEach(function (d, i) {
         var s = i === sec;
         d.style.transform = s ? "scale(2.1667)" : "";
-        d.style.background = s ? "#eda100" : "rgba(244,238,223," + (PARLAKLIK[isimler[i].pole] || 0.38) + ")";
+        d.style.background = s ? "var(--v5-altin-zemin)" : "rgb(var(--v5-yazi-rgb) / " + (PARLAKLIK[isimler[i].pole] || 0.38) + ")";
         d.style.boxShadow = s ? "0 0 0 3.2px rgba(237,161,0,.22)" : "";
         d.style.zIndex = s ? "2" : "";
       });
@@ -197,22 +199,23 @@
       var n = isimler[sec];
       if (!n) return;
       var kutup = M.kutup[n.pole];
-      var html = '<p style="color:#f4eedf">' + em(t(n.short)) + "</p>" + (kutup ? '<p class="v5-kucuk-not" style="font-size:13px;color:#b5aa93">' + esc(t(M.kutupAd)) + ": " + esc(t(kutup)) + "</p>" : "")
+      var html = '<p style="color:var(--v5-yazi)">' + em(t(n.short)) + "</p>" + (kutup ? '<p class="v5-kucuk-not" style="font-size:.8125rem;color:var(--v5-ikincil)">' + esc(t(M.kutupAd)) + ": " + esc(t(kutup)) + "</p>" : "")
         + "<p>" + em(t(n.summary)) + "</p>";
       var ins = n.insights || [];
-      if (ins.length) html += "<h3>" + esc(t(M.okumalar)) + "</h3>" + ins.map(function (x) { return "<p><strong style=\"color:#f4eedf\">" + esc(t(x.label)) + "</strong><br>" + em(t(x.text)) + "</p>"; }).join("");
+      if (ins.length) html += "<h3>" + esc(t(M.okumalar)) + "</h3>" + ins.map(function (x) { return "<p><strong style=\"color:var(--v5-yazi)\">" + esc(t(x.label)) + "</strong><br>" + em(t(x.text)) + "</p>"; }).join("");
       o.sayfaAc(t(n.name), html + haritaDugme(n), baglaHarita(n));
     }
     function yerlerAc() {
       var n = isimler[sec];
       if (!n) return;
       var k = n.sources || [];
-      var html = k.length ? '<div class="v5-grup" style="margin-top:8px">' + k.map(function (s) { return '<div class="v5-grup__oge" style="font-size:15px;line-height:21px;color:#d8cfbb">' + esc(typeof s === "string" ? s : t(s)) + "</div>"; }).join("") + "</div>"
+      var I = window.DostI18n, not = I && I.getLang && I.getLang() !== "tr" ? t(M.kaynakTr) : "";
+      var html = k.length ? (not ? '<p class="v5-kucuk-not" style="font-size:.8125rem;color:var(--v5-ikincil)">' + esc(not) + "</p>" : "") + '<div class="v5-grup" style="margin-top:8px">' + k.map(function (s) { return '<div class="v5-grup__oge"' + (typeof s === "string" ? ' lang="tr"' : "") + ' style="font-size:.9375rem;line-height:1.3125rem;color:var(--v5-govde)">' + esc(typeof s === "string" ? s : t(s)) + "</div>"; }).join("") + "</div>"
         : '<p>' + esc(t(M.kaynakYok)) + "</p>";
       o.sayfaAc(t(M.yerler) + " · " + t(n.name), html + haritaDugme(n), baglaHarita(n));
     }
     function haritaDugme() {
-      return '<button type="button" class="v5-satir" data-harita style="margin:16px 0 12px;border-radius:20px;background:#1a1611;border:1px solid rgba(244,238,223,.09)"><span>' + esc(t(M.haritada)) + '</span><span class="v5-satir__ok">' + o.svg("sag", 18, 2.2) + "</span></button>";
+      return '<button type="button" class="v5-satir" data-harita style="margin:16px 0 12px;border-radius:20px;background:var(--v5-kart);border:1px solid var(--v5-kart-cizgi)"><span>' + esc(t(M.haritada)) + '</span><span class="v5-satir__ok">' + o.svg("sag", 18, 2.2) + "</span></button>";
     }
     function baglaHarita(n) {
       return function (g) { g.onclick = function (e) { if (e.target.closest("[data-harita]")) { o.sayfaKapat(true, function () { o.git("esma", n.id); }); } }; };
