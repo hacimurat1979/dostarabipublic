@@ -16,6 +16,7 @@
   };
   var M = {
     baslik: { tr: "Hâller", en: "States", pt: "Estados" },
+    haritalar: { tr: "Haritalar", en: "Maps", pt: "Mapas" },
     ayarlar: { tr: "Basamakların listesi", en: "List of the steps", pt: "Lista dos degraus" },
     rozet: { tr: "Basamak %i / %n", en: "Step %i / %n", pt: "Degrau %i / %n" },
     anlam: { tr: "Anlam", en: "Meaning", pt: "Sentido" },
@@ -64,8 +65,12 @@
       var n = veri ? veri.nodes.length : 0;
       var alt = veri ? altBaslik() : "";
       bas.innerHTML = '<div><h1 class="v5-h1">' + esc(t(M.baslik)) + '</h1><p class="v5-alt-baslik">' + esc(alt) + "</p></div>"
-        + '<button type="button" class="v5-yuvarlak" aria-label="' + esc(t(M.ayarlar)) + '"' + (n ? "" : " disabled") + ">" + o.svg("ayar", 22, 1.8) + "</button>";
-      bas.querySelector("button").onclick = listeAc;
+        + '<div class="v5-harita-bas__dugmeler">'
+        + (o.haritalarAc ? '<button type="button" class="v5-yuvarlak" data-haritalar aria-label="' + esc(t(M.haritalar)) + '">' + o.svg("harita", 22, 1.8) + "</button>" : "")
+        + '<button type="button" class="v5-yuvarlak" data-liste aria-label="' + esc(t(M.ayarlar)) + '"' + (n ? "" : " disabled") + ">" + o.svg("ayar", 22, 1.8) + "</button></div>";
+      bas.querySelector("[data-liste]").onclick = listeAc;
+      var hb = bas.querySelector("[data-haritalar]");
+      if (hb) hb.onclick = function () { o.titret(); o.haritalarAc(); };
     }
     // Alt başlık veriden: basamak sayısı ve zincirin iki ucu.
     function altBaslik() {
