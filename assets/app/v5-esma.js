@@ -12,8 +12,13 @@
     alt: { tr: "Daire: O’ndan O’na.", en: "A circle: from Him to Him.", pt: "Um círculo: d’Ele para Ele." },
     secili: { tr: "Seçili isim · halkada %i. nokta", en: "Selected name · point %i on the ring", pt: "Nome selecionado · ponto %i do anel" },
     anlami: { tr: "Anlamı", en: "Meaning", pt: "Sentido" },
+    kunyeIsim: { tr: "İsim", en: "Name", pt: "Nome" },
+    kunyeGrup: { tr: "İsim grubu · halkada %i. nokta", en: "Group of names · point %i on the ring", pt: "Grupo de nomes · ponto %i do anel" },
+    kunyeGrupta: { tr: "İsim · %g grubunda", en: "Name · in the group %g", pt: "Nome · no grupo %g" },
+    hacimFut: { tr: "Fütûhât · Cilt %n", en: "Futûhât · Volume %n", pt: "Futûhât · Volume %n" },
+    hacimIzutsu: { tr: "Anahtar-Kavramlar (İzutsu)", en: "Key Concepts (Izutsu)", pt: "Conceitos-Chave (Izutsu)" },
     yerler: { tr: "Okuduğumuz yerler", en: "Where we read it", pt: "Onde o lemos" },
-    halka: { tr: "Doksan dokuz isimden oluşan halka. Seçili: %s, %i. nokta. Ok tuşları ya da halkada sürükleme ismi değiştirir.", en: "A ring of ninety-nine names. Selected: %s, point %i. Arrow keys or dragging on the ring change the name.", pt: "Um anel de noventa e nove nomes. Selecionado: %s, ponto %i. As setas ou arrastar no anel mudam o nome." },
+    halka: { tr: "Doksan dokuz noktalı halka: isimler ve isim grupları. Seçili: %s, %i. nokta. Ok tuşları ya da halkada sürükleme ismi değiştirir.", en: "A ring of ninety-nine points: names and groups of names. Selected: %s, point %i. Arrow keys or dragging on the ring change the name.", pt: "Um anel de noventa e nove pontos: nomes e grupos de nomes. Selecionado: %s, ponto %i. As setas ou arrastar no anel mudam o nome." },
     haritada: { tr: "Esmâ haritasında aç", en: "Open in the Names map", pt: "Abrir no mapa dos Nomes" },
     // A-17 (2026-12-11): kaynak satırları okuduğumuz Türkçe baskıların adlarıdır; EN/PT'de bunu söyleyip satırları lang="tr" ile işaretleriz (uydurma çeviri yok).
     kaynakTr: { tr: "Bu eserleri Türkçe baskılarından okuduk.", en: "We read these works in their Turkish editions; the lines below give those editions' titles in Turkish.", pt: "Lemos estas obras em suas edições turcas; as linhas abaixo trazem os títulos dessas edições em turco." },
@@ -136,12 +141,20 @@
       halka.appendChild(parca);
       isaretle();
     }
+    // E3-04: halkanın 5 noktası isim değil sınıftır (esma.json'da kendi alt isimleri olan kategori düğümleri); kartta ve halkada böyle gösterilir.
+    var GRUP = { "zati-grup": 1, "nisbi-grup": 1, "fiili-grup": 1, celal: 1, cemal: 1 };
+    function kunye(n, i) {
+      if (GRUP[n.id]) return t(M.kunyeGrup).replace("%i", i + 1);
+      var ust = null;
+      isimler.forEach(function (x) { if (x.id === n.parent && GRUP[x.id]) ust = x; });
+      return ust ? t(M.kunyeGrupta).replace("%g", t(ust.name)) : t(M.kunyeIsim);
+    }
     function isaretle() {
       noktalar.forEach(function (d, i) {
         var s = i === sec;
         d.style.transform = s ? "scale(2.1667)" : "";
-        d.style.background = s ? "var(--v5-altin-zemin)" : "rgb(var(--v5-yazi-rgb) / " + (PARLAKLIK[isimler[i].pole] || 0.38) + ")";
-        d.style.boxShadow = s ? "0 0 0 3.2px rgba(237,161,0,.22)" : "";
+        d.style.background = s ? "var(--v5-altin-zemin)" : GRUP[isimler[i].id] ? "transparent" : "rgb(var(--v5-yazi-rgb) / " + (PARLAKLIK[isimler[i].pole] || 0.38) + ")";
+        d.style.boxShadow = s ? "0 0 0 3.2px rgba(237,161,0,.22)" : GRUP[isimler[i].id] ? "inset 0 0 0 1.5px rgb(var(--v5-yazi-rgb) / 0.7)" : "";
         d.style.zIndex = s ? "2" : "";
       });
       var n = isimler[sec];
@@ -150,7 +163,7 @@
       var ilk = kart.hidden;
       kart.hidden = false;
       adEl.textContent = t(n.name);
-      kart.querySelector(".v5-isim-kart__alt").textContent = t(M.secili).replace("%i", sec + 1);
+      kart.querySelector(".v5-isim-kart__alt").textContent = kunye(n, sec);
       adSigdir(adEl);
       if (ilk) { ciz(); return; }
       kartYerlestir();
@@ -209,7 +222,11 @@
       var html = '<p style="color:var(--v5-yazi)">' + em(t(n.short)) + "</p>" + (kutup ? '<p class="v5-kucuk-not" style="font-size:.8125rem;color:var(--v5-ikincil)">' + esc(t(M.kutupAd)) + ": " + esc(t(kutup)) + "</p>" : "")
         + "<p>" + em(t(n.summary)) + "</p>";
       var ins = n.insights || [];
-      if (ins.length) html += "<h3>" + esc(t(M.okumalar)) + "</h3>" + ins.map(function (x) { return "<p><strong style=\"color:var(--v5-yazi)\">" + esc(t(x.label)) + "</strong><br>" + em(t(x.text)) + "</p>"; }).join("");
+      if (ins.length) html += "<h3>" + esc(t(M.okumalar)) + "</h3>" + ins.map(function (x) {
+        // E3-03: veride alan adı `volume` (sayı ya da "izutsu-anahtar"); eski kod olmayan `label`ı okuyup boş satır bırakıyordu.
+        var v = x.volume, et = x.label ? t(x.label) : v === "izutsu-anahtar" ? t(M.hacimIzutsu) : (typeof v === "number" || /^\d+$/.test(String(v))) ? t(M.hacimFut).replace("%n", v) : "";
+        return "<p>" + (et ? "<strong style=\"color:var(--v5-yazi)\">" + esc(et) + "</strong><br>" : "") + em(t(x.text)) + "</p>";
+      }).join("");
       bagHtml(n).then(function (bag) { o.sayfaAc(t(n.name), html + bag + haritaDugme(n), baglaHarita(n)); });
     }
     function yerlerAc() {

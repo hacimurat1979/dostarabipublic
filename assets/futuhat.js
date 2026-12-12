@@ -28,12 +28,12 @@
       </div>
     `};K.dataset.part=t.id,K.innerHTML=`
       <p class="futuhat-stats__heading">${r({tr:"K\u0131s\u0131mdaki say\u0131lar",en:"Counts in this part",pt:"N\xFAmeros desta parte"})}</p>
-      ${n("concepts",{tr:"Kavram",en:"Concepts",pt:"Conceitos"},e.concepts)}
+      ${n("concepts",{tr:"\xC7izimdeki ad",en:"Names in diagrams",pt:"Nomes nos diagramas"},e.concepts)}
       ${n("diagrams",{tr:"\xC7izim",en:"Diagrams",pt:"Diagramas"},e.diagrams)}
       ${n("relations",{tr:"\u0130li\u015Fki",en:"Relations",pt:"Rela\xE7\xF5es"},e.relations)}
       ${n("sources",{tr:"Kaynak",en:"Sources",pt:"Fontes"},e.sources)}
       ${Re(t.id)}
-    `;const i=(o,s)=>{const l=K.querySelector(`[data-stat="${o}"]`);l&&l.addEventListener("click",s)};K.querySelectorAll(".futuhat-stats__kapi").forEach(o=>{const s=o.dataset.kapi==="semalar"?"diagrams":"concepts";a[s]&&Ve(o,a[s],t)}),z||Ge().then(()=>{if(K.dataset.part!==t.id)return;const o=K.contains(document.activeElement)?document.activeElement.getAttribute("data-stat"):null;if(Qt(t),o){const s=K.querySelector(`[data-stat="${o}"]`);s&&s.focus()}}),i("concepts",()=>{const o=we(t);ht(r({tr:"Kavramlar",en:"Concepts",pt:"Conceitos"}),o,(s,l)=>`
+    `;const i=(o,s)=>{const l=K.querySelector(`[data-stat="${o}"]`);l&&l.addEventListener("click",s)};K.querySelectorAll(".futuhat-stats__kapi").forEach(o=>{const s=o.dataset.kapi==="semalar"?"diagrams":"concepts";a[s]&&Ve(o,a[s],t)}),z||Ge().then(()=>{if(K.dataset.part!==t.id)return;const o=K.contains(document.activeElement)?document.activeElement.getAttribute("data-stat"):null;if(Qt(t),o){const s=K.querySelector(`[data-stat="${o}"]`);s&&s.focus()}}),i("concepts",()=>{const o=we(t);ht(r({tr:"\xC7izimlerdeki adlar",en:"Names in the diagrams",pt:"Nomes nos diagramas"}),o,(s,l)=>`
           <button class="futuhat-popup__row" type="button" data-popup-idx="${l}">
             <span class="futuhat-popup__row-title">${r(s.label)}</span>
             ${window.DostGraphUtils.has3(s.note)?`<span class="futuhat-popup__row-note">${r(s.note)}</span>`:""}
