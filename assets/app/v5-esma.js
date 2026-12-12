@@ -17,6 +17,13 @@
     haritada: { tr: "Esmâ haritasında aç", en: "Open in the Names map", pt: "Abrir no mapa dos Nomes" },
     // A-17 (2026-12-11): kaynak satırları okuduğumuz Türkçe baskıların adlarıdır; EN/PT'de bunu söyleyip satırları lang="tr" ile işaretleriz (uydurma çeviri yok).
     kaynakTr: { tr: "Bu eserleri Türkçe baskılarından okuduk.", en: "We read these works in their Turkish editions; the lines below give those editions' titles in Turkish.", pt: "Lemos estas obras em suas edições turcas; as linhas abaixo trazem os títulos dessas edições em turco." },
+    bagBaslik: { tr: "Sitede nerede geçiyor", en: "Where it appears on the site", pt: "Onde aparece no site" },
+    bagHayat: { tr: "Bütün hayatı", en: "Whole life of this name", pt: "Toda a vida deste nome" },
+    bagIlk: { tr: "İlk geçtiği kısım", en: "First part", pt: "Primeira parte" },
+    bagYogun: { tr: "En yoğun geçtiği kısım", en: "Densest part", pt: "Parte mais densa" },
+    bagSon: { tr: "Son geçtiği kısım", en: "Last part", pt: "Última parte" },
+    bagFusus: { tr: "Füsûs'ta ilk geçtiği fass", en: "First fass in the Fusûs", pt: "Primeiro fass nos Fusûs" },
+    bagTarama: { tr: "Metinde ad taramasıyla bulundu; yaklaşık bir taramadır.", en: "Found by scanning the text for the name; an approximate scan.", pt: "Encontrado por varredura do nome no texto; varredura aproximada." },
     kaynakYok: { tr: "Bu isim için kaynak satırı yazmadık.", en: "We have not written a source line for this name.", pt: "Não escrevemos uma linha de fonte para este nome." },
     kutup: { cemal: { tr: "Cemâl", en: "Beauty (jamal)", pt: "Beleza (jamal)" }, celal: { tr: "Celâl", en: "Majesty (jalal)", pt: "Majestade (jalal)" }, kemal: { tr: "Kemâl", en: "Perfection (kamal)", pt: "Perfeição (kamal)" } },
     okumalar: { tr: "Okumalar", en: "Readings", pt: "Leituras" },
@@ -203,7 +210,7 @@
         + "<p>" + em(t(n.summary)) + "</p>";
       var ins = n.insights || [];
       if (ins.length) html += "<h3>" + esc(t(M.okumalar)) + "</h3>" + ins.map(function (x) { return "<p><strong style=\"color:var(--v5-yazi)\">" + esc(t(x.label)) + "</strong><br>" + em(t(x.text)) + "</p>"; }).join("");
-      o.sayfaAc(t(n.name), html + haritaDugme(n), baglaHarita(n));
+      bagHtml(n).then(function (bag) { o.sayfaAc(t(n.name), html + bag + haritaDugme(n), baglaHarita(n)); });
     }
     function yerlerAc() {
       var n = isimler[sec];
@@ -212,7 +219,22 @@
       var I = window.DostI18n, not = I && I.getLang && I.getLang() !== "tr" ? t(M.kaynakTr) : "";
       var html = k.length ? (not ? '<p class="v5-kucuk-not" style="font-size:.8125rem;color:var(--v5-ikincil)">' + esc(not) + "</p>" : "") + '<div class="v5-grup" style="margin-top:8px">' + k.map(function (s) { return '<div class="v5-grup__oge"' + (typeof s === "string" ? ' lang="tr"' : "") + ' style="font-size:.9375rem;line-height:1.3125rem;color:var(--v5-govde)">' + esc(typeof s === "string" ? s : t(s)) + "</div>"; }).join("") + "</div>"
         : '<p>' + esc(t(M.kaynakYok)) + "</p>";
-      o.sayfaAc(t(M.yerler) + " · " + t(n.name), html + haritaDugme(n), baglaHarita(n));
+      bagHtml(n).then(function (bag) { o.sayfaAc(t(M.yerler) + " · " + t(n.name), html + bag + haritaDugme(n), baglaHarita(n)); });
+    }
+    function bagHtml(n) {
+      return o.json("data/ibn-arabi/kavram-hayati.json").then(function (d) {
+        var k = (d.kavramlar || []).filter(function (x) { return x.view === "esma" && x.id === n.id; })[0];
+        if (!k) return "";
+        var I = window.DostI18n, l = I && I.getLang ? I.getLang() : "tr", on = l === "en" ? "/en" : l === "pt" ? "/pt" : "";
+        var b = (document.querySelector("base") || {}).getAttribute ? (document.querySelector("base").getAttribute("href") || "/") : "/";
+        b = b.replace(/\/$/, "");
+        var sat = [];
+        function ekle(et, r) { if (r && r.route) sat.push('<a class="v5-satir" href="' + b + on + r.route + '"><span>' + esc(t(et)) + ": " + esc(t(r.title)) + '</span><span class="v5-satir__ok">' + o.svg("sag", 18, 2.2) + "</span></a>"); }
+        var f = k.futuhat || {}, u = k.fusus || {};
+        ekle(M.bagIlk, f.ilk); ekle(M.bagYogun, f.enYogun); ekle(M.bagSon, f.son); ekle(M.bagFusus, u.ilk);
+        sat.push('<a class="v5-satir" href="' + b + on + "/kavram/esma/" + encodeURIComponent(n.id) + '/"><span>' + esc(t(M.bagHayat)) + '</span><span class="v5-satir__ok">' + o.svg("sag", 18, 2.2) + "</span></a>");
+        return "<h3>" + esc(t(M.bagBaslik)) + '</h3><div class="v5-grup">' + sat.join("") + '</div><p class="v5-kucuk-not" style="font-size:.8125rem;color:var(--v5-ikincil)">' + esc(t(M.bagTarama)) + "</p>";
+      }).catch(function () { return ""; });
     }
     function haritaDugme() {
       return '<button type="button" class="v5-satir" data-harita style="margin:16px 0 12px;border-radius:20px;background:var(--v5-kart);border:1px solid var(--v5-kart-cizgi)"><span>' + esc(t(M.haritada)) + '</span><span class="v5-satir__ok">' + o.svg("sag", 18, 2.2) + "</span></button>";
