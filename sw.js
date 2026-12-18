@@ -11,7 +11,7 @@
  */
 "use strict";
 
-const CACHE_VERSION = "dost-sw-d4ffdcf9ec92";  // scripts/sri-guncelle.py yazar (içerik özeti) -- elle değiştirme
+const CACHE_VERSION = "dost-sw-ab66dbcafbe7";  // scripts/sri-guncelle.py yazar (içerik özeti) -- elle değiştirme
 // F9 (2026-11-07): kurulumda yalnız ÇEKİRDEK önbelleğe girir (ilk ziyarette +924 KB yerine ≈ 0,5 MB, sayfanın zaten
 // indirdikleri); kabuğun geri kalanı (harita verisi/betiği, d3, sarmal, ek yazı tipleri) sayfa uygun bağlantıda ve
 // boştayken "kabuk-tamamla" mesajı gönderince iner (assets/view-loader.js). Veri tasarrufu / yavaş bağlantıda hiç inmez;
@@ -23,7 +23,7 @@ const SHELL_URLS = [
   "./manifest.json",
   "./assets/favicon.svg",
   "./assets/fonts/Fraunces-Regular-static.woff2",
-  "./assets/kabuk.d64fcc277f.js",
+  "./assets/kabuk.c39509804c.js",
   "./assets/welcome.js",
   "./assets/theme.js",
   "./assets/i18n.js",
@@ -35,8 +35,8 @@ const SHELL_URLS = [
   "./assets/uygulama-kabugu.js",
   "./assets/cevrimdisi.js",
   "./assets/kavram-defteri.js",
-  "./assets/kabuk.01938df9e9.js",
-  "./assets/kabuk.58740d7a69.js",
+  "./assets/kabuk.6a60175f8c.js",
+  "./assets/kabuk.288e83b13e.js",
   "./assets/fonts/SourceSans3-Regular-static.woff2",
 ];
 const SHELL_SONRA = [
