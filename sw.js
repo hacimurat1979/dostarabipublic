@@ -11,7 +11,7 @@
  */
 "use strict";
 
-const CACHE_VERSION = "dost-sw-3e11e1ba77ff";  // scripts/sri-guncelle.py yazar (içerik özeti) -- elle değiştirme
+const CACHE_VERSION = "dost-sw-12d4d68a85c4";  // scripts/sri-guncelle.py yazar (içerik özeti) -- elle değiştirme
 // F9 (2026-11-07): kurulumda yalnız ÇEKİRDEK önbelleğe girir (ilk ziyarette +924 KB yerine ≈ 0,5 MB, sayfanın zaten
 // indirdikleri); kabuğun geri kalanı (harita verisi/betiği, d3, sarmal, ek yazı tipleri) sayfa uygun bağlantıda ve
 // boştayken "kabuk-tamamla" mesajı gönderince iner (assets/view-loader.js). Veri tasarrufu / yavaş bağlantıda hiç inmez;
@@ -94,7 +94,6 @@ const SHELL_SONRA = [
   "./assets/ontoloji-mobil-liste.js",
   "./assets/secret-nav.js",
   "./assets/sessiz-mod.js",
-  "./assets/kabuk-genis.css",
   "./assets/okuma-ek.css",
   "./assets/ek-paket-c.css",
   "./assets/css/ayet-hadis.css",
