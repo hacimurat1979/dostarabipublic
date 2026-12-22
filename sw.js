@@ -11,7 +11,7 @@
  */
 "use strict";
 
-const CACHE_VERSION = "dost-sw-684d2cf11fd7";  // scripts/sri-guncelle.py yazar (içerik özeti) -- elle değiştirme
+const CACHE_VERSION = "dost-sw-3e11e1ba77ff";  // scripts/sri-guncelle.py yazar (içerik özeti) -- elle değiştirme
 // F9 (2026-11-07): kurulumda yalnız ÇEKİRDEK önbelleğe girir (ilk ziyarette +924 KB yerine ≈ 0,5 MB, sayfanın zaten
 // indirdikleri); kabuğun geri kalanı (harita verisi/betiği, d3, sarmal, ek yazı tipleri) sayfa uygun bağlantıda ve
 // boştayken "kabuk-tamamla" mesajı gönderince iner (assets/view-loader.js). Veri tasarrufu / yavaş bağlantıda hiç inmez;
@@ -23,7 +23,7 @@ const SHELL_URLS = [
   "./manifest.json",
   "./assets/favicon.svg",
   "./assets/fonts/Fraunces-Regular-static.woff2",
-  "./assets/kabuk.c39509804c.js",
+  "./assets/kabuk.fa0b621f09.js",
   "./assets/welcome.js",
   "./assets/theme.js",
   "./assets/i18n.js",
@@ -35,8 +35,8 @@ const SHELL_URLS = [
   "./assets/uygulama-kabugu.js",
   "./assets/cevrimdisi.js",
   "./assets/kavram-defteri.js",
-  "./assets/kabuk.6a60175f8c.js",
-  "./assets/kabuk.288e83b13e.js",
+  "./assets/kabuk.e2246053e7.js",
+  "./assets/kabuk.59a64a2b4e.js",
   "./assets/fonts/SourceSans3-Regular-static.woff2",
 ];
 const SHELL_SONRA = [
@@ -50,9 +50,6 @@ const SHELL_SONRA = [
   "./assets/fonts/SourceSans3-Medium-static.woff2",
   "./assets/fonts/SourceSans3-SemiBold-static.woff2",
   "./assets/helix.js",
-  "./assets/uygulama-v5.css",
-  "./assets/app/v5-harita.js",
-  "./assets/app/v5-esma.js",
   "./data/ibn-arabi/hal.json",
   "./data/ibn-arabi/esma.json",
   "./data/ibn-arabi/sorular.json",
@@ -82,7 +79,6 @@ const SHELL_SONRA = [
   "./assets/ipucu-yerlestir.js",
   "./assets/lightbox.js",
   "./assets/kademe.js",
-  "./assets/uygulama-v5.js",
   "./assets/konum.js",
   "./assets/font-scale.js",
   "./assets/reading-mode.js",
