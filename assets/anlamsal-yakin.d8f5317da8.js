@@ -1,0 +1,1 @@
+window.DostAnlamsalYakin=(function(){"use strict";function s(t,a,o){return window.DostGraphUtils.fetchJson("data/ibn-arabi/pasaj-komsulari-"+a+".json").then(function(n){var u=n.kisimlar&&n.kisimlar[t]||[];return u.slice(0,o||5).map(function(r){var i=n.pasajlar[r[0]];return{skor:r[1],kisim:i.kisim,route:i.route,baslik:i.baslik,ozet:i.ozet}})})}return{bul:s}})();
