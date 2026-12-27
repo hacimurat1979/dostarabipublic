@@ -22,7 +22,7 @@
       gizlilik: "Privacidade", iletisim: "Contato e relatar erro", icinYok: "Esta página não tem títulos de seção." }
   };
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-  function dil() { return H.lang === "en" ? "en" : H.lang === "pt" ? "pt" : "tr"; }
+  function dil() { var l = String(H.lang || "").slice(0, 2).toLowerCase(); return l === "en" ? "en" : l === "pt" ? "pt" : "tr"; }   // masaüstü kabuğundaki <html lang="pt-BR"> korunur
   function ui(k) { return UI[dil()][k]; }
   function tema(t) { H.setAttribute("data-tema", t === "dark" ? "koyu" : "acik"); }
   function setTema(t) { ls("dost-theme", t); tema(t); }
@@ -136,5 +136,48 @@
   }, { passive: true });
   addEventListener("touchstart", function () { fab.classList.remove("sol"); }, { passive: true });
   var y0 = parseInt((location.search.match(/[?&]y0=(\d+)/) || [])[1] || "0", 10); if (y0) addEventListener("load", function () { scrollTo(0, y0); });
+
+  // Veri bölümleri (yalnız ana sayfa: Ontoloji): kök index.html masaüstü ilk yüküdür (<80 KB kapısı), bu yüzden ≈100 KB'lık metin HTML'e gömülmez;
+  // telefon belgesi yüklenince JSON'dan taşınır. Döküm kuralı scripts/mobil_veri.py ile AYNI (üç dilli alan eklenmez/çıkarılmaz).
+  var BASLIK = ["title", "menzil", "eser", "baslik", "name", "label", "isim", "ad", "heading", "soru", "q", "question", "term", "kisa"];
+  var ATLA = { id: 1, uretim: 1, url: 1, link: 1, route: 1, view: 1, ref: 1, refs: 1, x: 1, y: 1, lat: 1, lon: 1, latlng: 1, renk: 1, color: 1, sira: 1, no: 1, yil: 1, harf: 1, harfArapca: 1, okuma: 1, katman: 1 };
+  function i18n(o) { return o && typeof o === "object" && !Array.isArray(o) && typeof o.tr === "string" && typeof o.en === "string" && typeof o.pt === "string"; }
+  function goster(o) { return String(o[dil()] || o.tr).trim(); }
+  function suffix(d) {
+    var out = {}, gor = {};
+    Object.keys(d).forEach(function (k) {
+      if (typeof d[k] === "string" && !/_(tr|en|pt)$/.test(k) && typeof d[k + "_en"] === "string" && typeof d[k + "_pt"] === "string") { out[k] = { tr: d[k], en: d[k + "_en"], pt: d[k + "_pt"] }; gor[k] = 1; return; }
+      var m = /^(.*)_(tr|en|pt)$/.exec(k);
+      if (m && typeof d[k] === "string") { if (gor[m[1]] || typeof d[m[1]] === "string") return; gor[m[1]] = 1; out[m[1]] = { tr: d[m[1] + "_tr"] || "", en: d[m[1] + "_en"] || "", pt: d[m[1] + "_pt"] || "" }; }
+      else out[k] = d[k];
+    });
+    return out;
+  }
+  function dok(o, derin, out) {
+    if (i18n(o)) { var t = goster(o); if (t) out.push(["p", t]); return; }
+    if (Array.isArray(o)) { o.forEach(function (v) { dok(v, derin, out); }); return; }
+    if (o && typeof o === "object") {
+      var d = suffix(o), bas = null;
+      for (var i = 0; i < BASLIK.length; i++) if (BASLIK[i] in d && i18n(d[BASLIK[i]])) { bas = BASLIK[i]; break; }
+      if (bas && derin >= 1) out.push([derin <= 2 ? "h2" : "p", goster(d[bas])]);
+      Object.keys(d).forEach(function (k) {
+        if (ATLA[k] || k === bas || k.charAt(0) === "_") return;
+        var v = d[k];
+        if (typeof v === "string") { if ((k === "kaynak" || k === "source" || k === "not" || k === "note") && v.indexOf(" ") > -1) out.push(["p", v]); return; }
+        dok(v, derin + 1, out);
+      });
+    }
+  }
+  function duz(h) { var d = document.createElement("div"); d.innerHTML = String(h).replace(/<(?!\/?(em|strong)\b)[^>]*>/g, ""); return d.innerHTML; }
+  function veriBolumleri() {
+    [].forEach.call(document.querySelectorAll("section[data-veri]"), function (sec) {
+      fetch(sec.getAttribute("data-veri")).then(function (r) { return r.json(); }).then(function (j) {
+        var a = sec.getAttribute("data-anahtar"), out = []; dok(a ? j[a] : j, 1, out);
+        out.forEach(function (x) { var e = document.createElement(x[0] === "h2" ? "h2" : "p"); if (x[0] !== "h2") { e.className = "cum"; var sp = document.createElement("span"); sp.innerHTML = duz(x[1]); e.appendChild(sp); } else e.innerHTML = duz(x[1]); sec.appendChild(e); });
+        yenile();
+      }).catch(function () {});
+    });
+  }
   yenile();
+  veriBolumleri();
 })();
