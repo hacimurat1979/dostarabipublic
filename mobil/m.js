@@ -23,7 +23,12 @@
   };
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function dil() { var l = String(H.lang || "").slice(0, 2).toLowerCase(); return l === "en" ? "en" : l === "pt" ? "pt" : "tr"; }   // masaüstü kabuğundaki <html lang="pt-BR"> korunur
-  function ui(k) { return UI[dil()][k]; }
+  function ui(k) { var d = UI[dil()]; return d[k] !== undefined ? d[k] : UI2[dil()][k]; }
+  var UI2 = {
+    tr: { ana: "Ana sayfa", bol: "Bölümler", onc: "Önceki", son: "Sonraki", basa: "Başa dön", ac: "Tümünü aç", kp: "Tümünü kapat", ph2: "Bu sayfada ara…", gec: "Geç" },
+    en: { ana: "Home", bol: "Sections", onc: "Previous", son: "Next", basa: "Back to top", ac: "Expand all", kp: "Collapse all", ph2: "Search this page…", gec: "Skip" },
+    pt: { ana: "Página inicial", bol: "Seções", onc: "Anterior", son: "Próxima", basa: "Voltar ao topo", ac: "Abrir todos", kp: "Fechar todos", ph2: "Buscar nesta página…", gec: "Pular" }
+  };
   function tema(t) { H.setAttribute("data-tema", t === "dark" ? "koyu" : "acik"); }
   function setTema(t) { ls("dost-theme", t); tema(t); }
   function yazi(px) { px = Math.max(18, Math.min(26, px)); H.style.setProperty("--fs", px + "px"); ls("dost-m-yazi", String(px)); }
@@ -61,16 +66,34 @@
     al("data/ibn-arabi/miskat-atlas.json", function (d) { (d.hadisler || []).forEach(function (p) { out.push(["miskat/" + p.id + "/", p.title]); }); });
   }
   var ONEK = { tr: "", en: "en/", pt: "pt/" };
+  var bolumler = null;
+  function bolDoldur() {
+    var kap = panel.querySelector('[data-view="bol"] .bolumler'); if (!kap || !bolumler) return;
+    kap.innerHTML = ""; bolumler.forEach(function (b) { kap.appendChild(satir(b.ad[dil()] || b.ad.tr, "", null, b.h[dil()])); });
+  }
+  function bolAc() {
+    if (bolumler) { goster("bol"); return; }
+    fetch("mobil/bolumler.json").then(function (r) { return r.json(); }).then(function (j) { bolumler = j; bolDoldur(); goster("bol"); }).catch(function () { goster("bol"); });
+  }
   function kayit() { try { return JSON.parse(ls("dost-m-kald") || "null"); } catch (e) { return null; } }
   function yenile() {
     fab.setAttribute("aria-label", sh.classList.contains("acik") ? ui("kapat") : ui("menu"));
     view("ana", function (v) {
-      v.appendChild(satir(ui("ara"), "", function () { goster("ara"); }));
-      v.appendChild(satir(ui("icin"), "", function () { goster("icin"); }));
-      v.appendChild(satir(ui("kald"), "", function () { goster("kald"); }));
-      v.appendChild(satir(ui("dil"), { tr: "Türkçe", en: "English", pt: "Português" }[dil()], function () { goster("dil"); }));
-      v.appendChild(satir(ui("gor"), "", function () { goster("gor"); }));
+      function g(id, txt, alt, fn, href) { var b = satir(txt, alt, href ? null : (fn || function () { goster(id); }), href); b.setAttribute("data-g", id); v.appendChild(b); return b; }
+      g("ana", ui("ana"), "", null, ONEK[dil()] || "./");
+      g("bol", ui("bol"), "", function () { bolAc(); });
+      [["onceki", "onc"], ["sonraki", "son"]].forEach(function (x) {
+        var a = document.querySelector("article p." + x[0] + ":not(.ana) a"); if (!a) return;
+        g(x[0], ui(x[1]), a.textContent.replace(/^\s*(←\s*)?(Önceki|Previous|Anterior|Sonraki|Next|Próxima)\s*:\s*/i, "").replace(/\s*→\s*$/, ""), null, a.getAttribute("href"));
+      });
+      g("ara", ui("ara"), "");
+      g("icin", ui("icin"), "");
+      g("kald", ui("kald"), "");
+      if (document.documentElement.scrollHeight > innerHeight * 2) g("basa", ui("basa"), "", function () { kapat(); setTimeout(function () { scrollTo(0, 0); }, 60); });
+      g("dil", ui("dil"), { tr: "Türkçe", en: "English", pt: "Português" }[dil()]);
+      g("gor", ui("gor"), "");
     });
+    view("bol", function (v) { geri(v); v.appendChild(el("div", "bolumler")); bolDoldur(); });
     view("ara", function (v) {
       geri(v); var i = el("input"); i.type = "search"; i.placeholder = ui("ph"); i.setAttribute("aria-label", ui("ara")); var out = el("div");
       i.addEventListener("input", function () {
@@ -84,8 +107,21 @@
       v.appendChild(i); v.appendChild(out);
     });
     view("icin", function (v) {
-      geri(v); var hs = document.querySelectorAll("article h2"); if (!hs.length) v.appendChild(el("p", "not", ui("icinYok")));
-      [].forEach.call(hs, function (h) { v.appendChild(satir(h.textContent, "", function () { kapat(); setTimeout(function () { h.scrollIntoView(); }, 60); })); });
+      geri(v); var hs = [].filter.call(document.querySelectorAll("article h2"), function (h) { return !h.closest(".kaynak"); });
+      if (!hs.length) v.appendChild(el("p", "not", ui("icinYok")));
+      var sat = [];
+      if (hs.length > 12) {   // uzun liste: yalnız kayıt adlarında süz
+        var f = el("input"); f.type = "search"; f.placeholder = ui("ph2"); f.setAttribute("aria-label", ui("ph2"));
+        f.addEventListener("input", function () { var q = f.value.trim().toLocaleLowerCase(dil()); sat.forEach(function (x) { x[0].style.display = !q || x[1].indexOf(q) > -1 ? "" : "none"; }); });
+        v.appendChild(f);
+      }
+      if (document.querySelector("details.kayit")) {
+        [["ac", true], ["kp", false]].forEach(function (x) { v.appendChild(satir(ui(x[0]), "", function () { [].forEach.call(document.querySelectorAll("details.kayit"), function (d) { d.open = x[1]; }); kapat(); })); });
+      }
+      [].forEach.call(hs, function (h) {
+        var r = satir(h.textContent, "", function () { var d = h.closest("details"); if (d) d.open = true; kapat(); setTimeout(function () { h.scrollIntoView(); }, 60); });
+        sat.push([r, h.textContent.toLocaleLowerCase(dil())]); v.appendChild(r);
+      });
     });
     view("kald", function (v) {
       geri(v); var k = kayit();
@@ -159,7 +195,7 @@
     if (o && typeof o === "object") {
       var d = suffix(o), bas = null;
       for (var i = 0; i < BASLIK.length; i++) if (BASLIK[i] in d && i18n(d[BASLIK[i]])) { bas = BASLIK[i]; break; }
-      if (bas && derin >= 1) out.push([derin <= 2 ? "h2" : "p", metinGoster(d[bas])]);
+      if (bas && derin >= 1) out.push([derin <= 2 ? "h2" : "p", metinGoster(d[bas]), derin <= 2 && typeof d.id === "string" ? d.id : ""]);
       Object.keys(d).forEach(function (k) {
         if (ATLA[k] || k === bas || k.charAt(0) === "_") return;
         var v = d[k];
@@ -173,11 +209,71 @@
     [].forEach.call(document.querySelectorAll("section[data-veri]"), function (sec) {
       fetch(sec.getAttribute("data-veri")).then(function (r) { return r.json(); }).then(function (j) {
         var a = sec.getAttribute("data-anahtar"), out = []; dok(a ? j[a] : j, 1, out);
-        out.forEach(function (x) { var e = document.createElement(x[0] === "h2" ? "h2" : "p"); if (x[0] !== "h2") { e.className = "cum"; var sp = document.createElement("span"); sp.innerHTML = duz(x[1]); e.appendChild(sp); } else e.innerHTML = duz(x[1]); sec.appendChild(e); });
-        yenile();
+        out.forEach(function (x) { var e = document.createElement(x[0] === "h2" ? "h2" : "p"); if (x[0] !== "h2") { e.className = "cum"; var sp = document.createElement("span"); sp.innerHTML = duz(x[1]); e.appendChild(sp); } else { e.innerHTML = duz(x[1]); if (x[2]) e.id = x[2]; } sec.appendChild(e); });
+        akordeon(); hashAc(); ilerle(); yenile();
       }).catch(function () {});
     });
   }
+  // ---- Liste sayfaları: kayıt başlıkları kapalı satır olur. Metin silinmez, özetlenmez, kısaltılmaz; yalnız açılır-kapanır. ----
+  // Koşul: ≥12 kayıt başlığı ve ≥2500 kelime (kısa sayfalar olduğu gibi kalır). İçeriği olmayan başlık (kategori başlığı) düz başlık kalır.
+  function akordeon() {
+    var art = document.querySelector("article"); if (!art || art.querySelector("details.kayit")) return;
+    var hs = [].filter.call(art.querySelectorAll("h2"), function (h) { return !h.closest(".kaynak") && (h.parentNode === art || h.parentNode.hasAttribute("data-veri")); });
+    if (hs.length < 12 || art.innerText.split(/\s+/).length < 2500) return;
+    hs.forEach(function (h) {
+      var par = h.parentNode, sib = h.nextSibling, id = h.id, d = el("details", "kayit"), sm = el("summary");
+      par.insertBefore(d, h); sm.appendChild(h); d.appendChild(sm); if (id) { h.removeAttribute("id"); d.id = id; }
+      while (sib && !(sib.nodeType === 1 && (sib.tagName === "H2" || /\b(kaynak|sonraki|onceki)\b/.test(sib.className)))) { var n = sib.nextSibling; d.appendChild(sib); sib = n; }
+      if (d.childNodes.length === 1) { par.insertBefore(h, d); par.removeChild(d); if (id) h.id = id; }
+    });
+  }
+  function hashAc() {
+    var id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {} if (!id) return;
+    var e = document.getElementById(id); if (!e) return;
+    for (var d = e.closest("details"); d; d = d.parentNode && d.parentNode.closest ? d.parentNode.closest("details") : null) d.open = true;
+    e.scrollIntoView();
+  }
+  addEventListener("hashchange", hashAc);
+
+  // ---- İnce ilerleme çizgisi (yalnız iki ekrandan uzun sayfalarda) ----
+  var il = el("div", "ilerle"); il.setAttribute("aria-hidden", "true"); document.body.appendChild(il);
+  var ilk = 0;
+  function ilerle() { ilk = 0; var h = document.documentElement.scrollHeight - innerHeight; il.style.transform = "scaleX(" + (h > innerHeight ? Math.min(1, Math.max(0, scrollY / h)) : 0) + ")"; }
+  addEventListener("scroll", function () { if (!ilk) ilk = requestAnimationFrame(ilerle); }, { passive: true });
+  addEventListener("toggle", ilerle, true);
+  addEventListener("load", ilerle);
+
+  // ---- Açılış dairesi: ana sayfa (kök, en/, pt/) site dışından/yenilemeyle açıldığında; site içi gezintide (menüden "Ana sayfa") çıkmaz ----
+  function acilis() {
+    if (H.getAttribute("data-rel") !== "") return;
+    try { if (document.referrer && new URL(document.referrer).origin === location.origin) return; } catch (e) {}
+    var L = { tr: ["O'ndan O'na", "Muhyiddîn İbnü'l-Arabî'nin iç dünyasının bir haritası — okumalarımızın özetinden."],
+              en: ["From Him to Him", "A map of Muhyiddin Ibn Arabi's inner world — from summaries of our readings."],
+              pt: ["D'Ele a Ele", "Um mapa do mundo interior de Muhyiddin Ibn Arabi — a partir dos resumos das nossas leituras."] }[dil()];
+    var azalt = matchMedia("(prefers-reduced-motion:reduce)").matches, zm;
+    var o = el("div", "acilis" + (azalt ? " sakin" : "")); o.setAttribute("role", "dialog"); o.setAttribute("aria-label", L[0]);
+    var sahne = el("div", "acilis__sahne");
+    sahne.innerHTML = '<svg class="acilis__halka" viewBox="0 0 300 300" aria-hidden="true"><circle class="iz" cx="150" cy="150" r="120"></circle><circle class="isik" cx="150" cy="150" r="120" transform="rotate(-90 150 150)"></circle><circle class="kivilcim" cx="150" cy="30" r="4"></circle></svg>';
+    sahne.appendChild(el("p", "acilis__satir", L[0]));
+    o.appendChild(sahne); o.appendChild(el("p", "acilis__alt", L[1]));
+    var dl = el("div", "acilis__diller"); dl.setAttribute("role", "group"); dl.setAttribute("aria-label", "Dil / Language / Idioma");
+    [["tr", "TR", "TR – Türkçe"], ["en", "EN", "EN – English"], ["pt", "PT", "PT – Português"]].forEach(function (x) {
+      var b = el("button", "", x[1]); b.type = "button"; b.setAttribute("aria-label", x[2]); b.setAttribute("aria-pressed", String(dil() === x[0]));
+      b.addEventListener("click", function (ev) { ev.stopPropagation(); ls("dost-lang", x[0]); location.href = ONEK[x[0]] || "./"; }); dl.appendChild(b);
+    });
+    o.appendChild(dl);
+    var gc = el("button", "acilis__gec", ui("gec")); gc.type = "button"; o.appendChild(gc);
+    function bit() { if (!o.parentNode) return; clearTimeout(zm); o.classList.add("bitti"); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); H.classList.remove("kilit"); }, 260); }
+    o.addEventListener("click", bit); gc.addEventListener("click", function (ev) { ev.stopPropagation(); bit(); });
+    addEventListener("keydown", function (e) { if (e.key === "Escape") bit(); });
+    H.classList.add("kilit"); document.body.appendChild(o); gc.focus();
+    zm = setTimeout(bit, azalt ? 4000 : 8000);
+  }
+
+  akordeon();
   yenile();
   veriBolumleri();
+  hashAc();
+  ilerle();
+  acilis();
 })();

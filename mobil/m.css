@@ -169,3 +169,32 @@ blockquote{margin:1.2em 0 1.4em}
 #consent-banner,plaintext{display:none!important}
 html[data-tema=koyu]{color-scheme:dark}
 .mad{margin:0 0 .85em}.metin a{color:inherit;text-underline-offset:.18em}.sonraki.ana{margin-bottom:5.5em}
+
+/* 4. tur (2026-12-28, kullanıcı kararları): kapı sayfası, kapalı satırlı listeler, ilerleme çizgisi, açılış dairesi */
+.kapi p{margin:0}.kapi a{display:block;padding:.55em 0;min-height:48px;font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.kapi .alt2{display:block;font-family:var(--ui);font-size:15px;font-weight:400;color:var(--ink2);margin-top:.1em}
+details.kayit{border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);padding:0 0 .2em}
+details.kayit>summary{display:flex;align-items:center;justify-content:space-between;gap:.8em;min-height:52px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+details.kayit>summary::-webkit-details-marker{display:none}
+details.kayit>summary h2{margin:0;padding:.6em 0;font-size:1.12em;flex:1}
+details.kayit>summary::after{content:"›";font-family:var(--ui);font-size:1.5em;color:var(--ink2);transition:transform .2s}
+details.kayit[open]>summary::after{transform:rotate(90deg)}
+details.kayit>summary:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
+details.kayit[open]{padding-bottom:1.2em}
+.ilerle{position:fixed;left:0;top:0;width:100%;height:3px;background:var(--ink2);transform-origin:0 50%;transform:scaleX(0);z-index:10;pointer-events:none}
+.acilis{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 24px 96px;text-align:center;
+  background:radial-gradient(circle at 50% 45%,#2a2012 0,#06070a 70%);color:#f1e8d4;font-family:"Source Serif 4",Georgia,serif;transition:opacity .25s}
+.acilis.bitti{opacity:0}
+.acilis__sahne{position:relative;width:min(76vw,300px)}
+.acilis__halka{display:block;width:100%;height:auto}
+.acilis .iz{fill:none;stroke:#c9bfa6;stroke-opacity:.55;stroke-width:1.5}
+.acilis .isik{fill:none;stroke:#d99a1d;stroke-width:2.2;stroke-dasharray:754;stroke-dashoffset:754;animation:ahalka 3.2s ease-in-out forwards}
+.acilis .kivilcim{fill:#fff;transform-origin:150px 150px;animation:adon 3.2s ease-in-out forwards}
+.acilis__satir{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;font-size:1.65em;font-weight:700;padding:0 16%}
+.acilis__alt{margin:1.6em 0 0;max-width:22em;font-style:italic;color:#c9bfa6;font-size:.95em;line-height:1.5;opacity:0;animation:afade .9s 3.2s forwards}
+.acilis__diller{display:flex;gap:.7em;margin-top:1.8em}
+.acilis__diller button{width:48px;height:48px;border-radius:50%;border:1px solid #8d8570;background:none;color:#c9bfa6;font:600 14px var(--ui);cursor:pointer}
+.acilis__diller button[aria-pressed=true]{background:#f1e8d4;color:#06070a;border-color:#f1e8d4}
+.acilis__gec{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);min-width:96px;min-height:48px;background:none;border:0;color:#c9bfa6;font:600 16px var(--ui);cursor:pointer}
+.acilis.sakin .isik{animation:none;stroke-dashoffset:0}.acilis.sakin .kivilcim{animation:none}.acilis.sakin .acilis__alt{animation:none;opacity:1}
+@keyframes ahalka{to{stroke-dashoffset:0}}@keyframes adon{to{transform:rotate(360deg)}}@keyframes afade{to{opacity:1}}
