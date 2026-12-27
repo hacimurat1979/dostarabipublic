@@ -142,7 +142,7 @@
   var BASLIK = ["title", "menzil", "eser", "baslik", "name", "label", "isim", "ad", "heading", "soru", "q", "question", "term", "kisa"];
   var ATLA = { id: 1, uretim: 1, url: 1, link: 1, route: 1, view: 1, ref: 1, refs: 1, x: 1, y: 1, lat: 1, lon: 1, latlng: 1, renk: 1, color: 1, sira: 1, no: 1, yil: 1, harf: 1, harfArapca: 1, okuma: 1, katman: 1 };
   function i18n(o) { return o && typeof o === "object" && !Array.isArray(o) && typeof o.tr === "string" && typeof o.en === "string" && typeof o.pt === "string"; }
-  function goster(o) { return String(o[dil()] || o.tr).trim(); }
+  function metinGoster(o) { return String(o[dil()] || o.tr).trim(); }   // NOT: menü görünümünü açan goster(id) ile AYNI ad olamaz (sonraki tanım öncekini ezer; menü boş kalıyordu)
   function suffix(d) {
     var out = {}, gor = {};
     Object.keys(d).forEach(function (k) {
@@ -154,12 +154,12 @@
     return out;
   }
   function dok(o, derin, out) {
-    if (i18n(o)) { var t = goster(o); if (t) out.push(["p", t]); return; }
+    if (i18n(o)) { var t = metinGoster(o); if (t) out.push(["p", t]); return; }
     if (Array.isArray(o)) { o.forEach(function (v) { dok(v, derin, out); }); return; }
     if (o && typeof o === "object") {
       var d = suffix(o), bas = null;
       for (var i = 0; i < BASLIK.length; i++) if (BASLIK[i] in d && i18n(d[BASLIK[i]])) { bas = BASLIK[i]; break; }
-      if (bas && derin >= 1) out.push([derin <= 2 ? "h2" : "p", goster(d[bas])]);
+      if (bas && derin >= 1) out.push([derin <= 2 ? "h2" : "p", metinGoster(d[bas])]);
       Object.keys(d).forEach(function (k) {
         if (ATLA[k] || k === bas || k.charAt(0) === "_") return;
         var v = d[k];
