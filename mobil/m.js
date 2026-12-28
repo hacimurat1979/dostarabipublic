@@ -263,26 +263,25 @@
   function acilis() {
     if (H.getAttribute("data-rel") !== "") return;
     try { if (document.referrer && new URL(document.referrer).origin === location.origin) return; } catch (e) {}
-    var L = { tr: ["O'ndan O'na", "Muhyiddîn İbnü'l-Arabî'nin iç dünyasının bir haritası — okumalarımızın özetinden."],
-              en: ["From Him to Him", "A map of Muhyiddin Ibn Arabi's inner world — from summaries of our readings."],
-              pt: ["D'Ele a Ele", "Um mapa do mundo interior de Muhyiddin Ibn Arabi — a partir dos resumos das nossas leituras."] }[dil()];
-    var azalt = matchMedia("(prefers-reduced-motion:reduce)").matches, zm;
-    var o = el("div", "acilis" + (azalt ? " sakin" : "")); o.setAttribute("role", "dialog"); o.setAttribute("aria-label", L[0]);
-    var sahne = el("div", "acilis__sahne");
+    var azalt = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    var o = el("div", "acilis" + (azalt ? " sakin" : "")); o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "O'ndan O'na");
+    var sahne = el("div", "acilis__sahne"); sahne.setAttribute("role", "button"); sahne.tabIndex = 0; sahne.setAttribute("aria-label", "O'ndan O'na — " + { tr: "devam etmek için dokunun", en: "tap to continue", pt: "toque para continuar" }[dil()]);
     sahne.innerHTML = '<svg class="acilis__halka" viewBox="0 0 300 300" aria-hidden="true"><circle class="iz" cx="150" cy="150" r="120"></circle><circle class="isik" cx="150" cy="150" r="120" transform="rotate(-90 150 150)"></circle><circle class="kivilcim" cx="150" cy="30" r="4"></circle></svg>';
-    sahne.appendChild(el("p", "acilis__satir", L[0]));
-    o.appendChild(sahne); o.appendChild(el("p", "acilis__alt", L[1]));
+    var yz = el("div", "acilis__yazi"); yz.setAttribute("lang", "tr");   // üç dil birlikte halkanın içinde (masaüstü karşılamasıyla aynı üç satır)
+    [["tr", "O'ndan O'na"], ["en", "From Him to Him"], ["pt", "D'Ele a Ele"]].forEach(function (x) { var l = el("p", "acilis__satir acilis__satir--" + x[0], x[1]); l.setAttribute("lang", x[0] === "pt" ? "pt-BR" : x[0]); yz.appendChild(l); });
+    sahne.appendChild(yz); o.appendChild(sahne);
     var dl = el("div", "acilis__diller"); dl.setAttribute("role", "group"); dl.setAttribute("aria-label", "Dil / Language / Idioma");
     [["tr", "TR", "TR – Türkçe"], ["en", "EN", "EN – English"], ["pt", "PT", "PT – Português"]].forEach(function (x) {
       var b = el("button", "", x[1]); b.type = "button"; b.setAttribute("aria-label", x[2]); b.setAttribute("aria-pressed", String(dil() === x[0]));
-      b.addEventListener("click", function (ev) { ev.stopPropagation(); ls("dost-lang", x[0]); location.href = ONEK[x[0]] || "./"; }); dl.appendChild(b);
+      b.addEventListener("click", function () { ls("dost-lang", x[0]); if (dil() === x[0]) bit(); else location.href = ONEK[x[0]] || "./"; }); dl.appendChild(b);
     });
     o.appendChild(dl);
-    function bit() { if (!o.parentNode) return; clearTimeout(zm); o.classList.add("bitti"); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); H.classList.remove("kilit"); }, 260); }
-    o.addEventListener("click", bit);
+    // Kendiliğinden kapanmaz: yalnız halkaya dokunmak, bir dil seçmek (ya da Enter/Boşluk/Esc) kapatır.
+    function bit() { if (!o.parentNode) return; o.classList.add("bitti"); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); H.classList.remove("kilit"); }, 260); }
+    sahne.addEventListener("click", bit);
+    sahne.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bit(); } });
     addEventListener("keydown", function (e) { if (e.key === "Escape") bit(); });
-    H.classList.add("kilit"); o.tabIndex = -1; document.body.appendChild(o); o.focus();
-    zm = setTimeout(bit, azalt ? 4000 : 8000);
+    H.classList.add("kilit"); document.body.appendChild(o);
   }
 
   akordeon();
