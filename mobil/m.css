@@ -500,3 +500,205 @@ html.yay-acik .yay-oge{transition:opacity .3s cubic-bezier(.22,.9,.26,1),transfo
 .kitap-sonu::before{content:"";flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--acc);background:radial-gradient(circle,var(--acc) 0 3.2px,transparent 3.7px)}
 .sonraki.ana a{display:inline-flex;align-items:center;gap:.55em}
 .sonraki.ana a::before{content:"";flex:none;width:.85em;height:.85em;border-radius:50%;border:2px solid var(--acc);background:radial-gradient(circle,var(--acc) 0 1.5px,transparent 2px)}p.mad>a.kn-satir:first-child:has(>strong){padding:.35em 0 .45em}
+/* tut-ok-tek-cizim — her "gir" satırında akordeondaki ile AYNI CSS-çizilmiş ok (10px, 2.5px çizgi, acc, sağdan 5px).
+   Gerçek dosyada: 10. tur bloğundaki iki glif okun (nav.kapi p>a::after ve menü .satir::after) yerine; !important gerekmez. */
+html{--ok-b:10px;--ok-k:2.5px}
+/* ana liste (kapı) */
+nav.kapi p>a::after{content:""!important;box-sizing:border-box;width:var(--ok-b);height:var(--ok-b);font-size:0!important;border:solid var(--acc);border-width:0 var(--ok-k) var(--ok-k) 0;transform:rotate(-45deg);margin-right:5px;align-self:center;justify-self:end}
+/* menü */
+.sheet__view[data-view=ana] .satir:is([data-g=bol],[data-g=ara],[data-g=icin],[data-g=dil],[data-g=gor],[data-g=kis],[data-g=kald],[data-g=cd])::after{content:""!important;box-sizing:border-box;width:var(--ok-b);height:var(--ok-b);font-size:0!important;border:solid var(--acc);border-width:0 var(--ok-k) var(--ok-k) 0;transform:translateY(-50%) rotate(-45deg);right:7px;top:50%}
+/* bağlantı+özet satırı (Kavram, Dizin; Mişkât/Füsûs'ta f2 ile gelir) */
+p.mad.sat{padding-right:30px}
+p.mad.sat::after{content:"";position:absolute;right:5px;top:50%;box-sizing:border-box;width:var(--ok-b);height:var(--ok-b);border:solid var(--acc);border-width:0 var(--ok-k) var(--ok-k) 0;transform:translateY(-50%) rotate(-45deg);pointer-events:none}
+/* hadis konu satırı */
+p.mad>a.kn-satir{position:relative;padding-right:30px}
+p.mad>a.kn-satir::after{content:"";position:absolute;right:5px;top:50%;box-sizing:border-box;width:var(--ok-b);height:var(--ok-b);border:solid var(--acc);border-width:0 var(--ok-k) var(--ok-k) 0;transform:translateY(-50%) rotate(-45deg)}
+/* sûre satırı: Arapça adın yanında dördüncü sütun, yalnız başlık satırında; künye satırı ok sütununun altına da uzanır (320px PT'de "juz 1–3" kırılmasın) */
+p.mad>a.sr{grid-template-columns:40px 1fr auto var(--ok-b);column-gap:12px}
+a.sr::after{content:"";grid-column:4;grid-row:1;box-sizing:border-box;width:var(--ok-b);height:var(--ok-b);border:solid var(--acc);border-width:0 var(--ok-k) var(--ok-k) 0;transform:rotate(-45deg);margin-right:5px;align-self:center}
+a.sr .sm{grid-column:2/-1}
+/* tut-segment-sigdir — "Açık / Koyu tema" iki seçenekli parçası: iki ayrı ajanın kuralı çakışıyor.
+   Görünüm segmenti: .ikili:not(:has(.not)) {display:inline-flex; overflow:hidden; border…}
+   Tema önizleme daireleri: .sheet .ikili:has(.tm) {flex-wrap:wrap; …}  ← segmentin içindeki iki düğmeyi 320px PT/EN'de alt alta kırıyor (yarım dolu, kesik bir şekil).
+   Çözüm: segment tek satırda kalır (nowrap), düğmeler genişliği paylaşır. Gerçek dosyada: ikinci kurala :not(:has(.not)) eklenmez, segment kuralına şu üç satır eklenir. */
+.sheet__view[data-view=gor] .ikili:not(:has(.not)){flex-wrap:nowrap;max-width:100%}
+.sheet__view[data-view=gor] .ikili:not(:has(.not)) button{flex:1 1 auto;min-width:0;padding:0 14px;gap:.4em}
+.sheet__view[data-view=gor] .ikili:not(:has(.not)) button.tm::before{width:20px;height:20px}
+/* tut-acik-ozet — açık akordeonda, başlığın altındaki özet satırı gövdenin ilk satırını AYNEN tekrarlıyor → açıkken gizle. */
+details.kayit[open]>summary>.ozet{display:none}
+details.kayit[open]>summary:has(>.ozet)>h2{padding-bottom:.55em}
+/* tut-rozet-nokta — hadis alt künyesinde hap bağlantıların arasındaki metin "·" ayraçları flex öğesi olup satır sonunda yetim nokta kalıyor → hap'lerin arası zaten 8px boşluk; yazı düğümlerini sıfır boyuta indir. */
+p.cum.rozet{font-size:0;line-height:0}
+p.cum.rozet a{font-size:calc(var(--fs)*.82);line-height:1.2}
+/* tut-menu-satir — menüde üç ayrı satır ölçeği: Dil/Görünüm 25.56px ayraçsız, Ana 21.6px, Bölümler/İçindekiler/Ara 20.16px ayraçlı → hepsi 20.16px (1.12em) + ayraç + 52px. */
+.sheet__view:is([data-view=ana],[data-view=dil],[data-view=gor],[data-view=kald],[data-view=cd],[data-view=kis]) .satir{font-size:1.12em;font-weight:600;line-height:1.3;padding:.62em 0;min-height:52px;border-bottom:1px solid color-mix(in srgb,var(--ink2) 22%,transparent)}
+.sheet__view[data-view=ana] .satir:is([data-g=tum],[data-g=basa]){font-weight:400}
+.sheet__view:is([data-view=dil],[data-view=gor]) .satir .alt2{font-weight:400}
+/* Görünüm: "Ziyaret ölçümü" satırının açıklaması (p.not) satırın parçası → ayraç açıklamanın ALTINDA; tema parçası ile ilk satır arası nefes */
+.sheet__view[data-view=gor] .satir:has(+p.not){border-bottom:0;padding-bottom:.1em}
+.sheet__view[data-view=gor] .satir+p.not{margin:0;padding:.1em 0 .8em;border-bottom:1px solid color-mix(in srgb,var(--ink2) 22%,transparent)}
+.sheet__view[data-view=gor] .ikili+.satir{margin-top:14px}
+/* tut-etiket-recete — büyük-harf etiketlerin altı farklı biçimi (11/12/12.5/13 px; .06/.14em; bir de büyük-harfsiz 15px "Kaynak") → TEK reçete: 13px · 600 · .14em · büyük harf · --ink2.
+   Gerçek dosyada: yalnız aşağıdaki değerlerin eski satırlarda değiştirilmesi (yeni kural eklenmez); !important gerekmez. */
+html{--et-fs:13px;--et-ls:.14em}
+.sheet__view[data-view=gor] p.not:has(+ .ikili){font-size:var(--et-fs)!important;letter-spacing:var(--et-ls)!important}                 /* 12px  → 13px */
+.sheet__view[data-view=ana] :is([data-g=onceki],[data-g=sonraki]) .ad{font-size:var(--et-fs)!important}                                       /* 11px  → 13px */
+a.dev small{font-size:var(--et-fs)!important}                                                                                                 /* 11px  → 13px */
+html.m-hadis details.kayit:has(>summary+p.cum) p.cum+p.mad:not(:has(a)):has(+p.cum){font-size:var(--et-fs)!important}                       /* 12.5px→ 13px */
+html.m-kuran p.mad:not(:has(>a)){letter-spacing:var(--et-ls)!important}                                                                       /* .06em → .14em */
+.kaynak h2{font-size:var(--et-fs)!important;letter-spacing:var(--et-ls)!important;text-transform:uppercase}                                    /* 15px/.06em küçük-harf → 13px/.14em büyük-harf */
+/* tut-grup-basligi — liste gruplarını ayıran h2: akordeon sayfalarında 13px etiket (f3), Kavram/Kur'ân/Hadis listelerinde 20px kalın serif.
+   Kural (sitede zaten fiilî): bir LİSTENİN başlığı etiket, DÜZYAZI bölümünün başlığı serif. f3'ün seçicisi "yalnız details.kayit içeren sayfa"dan
+   "hemen altında p.mad listesi olan h2"ye genişler (araya boş çapa span'i girebilir). Akordeonlu sayfalara dokunmaz (f3 zaten orada). */
+article>h2:has(+:is(p.mad,span:empty+p.mad)),article>section>h2:has(+p.mad){font:600 13px/1.25 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:2.4em 0 .6em}
+article>h2:has(+:is(p.mad,span:empty+p.mad)):first-of-type{margin-top:1.4em}
+/* tut-ayrac-tek — 7 ayrı ince çizgi değeri (ink 16% · ink2 22% · 28% · 30% …) → tek jeton. Açıkta ölçüm: 1.38–1.56:1, koyuda 1.45–1.92:1 (aynı iş, farklı sonuç).
+   Gerçek dosyada: :root'a jeton + 8 eski satırda renk değeri jetonla değişir. */
+html{--ayrac:color-mix(in srgb,var(--ink2) 28%,transparent)}
+.kapi a,details.kayit,p.mad.sat,p.mad.kn,details.kaynakd>summary,.kl a,.cdp,.sheet__view .satir,.sheet__view:is([data-view=icin],[data-view=bol],[data-view=ara]) .satir{border-bottom-color:var(--ayrac)!important}
+details.kaynakd>summary{border-top-color:var(--ayrac)!important}
+.kaynak::before{--cizgi:var(--ayrac)}
+/* m.css, 10. tur bloğunun sonuna */
+/* kuralın kendisi gerçek m.css'te !important'sız; özgüllük yeter */
+blockquote.hadis{position:relative;margin-left:-16px;padding-left:14px;border-left:2px solid color-mix(in srgb,var(--acc) 70%,transparent)}
+/* m.css, 10. tur bloğunun sonuna */
+.cum span.al{position:relative}
+.cum span.al::before{content:"";position:absolute;left:-16px;top:.3em;bottom:.3em;width:2px;border-radius:1px;background:color-mix(in srgb,var(--acc) 70%,transparent)}
+
+
+/* m.css, 10. tur bloğunun sonuna */
+.nere b{max-width:34%}
+.nere em.say{flex:none;font:600 12px/1 var(--ui);font-style:normal;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--ink2)}
+
+
+/* m.css, 10. tur bloğunun sonuna */
+article>section:not(.kaynak):not(:first-of-type)>h2::before{content:"";display:block;width:34px;height:8px;margin:0 0 1em;
+ background:radial-gradient(circle at 4px 4px,transparent 2px,var(--acc) 2.4px 3.6px,transparent 4px) 0 0/8px 8px no-repeat,
+ linear-gradient(color-mix(in srgb,var(--ink2) 35%,transparent),color-mix(in srgb,var(--ink2) 35%,transparent)) 14px 50%/20px 1px no-repeat}
+article>section:not(.kaynak):not(:first-of-type)>h2{margin-top:2.3em}
+/* m.css, 10. tur bloğunun sonuna */
+.kaynak:has(>details.kaynakd)::before{margin-bottom:.1em}
+.kaynak>details.kaynakd>summary{border-top:0}
+/* m.css, 10. tur bloğunun sonuna */
+nav.cift a.o{border-color:color-mix(in srgb,var(--ink2) 28%,transparent)}
+nav.cift a.s{position:relative;align-items:flex-start;text-align:left;padding-top:25px;border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+nav.cift a.s::after{content:"›" / "";position:absolute;right:14px;top:11px;width:24px;height:24px;display:grid;place-items:center;box-sizing:border-box;border:2px solid var(--acc);border-radius:50%;font:400 18px/1 var(--ui);color:var(--acc);padding-bottom:2px}
+/* m.css, 10. tur bloğunun sonuna */
+article>p.giris{font-size:.92em;line-height:1.55;color:var(--ink2)}
+/* m.css, 10. tur bloğunun sonuna */
+blockquote.ayet p.ar{margin-bottom:.1em}
+blockquote.ayet p.ayet-yer{margin-bottom:1.9em}
+/* Açık kayıt: gövdedeki "etiket" satırı (p.mad, bağlantısız) gövde yazısı gibi duruyordu ve özet satırını tekrarlıyordu.
+   → özet satırı açılınca gizlenir; etiket satırı arayüz yazısına (özetle aynı katman) iner; gövde içindeki etiketler küçük halka işaretiyle bölüm ayracı olur.
+   Hadis sayfaları kendi T10 kuralını taşıdığı için dışarıda (html:not(.m-hadis)). */
+html:not(.m-hadis) details.kayit[open]>summary>.ozet{display:none}
+html:not(.m-hadis) details.kayit>p.mad:not(:has(a)){margin:0 0 .85em;font:400 15px/1.4 var(--ui);color:var(--ink2)}
+html:not(.m-hadis) details.kayit>summary+p.mad:not(:has(a)){margin-top:-.8em}
+html:not(.m-hadis) details.kayit>p.cum+p.mad:not(:has(a)){margin-top:1.6em;margin-bottom:.45em;font-weight:600;color:var(--ink)}
+html:not(.m-hadis) details.kayit>p.cum+p.mad:not(:has(a))::before{content:"";display:inline-block;box-sizing:border-box;width:.6em;height:.6em;margin-right:.55em;border:1.5px solid var(--acc);border-radius:50%;vertical-align:.04em}
+
+/* Liste sayfalarının girişi: ilk cümle ne olduğunu söyler (gövde yazısı); devamındaki künye/çerçeve cümleleri
+   ikincil katman (arayüz yazısı 15px, ikincil mürekkep, satır içi akar). Yalnız ilk kayıttan ÖNCEKİ paragraflar. */
+html:not(.m-hadis):not(.m-kuran) article:has(>details.kayit)>h1~p.cum:not(details~*):not(p.mad~*)>span{display:inline;padding:0;margin:0;font-family:var(--ui);font-size:max(15px,calc(var(--fs)*.84));line-height:1.5;color:var(--ink2)}
+html:not(.m-hadis):not(.m-kuran) article:has(>details.kayit)>h1~p.cum:not(details~*):not(p.mad~*){margin-bottom:.8em}
+html:not(.m-hadis):not(.m-kuran) article:has(>details.kayit)>h1+p.cum:not(details~*):not(p.mad~*)>span:first-child{display:block;margin:0 0 .35em;font-family:var(--font);font-size:var(--fs);line-height:inherit;color:var(--ink)}
+
+
+/* Sahneler listesi: ad / künye / etkileşim türü üç katman (ad serif kalın; künye arayüz yazısı ikincil; tür küçük halka etiketi) */
+p.mad>a.sh{display:block;min-height:44px;padding:.8em 0 .85em;text-decoration:none;color:var(--ink);border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+a.sh .sh-ad{display:block;font:600 calc(var(--fs)*1.08)/1.3 var(--font)}
+a.sh .sh-kn{display:block;margin-top:.25em;font:400 14px/1.45 var(--ui);color:var(--ink2)}
+a.sh .sh-tur{display:inline-flex;align-items:center;gap:.5em;margin-top:.55em;font:600 12.5px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+a.sh .sh-tur::before{content:"";width:.8em;height:.8em;box-sizing:border-box;border:1.5px solid var(--acc);border-radius:50%}
+p.mad:has(>a.sh){margin:0}
+
+/* Sayfa içi atlama listesi ("#bölüm" bağlantıları): her biri alt alta 44 px'lik altı çizili satır (11 satır ≈ 900 px) →
+   sarmalanan, halka uçlu küçük hap düğmeler. Aynı başlıklar hemen altında akordeon satırı olarak yeniden geliyor; "Bu sayfada A · B · C …" özeti de bu yüzden gizlenir. */
+p.mad:has(+p.mad>a[href^="#"]):not(:has(a)){display:none}
+p.mad:has(>a[href^="#"]:only-child){display:inline-block;vertical-align:top;margin:0 6px 8px 0}
+p.mad>a[href^="#"]:only-child{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:1.5px solid color-mix(in srgb,var(--ink2) 50%,transparent);border-radius:22px;
+  font:600 14.5px/1.2 var(--ui);text-decoration:none;color:var(--ink)}
+p.mad>a[href^="#"]:only-child:active{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+
+
+/* Kavram listesi: grup başlıkları (Ontoloji / Esmâ / Terimler) 211 satırlık akışta kayıt başlığı gibi ağır duruyordu →
+   küçük arayüz etiketi + kavram sayısı + halka işareti (diğer liste sayfalarındaki f3 grup etiketiyle aynı dil) */
+article>section:has(>p.sat)>h2{display:flex;align-items:center;gap:.7em;margin:2.2em 0 .2em;font:600 13px/1.2 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+article>section:has(>p.sat)>h2::before{content:"";flex:none;width:12px;height:12px;box-sizing:border-box;border:2px solid var(--acc);border-radius:50%}
+article>section:has(>p.sat)>h2[data-say]::after{content:attr(data-say);margin-left:auto;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+
+
+/* (1) ilk/son/en yoğun geçtiği yer: etiket küçük arayüz yazısı, değer (bağlantı) serif, yoğunluk (‰) sönük hap */
+p.mad.yer{margin:0 0 1.05em}
+p.mad.yer .yl{display:block;margin-bottom:.15em;font:600 12.5px/1.3 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+p.mad.yer .yo{display:inline-block;margin-left:.6em;padding:.05em .55em;border:1px solid color-mix(in srgb,var(--ink2) 45%,transparent);border-radius:1em;font:600 13px/1.5 var(--ui);color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+
+/* (2) birlikte geçtiği esmâ: ad solda, sayı sağda, altında oranlı ince çubuk (en çoğa göre) */
+p.sat.kb{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:12px;padding-bottom:.9em;position:relative}
+p.sat.kb>a:first-child{display:block;min-height:0;padding:0}
+p.sat.kb>a:first-child::after{content:"";position:absolute;inset:0}
+p.sat.kb>.ac{display:block;margin:0;font:600 15px/1.3 var(--ui);font-variant-numeric:tabular-nums;color:var(--ink2);-webkit-line-clamp:unset}
+p.sat.kb::after{content:"";grid-column:1/-1;height:4px;margin-top:.55em;border-radius:2px;background:linear-gradient(90deg,var(--acc) calc(var(--o)*100%),color-mix(in srgb,var(--ink2) 18%,transparent) 0)}
+
+
+/* (3) âyet/hadis numara listesi: 2.100 px'lik gövde yazısı duvarı → arayüz yazısı, hizalı rakam, geniş satır aralığı */
+p.cum.ref{margin-bottom:1em}
+p.cum.ref>span{display:block;padding:0;font:400 14.5px/1.8 var(--ui);color:var(--ink2);font-variant-numeric:tabular-nums;word-spacing:.12em;overflow-wrap:anywhere}
+
+/* mobil/m.css sonuna — gerçek dosyada !important gerekmez */
+@media (hover:none){
+  .sheet button.satir,.sheet a.satir,.kapi a,details.kayit>summary,main.metin p.mad>a:first-child,.sheet .ikili button{
+    --dk:color-mix(in srgb,var(--acc) 0%,transparent);
+    box-shadow:-10px 0 0 var(--dk),10px 0 0 var(--dk);background-color:var(--dk);
+    transition:background-color .16s,box-shadow .16s;-webkit-tap-highlight-color:transparent}
+  .sheet button.satir:active,.sheet a.satir:active,.kapi a:active,details.kayit>summary:active,main.metin p.mad>a:first-child:active,.sheet .ikili button:active{
+    --dk:color-mix(in srgb,var(--acc) 14%,transparent);transition:none}
+  article nav.cift a,a.dev,.mkapat{transition:transform .16s,background-color .16s,border-color .16s;-webkit-tap-highlight-color:transparent}
+  article nav.cift a:active,a.dev:active{transform:scale(.985);background-color:color-mix(in srgb,var(--acc) 14%,transparent);border-color:var(--acc);transition:none}
+  .mkapat:active{transform:scale(.96);background-color:color-mix(in srgb,var(--ink) 10%,transparent);transition:none}
+  .fab:active{transform:scale(.94)}
+}
+/* reduced-motion: mevcut '*{transition:none!important}' bu geçişleri de kapatır (bkz. hareket-azalt-sozde) */
+/* mobil/m.css sonuna */
+@supports (interpolate-size:allow-keywords) and selector(::details-content){
+  html{interpolate-size:allow-keywords}
+  details::details-content{block-size:0}          /* taban durum HER ZAMAN tanımlı olmalı: sınıfla birlikte eklenirse ilk açılışta geçiş çalışmıyor (ölçüldü) */
+  details[open]::details-content{block-size:auto}
+  details.m-anim::details-content{overflow:clip;transition:block-size .28s cubic-bezier(.22,.9,.26,1),content-visibility .28s allow-discrete}
+}
+@media (prefers-reduced-motion:reduce){details.m-anim::details-content{transition:none}}
+/* mobil/m.css sonuna */
+@keyframes dev-ac{from{opacity:0;max-height:0;margin-block:0;padding-block:0;border-width:0}to{opacity:1;max-height:220px}}
+a.dev{animation:dev-ac .3s cubic-bezier(.22,.9,.26,1) both;overflow:hidden}
+@media (prefers-reduced-motion:reduce){a.dev{animation:none}}
+/* mobil/m.css sonuna */
+.sheet__view.on:not([data-view=ana]){animation:mgec .22s cubic-bezier(.22,.9,.26,1) backwards}
+@keyframes mgec{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sheet__view.on{animation:none}}
+/* m.css, 10. tur bloğunun sonuna */
+/* YB1 — başlık ölçeği yazı boyuyla orantılı büyümez: 1.7em → 26 px'te 44 px (320 px'te 5 satır). 18 px'te aynı (30,7 px), 26 px'te 38 px. */
+article h1{font-size:calc(var(--fs)*.93 + 14px)}
+/* YB3 — yetim/dul sözcük + EN/PT'de tireleme (TR'de tireleme sözlüğü olmadığından dokunulmaz) */
+article :is(p,li,.cum span){text-wrap:pretty}
+html:is([lang=en],[lang|=pt]) article :is(p.cum span,p:not(.mad):not(.cum),li){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+html:is([lang=en],[lang|=pt]) article :is(.mad,.sm,.ozet,summary,h1,h2,.kn,.t){-webkit-hyphens:manual;hyphens:manual}
+html{--ik:max(15px,calc(var(--fs)*.84));--et:calc(13px + (var(--fs) - 18px)*.4)}
+/* YB4 — ikincil yazı (özet, künye, açıklama, sûre künyesi, menü notları) yazı boyuyla birlikte ölçeklenir (kabuğun mevcut .84 oranı) */
+p.mad.sat>.ac,p.mad.kn,html.m-kuran p.mad,.sheet .not,.sheet .alt2,p.mad>a.kn-satir{font-size:var(--ik)}
+details.kayit>summary>small.dk,details.kayit>summary>.ozet{font-size:max(15px,calc(var(--fs)*.7))}
+html.m-yz-buyuk details.kayit>summary>small.dk,html.m-yz-buyuk details.kayit>summary>.ozet{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.3;padding-bottom:0;margin-bottom:.65em}
+a.sr .sm{font-size:max(13.5px,calc(var(--fs)*.56));line-height:1.35;text-wrap:balance}
+p.mad>a.sr{grid-template-columns:max(40px,calc(var(--fs)*1.7)) 1fr auto}
+a.sr .sn{width:max(40px,calc(var(--fs)*1.7));height:max(40px,calc(var(--fs)*1.7));font-size:max(14px,calc(var(--fs)*.56))}
+/* ek: */ a.sr .sm{font-size:max(13.5px,calc(var(--fs)*.56));line-height:1.35;text-wrap:balance}
+html{--ik:max(15px,calc(var(--fs)*.84));--et:calc(13px + (var(--fs) - 18px)*.4)}
+/* YB6 — büyük harf etiketler (13/12.5/12/11 px karışık) tek ölçek, yazı boyuyla büyür */
+article:has(>details.kayit)>h2,article:has(>section>details.kayit)>section>h2,.kitap-sonu,article>p.cum:first-child:has(+h1):not(:has([lang=ar])) span{font-size:var(--et)}
+html.m-kuran p.mad:not(:has(>a)){font-size:var(--et)}
+.sheet__view[data-view=ana] :is([data-g=onceki],[data-g=sonraki]) .ad,nav.cift small,a.dev small{font-size:calc(var(--et) - 2px)}
+/* YB7 — 2. ve sonraki cümlenin girintisi 1.1em → en çok 18 px (26 px'te 28.6 → 18) */
+.cum span+span{padding-left:min(1.1em,18px)}
+/* çubuklu satırda ok yok (::after çubuğa ayrılmış) */
+p.sat.kb{padding-right:0}
+p.sat.kb::after{position:static;right:auto;top:auto;transform:none;border:0;width:auto;box-sizing:border-box}
