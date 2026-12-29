@@ -245,6 +245,8 @@
       });
       g("ara", ui("ara"), "");
       g("icin", ui("icin"), "");
+      g("dil", ui("dil"), { tr: "Türkçe", en: "English", pt: "Português" }[dil()]);
+      g("gor", ui("gor"), "");
       if (kitapYolu()) g("kis", ui("kis"), "");
       if (document.querySelector("details.kayit")) {
         var kapaliVar = !!document.querySelector("details.kayit:not([open])");
@@ -253,8 +255,6 @@
       g("kald", ui("kald"), "");
       if (cdDestek()) g("cd", ui("cdAd"), "");
       if (document.documentElement.scrollHeight > innerHeight * 2) g("basa", ui("basa"), "", function () { kapat(); setTimeout(function () { scrollTo(0, 0); }, 60); });
-      g("dil", ui("dil"), { tr: "Türkçe", en: "English", pt: "Português" }[dil()]);
-      g("gor", ui("gor"), "");
     });
     view("bol", function (v) { geri(v); v.appendChild(el("div", "bolumler")); bolDoldur(); });
     view("ara", function (v) {
@@ -312,7 +312,7 @@
     view("dil", function (v) {
       geri(v);
       [["tr", "Türkçe"], ["en", "English"], ["pt", "Português"]].forEach(function (x) {
-        var b = satir(x[1], "", function () { ls("dost-lang", x[0]); }, ADR[x[0]]); if (dil() === x[0]) b.setAttribute("aria-current", "true"); v.appendChild(b);
+        var b = satir(x[1], "", function () { ls("dost-lang", x[0]); dilYeriKaydet(); }, ADR[x[0]]); if (dil() === x[0]) b.setAttribute("aria-current", "true"); v.appendChild(b);
       });
     });
     view("gor", function (v) {
@@ -340,6 +340,25 @@
     });
     cdAlt();
     if (!panel.querySelector(".on")) goster("ana");
+  }
+  // ---- Dil değişince okuma yeri korunur: görünen ilk başlığın sırası + ekrandaki konumu (başlık sayısı tutmazsa sayfa oranı). 20 sn'den eskiyse uygulanmaz. ----
+  function dilYeriKaydet() {
+    try {
+      var hs = [].slice.call(document.querySelectorAll("article h2")), i = -1, k;
+      for (k = 0; k < hs.length; k++) { if (hs[k].getBoundingClientRect().top <= 0) i = k; else break; }
+      var mx = H.scrollHeight - innerHeight;
+      sessionStorage.setItem("dost-dil-yeri", JSON.stringify({ n: hs.length, i: i, off: i >= 0 ? hs[i].getBoundingClientRect().top : 0, r: mx > 0 ? scrollY / mx : 0, t: Date.now() }));
+    } catch (e) {}
+  }
+  function dilYeriYukle() {
+    var z; try { z = JSON.parse(sessionStorage.getItem("dost-dil-yeri") || "null"); sessionStorage.removeItem("dost-dil-yeri"); } catch (e) { z = null; }
+    if (!z || Date.now() - z.t > 20000 || location.hash) return;
+    function yap() {
+      var hs = [].slice.call(document.querySelectorAll("article h2")), mx = H.scrollHeight - innerHeight;
+      if (z.n === hs.length && z.i >= 0 && hs[z.i]) scrollTo(0, scrollY + hs[z.i].getBoundingClientRect().top - z.off);
+      else if (mx > 0) scrollTo(0, Math.round(z.r * mx));
+    }
+    yap(); addEventListener("load", yap);
   }
   function ac(v) { sh.classList.add("acik"); H.classList.add("kilit"); fab.textContent = "Dost"; fab.classList.remove("sol"); fab.setAttribute("aria-label", ui("kapat")); goster(v || "ana"); arka(true); if (!panel.querySelector(".on input")) mk.focus({ preventScroll: true }); try { history.pushState({ m: 1 }, ""); } catch (e) {} }
   function kapat(pop) { if (!sh.classList.contains("acik")) return; sh.classList.remove("acik"); H.classList.remove("kilit"); fab.textContent = "Dost"; fab.setAttribute("aria-label", ui("menu")); arka(false); fab.focus({ preventScroll: true }); if (!pop && history.state && history.state.m) history.back(); }
@@ -532,7 +551,7 @@
   addEventListener("load", ilerle);
 
   // ---- "Neredeyim" şeridi: uzun sayfada kaydırınca sayfa adı + içinde bulunulan başlık (süs; ekran okuyucuya gizli) ----
-  var nere = el("div", "nere"), nb = el("b"), ni = el("i", "", "·"), ns = el("span"), nbas = [], nh1 = null, nk = 0, nSon = "";
+  var nere = el("div", "nere"), nb = el("b"), ni = el("i", "", "·"), ns = el("span"), nbas = [], nh1 = null, nk = 0, nSon = null;
   nere.setAttribute("aria-hidden", "true"); nere.appendChild(nb); nere.appendChild(ni); nere.appendChild(ns); document.body.appendChild(nere);
   function nereHazirla() { nh1 = document.querySelector("article h1"); nbas = [].slice.call(document.querySelectorAll("article h2")); if (nh1) nb.textContent = nh1.textContent; }
   function nereYaz() {
@@ -567,8 +586,33 @@
     H.classList.add("kilit"); document.body.appendChild(o);
   }
 
+  // ---- Bulunamayan adres: 404.html adresi ?p=…&g=yok ile ana sayfaya getirir. Telefon kabuğu bunu okur: dil önekliyse o dilin ana sayfasına gider, üstte "bulunamadı" notu çıkar. ----
+  function yolBulunamadiNotu() {
+    var T = { tr: ["Aradığınız sayfa bulunamadı: ", "Sayfa bulunamadı — Dost Arabî"], en: ["We couldn't find the page: ", "Page not found — Dost Arabî"], pt: ["Não encontramos a página: ", "Página não encontrada — Dost Arabî"] };
+    var q = new URLSearchParams(location.search), p = q.get("p");
+    if (p && q.has("g") && H.getAttribute("data-rel") === "") {
+      var m = /^\/(en|pt)(\/|$)/.exec(p), l = m ? m[1] : "tr";
+      try { sessionStorage.setItem("dost-404", JSON.stringify({ p: p, t: Date.now() })); } catch (e) {}
+      location.replace(l === "tr" ? "/" : "/" + l + "/"); return;
+    }
+    var z; try { z = JSON.parse(sessionStorage.getItem("dost-404") || "null"); } catch (e) { z = null; }
+    if (!z || Date.now() - z.t > 15000) return;
+    try { sessionStorage.removeItem("dost-404"); } catch (e) {}
+    var a = document.querySelector("main article") || document.querySelector("article"); if (!a) return;
+    var d = el("p", "yolyok", T[dil()][0] + z.p.replace(/^\/(en|pt)(?=\/)/, "")); d.setAttribute("role", "status");
+    a.insertBefore(d, a.firstChild); document.title = T[dil()][1];
+  }
+  // Kur'ân/hadis Arapçası: dil işareti (yazı tipi, yön ve ekran okuyucu için). Yalnız harflerinin çoğu Arapça olan span'lere.
+  function arapcaIsaretle() {
+    [].forEach.call(document.querySelectorAll("article p.cum > span"), function (sp) {
+      if (sp.hasAttribute("lang")) return; var t = sp.textContent, ar = (t.match(/[\u0600-\u06FF]/g) || []).length, lat = (t.match(/[A-Za-zÇĞİÖŞÜçğıöşü]/g) || []).length;
+      if (ar > 3 && ar > lat * 2) sp.setAttribute("lang", "ar");
+    });
+  }
+  if (/\/hadis\//.test(location.pathname)) H.classList.add("m-hadis");
   kaynakKapat();
   akordeon();
+  arapcaIsaretle();
   ayetGruplari();
   duzeltmeler();
   kitapSonu();
@@ -579,5 +623,7 @@
   hashAc();
   nereHazirla();
   ilerle();
+  dilYeriYukle();
+  yolBulunamadiNotu();
   acilis();
 })();

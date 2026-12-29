@@ -291,3 +291,12 @@ html.yay-acik .yay-oge{visibility:visible;opacity:1;transform:none;transition:op
 /* 9. tur (CLS): uzun listeli sayfalarda akordeon kurulana (m-ak-ok) kadar bölüm gövdeleri daraltılır; m.js gelmezse 6 sn sonra hepsi açılır */
 article.m-ak:not(.m-ak-ok) section > :not(h2){max-height:0;overflow:hidden;margin-block:0;padding-block:0;animation:mak-ac 0s 6s forwards}
 @keyframes mak-ac{from{max-height:0}to{max-height:100000px;margin-block:revert;padding-block:revert}}
+
+/* 8. tur (2026-12-29, cep taraması + çapraz doğrulama): hadis listesi taşması, düzeltme bağlantısı 44 px, dar ekranda özet satırı, "neredeyim" şeridi, hadis başlığı kırpma, bulunamadı notu */
+p.mad>a:first-child:has(>strong){display:block;min-height:44px;padding:.15em 0}
+p.duz a{min-height:44px}
+details.kayit>summary{flex-wrap:wrap}
+details.kayit>summary small.dk,details.kayit>summary .say{white-space:normal}
+.nere b{flex:0 0 auto}
+html.m-hadis details.kayit:not([open])>summary h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.yolyok{margin:0 0 14px;padding:12px 14px;border:1px solid currentColor;border-radius:10px;font-family:var(--ui);font-size:15px;line-height:1.5}
