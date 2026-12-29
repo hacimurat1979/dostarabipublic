@@ -25,9 +25,9 @@
   function dil() { var l = String(H.lang || "").slice(0, 2).toLowerCase(); return l === "en" ? "en" : l === "pt" ? "pt" : "tr"; }   // masaüstü kabuğundaki <html lang="pt-BR"> korunur
   function ui(k) { var d = UI[dil()]; return d[k] !== undefined ? d[k] : UI2[dil()][k]; }
   var UI2 = {
-    tr: { ay: "Ayet",  ana: "Ana sayfa", bol: "Bölümler", onc: "Önceki", son: "Sonraki", basa: "Başa dön", ac: "Tümünü aç", kp: "Tümünü kapat", ph2: "Bu sayfada ara…", gec: "Geç", dh: "daha fazla", kis: "Tüm kısımlar", arKap: "Yalnız başlıklarda arar (metin içinde aramaz). Aranan yerler: ", sonuc2: "Sonuç yok. Yalnız başlıklarda arıyorum; metin içinde aramıyorum.", dk: "≈ %d dk" },
-    en: { ay: "Verses", ana: "Home", bol: "Sections", onc: "Previous", son: "Next", basa: "Back to top", ac: "Expand all", kp: "Collapse all", ph2: "Search this page…", gec: "Skip", dh: "more", kis: "All parts", arKap: "Searches titles only, not the text. Searched places: ", sonuc2: "No results. I search titles only, not the text.", dk: "≈ %d min" },
-    pt: { ay: "Versículos", ana: "Página inicial", bol: "Seções", onc: "Anterior", son: "Próxima", basa: "Voltar ao topo", ac: "Abrir todos", kp: "Fechar todos", ph2: "Buscar nesta página…", gec: "Pular", dh: "mais", kis: "Todas as partes", arKap: "Busca apenas nos títulos, não no texto. Locais buscados: ", sonuc2: "Sem resultados. Busco apenas nos títulos, não no texto.", dk: "≈ %d min" }
+    tr: { ay: "Ayet",  ana: "Ana sayfa", bol: "Bölümler", onc: "Önceki", son: "Sonraki", basa: "Başa dön", ac: "Tümünü aç", kp: "Tümünü kapat", ph2: "Bu sayfada ara…", gec: "Geç", dh: "daha fazla", kaldBas: "Son okuduklarım", bura: "şu an buradasın", zsn: "şu an", bug: "bugün", dun: "dün", gunO: "%d gün önce", gh: "geçen hafta", hfO: "%d hafta önce", devEt: "Kaldığın yerden devam et", cdAd: "Çevrimdışı okuma", cdNot: "İndirdiğin bölümler bağlantı olmadan açılır. Paketler yalnız şu anki dilde (%s) iner ve yalnız bu cihazda saklanır; hiçbir yere gönderilmez. İlk indirmede ortak kabuk dosyaları (≈ 1,3 MB) da iner.", cdBag: "Bağlantı var", cdBagYok: "Bağlantı yok", cdSayfaVar: "Bu sayfa bu cihazda kayıtlı", cdSayfaYok: "Bu sayfa bu cihazda kayıtlı değil", cdListeYok: "Paket listesi okunamadı (bağlantı yok olabilir).", cdDesteksiz: "Bu tarayıcı çevrimdışı kaydı desteklemiyor.", cdYok: "İndirilmedi", cdVar: "İndirildi", cdHazir: "Hazır", cdEski: "Güncelleme var", cdIniyor: "İniyor", cdSayfa: "sayfa", ind: "İndir", dur: "Durdur", kal: "Kaldır", gnc: "Güncelle", cdHataYer: "Cihazda yeterli yer yok.", cdHataAg: "İndirme yarım kaldı (bağlantı). Tekrar dokunun, kaldığı yerden sürer.", cdPbol: "Bölümler (Esmâ, Terimler, Sırlar, Sorular, Hâller, Menziller, Ontoloji, Hadis konuları, Hocalar…)", cdPfus: "Füsûsü'l-Hikem", cdPmis: "Mişkâtü'l-Envâr", cdPkur: "Kur'ân-ı Kerîm", cdPfut: "Fütûhât-ı Mekkiyye", kis: "Tüm kısımlar", arKap: "Yalnız başlıklarda arar (metin içinde aramaz). Aranan yerler: ", sonuc2: "Sonuç yok. Yalnız başlıklarda arıyorum; metin içinde aramıyorum.", dk: "≈ %d dk" },
+    en: { ay: "Verses", ana: "Home", bol: "Sections", onc: "Previous", son: "Next", basa: "Back to top", ac: "Expand all", kp: "Collapse all", ph2: "Search this page…", gec: "Skip", dh: "more", kaldBas: "Recently read", bura: "you are here", zsn: "now", bug: "today", dun: "yesterday", gunO: "%d days ago", gh: "last week", hfO: "%d weeks ago", devEt: "Continue where you left off", cdAd: "Offline reading", cdNot: "Sections you download open without a connection. Packs download in the current language only (%s) and stay on this device; nothing is sent anywhere. The first download also fetches the shared shell files (≈ 1.3 MB).", cdBag: "Online", cdBagYok: "Offline", cdSayfaVar: "This page is saved on this device", cdSayfaYok: "This page is not saved on this device", cdListeYok: "Could not read the pack list (you may be offline).", cdDesteksiz: "This browser does not support offline saving.", cdYok: "Not downloaded", cdVar: "Downloaded", cdHazir: "Ready", cdEski: "Update available", cdIniyor: "Downloading", cdSayfa: "pages", ind: "Download", dur: "Stop", kal: "Remove", gnc: "Update", cdHataYer: "Not enough space on this device.", cdHataAg: "The download stopped midway (connection). Tap again to resume.", cdPbol: "Sections (Names, Terms, Secrets, Questions, States, Stations, Ontology, Hadith topics, Teachers…)", cdPfus: "Fusus al-Hikam", cdPmis: "Mishkat al-Anwar", cdPkur: "The Qur'an", cdPfut: "al-Futuhat al-Makkiyya", kis: "All parts", arKap: "Searches titles only, not the text. Searched places: ", sonuc2: "No results. I search titles only, not the text.", dk: "≈ %d min" },
+    pt: { ay: "Versículos", ana: "Página inicial", bol: "Seções", onc: "Anterior", son: "Próxima", basa: "Voltar ao topo", ac: "Abrir todos", kp: "Fechar todos", ph2: "Buscar nesta página…", gec: "Pular", dh: "mais", kaldBas: "Lidos recentemente", bura: "você está aqui", zsn: "agora", bug: "hoje", dun: "ontem", gunO: "há %d dias", gh: "semana passada", hfO: "há %d semanas", devEt: "Continue de onde parou", cdAd: "Leitura offline", cdNot: "As seções que você baixar abrem sem conexão. Os pacotes baixam só no idioma atual (%s) e ficam apenas neste dispositivo; nada é enviado a lugar nenhum. O primeiro download também traz os arquivos comuns da interface (≈ 1,3 MB).", cdBag: "Online", cdBagYok: "Offline", cdSayfaVar: "Esta página está salva neste dispositivo", cdSayfaYok: "Esta página não está salva neste dispositivo", cdListeYok: "Não foi possível ler a lista de pacotes (talvez sem conexão).", cdDesteksiz: "Este navegador não suporta salvamento offline.", cdYok: "Não baixado", cdVar: "Baixado", cdHazir: "Pronto", cdEski: "Atualização disponível", cdIniyor: "Baixando", cdSayfa: "páginas", ind: "Baixar", dur: "Parar", kal: "Remover", gnc: "Atualizar", cdHataYer: "Sem espaço suficiente no dispositivo.", cdHataAg: "O download parou no meio (conexão). Toque de novo para continuar.", cdPbol: "Seções (Nomes, Termos, Segredos, Perguntas, Estados, Estações, Ontologia, temas de hadith, Mestres…)", cdPfus: "Fusus al-Hikam", cdPmis: "Mishkat al-Anwar", cdPkur: "O Alcorão", cdPfut: "al-Futuhat al-Makkiyya", kis: "Todas as partes", arKap: "Busca apenas nos títulos, não no texto. Locais buscados: ", sonuc2: "Sem resultados. Busco apenas nos títulos, não no texto.", dk: "≈ %d min" }
   };
   function tema(t) {
     H.setAttribute("data-tema", t === "dark" ? "koyu" : "acik");
@@ -65,6 +65,7 @@
     v.innerHTML = ""; build(v); return v;
   }
   function goster(id) {
+    if (id === "kald") kaldView(); else if (id === "cd") cdCiz(true);
     [].forEach.call(panel.children, function (v) { v.classList.toggle("on", v.getAttribute("data-view") === id); });
     panel.scrollTop = 0; var i = panel.querySelector(".on input"); if (i) i.focus(); fade();
   }
@@ -85,17 +86,148 @@
   }
   function grupAd(id) { var g = aramaG[id] || {}; return g[dil()] || g.tr || ""; }
   var ONEK = { tr: "", en: "en/", pt: "pt/" };
-  var bolumler = null;
+  var bolumler = null, bolDolu = false;
   function bolDoldur() {
     var kap = panel.querySelector('[data-view="bol"] .bolumler'); if (!kap || !bolumler) return;
     kap.innerHTML = ""; bolumler.forEach(function (b) { kap.appendChild(satir(b.ad[dil()] || b.ad.tr, "", null, b.h[dil()])); });
   }
   function bolAc() {
-    if (bolumler) { goster("bol"); return; }
-    fetch("mobil/bolumler.json").then(function (r) { return r.json(); }).then(function (j) { bolumler = j; bolDoldur(); goster("bol"); }).catch(function () { goster("bol"); });
+    if (bolDolu) { goster("bol"); return; }
+    bolumlerYukle(function () { if (bolumler) { bolDoldur(); bolDolu = true; } goster("bol"); });
   }
   function kitapYolu() { var m = location.pathname.match(/\/(futuhat|fusus|miskat)\/[^/]+\/?$/); return m ? m[1] : null; }
-  function kayit() { try { return JSON.parse(ls("dost-m-kald") || "null"); } catch (e) { return null; } }
+  // ---- Kaldığım yer: son 5 sayfa (başlık, yüzde, zaman); yalnız bu cihazın localStorage'ında ----
+  function gecmisOku() { try { var a = JSON.parse(ls("dost-m-gecmis") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function gecmisYaz() {
+    var y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    if (y <= 60 || H.getAttribute("data-rel") === "" || !document.querySelector("article") || h < innerHeight * 0.5) return;
+    var yol = location.pathname, a = gecmisOku().filter(function (e) { return e.yol !== yol; });
+    a.unshift({ yol: yol, baslik: document.title.replace(/\s*[—-]\s*Dost Arab[îi]\s*$/, ""), y: Math.round(y), p: Math.min(100, Math.round(y / h * 100)), t: Date.now() });
+    ls("dost-m-gecmis", JSON.stringify(a.slice(0, 5)));
+  }
+  var bolTried = false;
+  function bolumlerYukle(cb) { if (bolumler) return cb(); fetch("mobil/bolumler.json").then(function (r) { return r.json(); }).then(function (j) { bolumler = j; }).catch(function () {}).then(cb); }
+  function bolEtiket(yol) {
+    var s2 = yol.replace(/^\//, "").split("/"); if (s2[0] === "en" || s2[0] === "pt") s2.shift(); var id = s2[0] || "";
+    var EK = { hocalar: { tr: "Hocalar", en: "Teachers", pt: "Mestres" }, "eser-agi": { tr: "Eser Zaman Çizelgesi", en: "The Works Timeline", pt: "A Linha do Tempo das Obras" }, gizlilik: { tr: "Gizlilik", en: "Privacy", pt: "Privacidade" } };
+    if (EK[id]) return EK[id][dil()];
+    var r = ""; (bolumler || []).forEach(function (b) { if (b.id === id) r = b.ad[dil()]; }); return r;
+  }
+  function pctYaz(p) { return dil() === "tr" ? "%" + p : p + "%"; }
+  function zamanYaz(t) {
+    var n = new Date(), bas = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime(), d = new Date(t), tb = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    if (Date.now() - t < 120000) return ui("zsn"); if (t >= bas) return ui("bug");
+    var g = Math.round((bas - tb) / 86400000); if (g <= 1) return ui("dun"); if (g < 7) return ui("gunO").replace("%d", g); if (g < 14) return ui("gh"); return ui("hfO").replace("%d", Math.floor(g / 7));
+  }
+  function kaldView() {
+    view("kald", function (v) {
+      geri(v); gecmisYaz(); var a = gecmisOku();
+      if (!a.length) { v.appendChild(el("p", "not", ui("yok"))); return; }
+      v.appendChild(el("p", "kb2", ui("kaldBas"))); var l = el("div", "kl");
+      a.forEach(function (e) {
+        var bu = e.yol === location.pathname, r = el("a", bu ? "bu" : ""); r.href = bu ? "#" : e.yol + "?y0=" + e.y;
+        if (bu) r.addEventListener("click", function (ev) { ev.preventDefault(); kapat(); });
+        r.appendChild(el("b", "", e.baslik)); var sm = el("small"), et = [bolEtiket(e.yol), pctYaz(e.p)].filter(Boolean).join(" · ");
+        sm.appendChild(el("span", "", et + (bu ? " · " + ui("bura") : ""))); sm.appendChild(el("span", "", zamanYaz(e.t))); r.appendChild(sm);
+        var cb = el("div", "cb"), i = el("i"); i.style.width = e.p + "%"; cb.appendChild(i); r.appendChild(cb); l.appendChild(r);
+      });
+      v.appendChild(l);
+    });
+    if (!bolumler && !bolTried) { bolTried = true; bolumlerYukle(kaldView); }
+  }
+  function devamKarti() {
+    if (H.getAttribute("data-rel") !== "") return;
+    var a = gecmisOku().filter(function (e) { return e.yol !== location.pathname; })[0], h1 = document.querySelector("article h1"); if (!a || !h1) return;
+    bolumlerYukle(function () {
+      var k = el("a", "dev"); k.href = a.yol + "?y0=" + a.y; k.appendChild(el("small", "", ui("devEt"))); k.appendChild(el("b", "", a.baslik));
+      k.appendChild(el("span", "", [bolEtiket(a.yol), pctYaz(a.p), zamanYaz(a.t)].filter(Boolean).join(" · ")));
+      var cb = el("div", "cb"), i = el("i"); i.style.width = a.p + "%"; cb.appendChild(i); k.appendChild(cb); h1.parentNode.insertBefore(k, h1.nextSibling);
+    });
+  }
+  function dizinCila() {
+    var art = document.querySelector("article"); if (!art || !/\/dizin\/(?:en\/|pt\/)?$/.test(location.pathname)) return;
+    [].forEach.call(art.querySelectorAll(":scope > p.cum"), function (p) { var as = p.querySelectorAll("a"); if (as.length > 1 && [].every.call(as, function (a) { return /^#/.test(a.getAttribute("href")); })) p.classList.add("nav-gizli"); });
+    [].forEach.call(art.querySelectorAll("details.kayit"), function (d) {
+      var h = d.querySelector("summary h2"); if (!h || /\d/.test(h.textContent)) return;
+      var n = d.querySelectorAll("p.mad > a:first-child").length; if (n) h.parentNode.insertBefore(el("span", "say", String(n)), h.nextSibling);
+    });
+  }
+
+  // ---- Çevrimdışı okuma (telefon): sayfalar bu cihazın önbelleğine iner; sw.js bağlantı yokken oradan verir. Paket listesi: mobil/cevrimdisi.json (scripts/mobil-cevrimdisi-uret.py) ----
+  var CD = { c: "dost-cevrimdisi", d: "__telefon-durum.json", h: "X-Dost-Cevrimdisi" }, CD_PAKET = ["bol", "fus", "mis", "kur", "fut"], cdL = null, cdIs = null, cdMsg = null, cdTm = 0;
+  function cdDestek() { return "caches" in window && "serviceWorker" in navigator && window.isSecureContext && typeof AbortController !== "undefined"; }
+  function mut(p) { return location.origin + "/" + p; }
+  function cdListeP() { if (cdL) return Promise.resolve(cdL); return fetch("mobil/cevrimdisi.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { cdL = j; return j; }).catch(function () { return null; }); }
+  function cdDurumP() { return caches.has(CD.c).then(function (v) { if (!v) return {}; return caches.open(CD.c).then(function (c) { return c.match(mut(CD.d)); }).then(function (r) { return r ? r.json() : {}; }); }).catch(function () { return {}; }); }
+  function cdDurumYaz(d) { return caches.open(CD.c).then(function (c) { return c.put(mut(CD.d), new Response(JSON.stringify(d), { headers: { "Content-Type": "application/json" } })); }); }
+  function mbYaz(b) { var m = b / 1048576; return String(m >= 10 ? Math.round(m) : Math.round(m * 10) / 10).replace(".", dil() === "en" ? "." : ",") + " MB"; }
+  function cdAlt() {
+    if (!cdDestek()) return; var r = panel.querySelector('[data-g="cd"]'); if (!r) return;
+    cdDurumP().then(function (D) { var a = r.querySelector(".alt2"); if (!a) { a = el("span", "alt2"); r.appendChild(a); } a.textContent = Object.keys(D.paket || {}).length ? ui("cdVar") : ui("cdYok"); });
+  }
+  function cdTazele(hemen) { clearTimeout(cdTm); cdTm = setTimeout(function () { var v = panel.querySelector('[data-view="cd"]'); if (v && v.classList.contains("on")) cdCiz(false); }, hemen ? 0 : 300); }
+  function cdCiz(ilk) {
+    if (ilk) view("cd", function (v) { geri(v); v.appendChild(el("h2", "kb", ui("cdAd"))); v.appendChild(el("p", "not", cdDestek() ? "…" : ui("cdDesteksiz"))); });
+    if (!cdDestek()) return;
+    Promise.all([cdListeP(), cdDurumP(), caches.match(location.href.split("#")[0], { ignoreSearch: true }).catch(function () { return null; })]).then(function (r) {
+      var L = r[0], D = r[1], kayitli = !!r[2], d0 = dil();
+      view("cd", function (v) {
+        geri(v); v.appendChild(el("h2", "kb", ui("cdAd")));
+        v.appendChild(el("p", "not", ui("cdNot").replace("%s", { tr: "Türkçe", en: "English", pt: "Português" }[d0])));
+        v.appendChild(el("p", "not cds", (navigator.onLine ? ui("cdBag") : ui("cdBagYok")) + " · " + (kayitli ? ui("cdSayfaVar") : ui("cdSayfaYok"))));
+        if (!L) { v.appendChild(el("p", "not", ui("cdListeYok"))); return; }
+        CD_PAKET.forEach(function (id) {
+          var liste = L.paket[d0][id]; if (!liste || !liste.length) return;
+          var toplam = liste.reduce(function (s2, g) { return s2 + g[1]; }, 0), k = (D.paket || {})[id + ":" + d0], calisan = cdIs && cdIs.id === id;
+          var kart = el("div", "cdp"); kart.appendChild(el("b", "", ui("cdP" + id)));
+          var durum = calisan ? ui("cdIniyor") + " " + Math.round(cdIs.bitti / Math.max(1, cdIs.toplam) * 100) + "%" : k ? (k.surum === L.surum ? ui("cdHazir") + " ✓" : ui("cdEski")) : ui("cdYok");
+          kart.appendChild(el("small", "", liste.length + " " + ui("cdSayfa") + " · " + mbYaz(toplam) + " · " + durum));
+          if (calisan) { var cb = el("div", "cb"), i = el("i"); i.style.width = Math.round(cdIs.bitti / Math.max(1, cdIs.toplam) * 100) + "%"; cb.appendChild(i); kart.appendChild(cb); }
+          if (cdMsg && cdMsg.id === id) kart.appendChild(el("p", "cdh", ui(cdMsg.k)));
+          var br = el("div", "cdb");
+          function dg(t, fn) { var b = el("button", "cdd", t); b.type = "button"; b.addEventListener("click", fn); br.appendChild(b); }
+          if (calisan) dg(ui("dur"), function () { cdIs.ac.abort(); });
+          else if (k) { if (k.surum !== L.surum) dg(ui("gnc"), function () { cdIndir(id); }); dg(ui("kal"), function () { cdSil(id); }); }
+          else dg(ui("ind"), function () { cdIndir(id); });
+          kart.appendChild(br); v.appendChild(kart);
+        });
+      });
+    });
+  }
+  function cdIndir(id) {
+    if (cdIs) return; var ac = new AbortController(), L, cache, D, hata = null; cdIs = { id: id, ac: ac, bitti: 0, toplam: 0 }; cdMsg = null; cdTazele(true);
+    cdListeP().then(function (l) {
+      L = l; if (!L) throw "ag";
+      try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}
+      return navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(function () {});
+    }).then(function () { return caches.open(CD.c); }).then(function (c) { cache = c; return cdDurumP(); }).then(function (d) {
+      D = d; D.dosyalar = D.dosyalar || {}; D.paket = D.paket || {};
+      var liste = L.temel.concat(L.paket[dil()][id]), yap = liste.filter(function (g) { return D.dosyalar[g[0]] !== g[2]; }), i = 0, son = Date.now();
+      cdIs.toplam = liste.reduce(function (s2, g) { return s2 + g[1]; }, 0); cdIs.bitti = cdIs.toplam - yap.reduce(function (s2, g) { return s2 + g[1]; }, 0);
+      function sonraki() {
+        if (ac.signal.aborted || hata) return Promise.resolve(); var g = yap[i++]; if (!g) return Promise.resolve(); var hd = {}; hd[CD.h] = "1";
+        return fetch(mut(g[0]), { cache: "no-store", headers: hd, signal: ac.signal }).then(function (r) { if (r.status !== 200) throw new Error("HTTP " + r.status); return cache.put(mut(g[0]), r); }).then(function () {
+          D.dosyalar[g[0]] = g[2]; cdIs.bitti += g[1]; cdTazele(false);
+          if (Date.now() - son > 2000) { son = Date.now(); return cdDurumYaz(D); }
+        }).catch(function (e) { if (ac.signal.aborted) return; hata = e && e.name === "QuotaExceededError" ? "cdHataYer" : "cdHataAg"; }).then(sonraki);
+      }
+      var kalan = yap.reduce(function (s2, g) { return s2 + g[1]; }, 0);
+      var on = navigator.storage && navigator.storage.estimate ? navigator.storage.estimate().then(function (e) { if (e && e.quota && kalan > 0 && (e.quota - (e.usage || 0)) < kalan * 1.2) hata = "cdHataYer"; }).catch(function () {}) : Promise.resolve();
+      return on.then(function () { return Promise.all([sonraki(), sonraki(), sonraki(), sonraki()]); }).then(function () {
+        if (!ac.signal.aborted && !hata && liste.every(function (g) { return D.dosyalar[g[0]] === g[2]; })) D.paket[id + ":" + dil()] = { surum: L.surum, zaman: Date.now() };
+        return cdDurumYaz(D);
+      });
+    }).catch(function () { hata = hata || "cdHataAg"; }).then(function () { cdIs = null; cdMsg = hata ? { id: id, k: hata } : null; cdTazele(true); cdAlt(); });
+  }
+  function cdSil(id) {
+    Promise.all([cdListeP(), cdDurumP()]).then(function (r) {
+      var L = r[0], D = r[1]; if (!L) return; D.paket = D.paket || {}; D.dosyalar = D.dosyalar || {}; var d0 = dil();
+      return caches.open(CD.c).then(function (c) {
+        var sil = L.paket[d0][id] || []; delete D.paket[id + ":" + d0]; if (!Object.keys(D.paket).length) sil = sil.concat(L.temel);
+        return Promise.all(sil.map(function (g) { delete D.dosyalar[g[0]]; return c.delete(mut(g[0])); })).then(function () { return cdDurumYaz(D); });
+      });
+    }).then(function () { cdMsg = null; cdTazele(true); cdAlt(); });
+  }
   function yenile() {
     fab.setAttribute("aria-label", sh.classList.contains("acik") ? ui("kapat") : ui("menu"));
     view("ana", function (v) {
@@ -114,6 +246,7 @@
         g("tum", ui(kapaliVar ? "ac" : "kp"), "", function () { [].forEach.call(document.querySelectorAll("details.kayit"), function (d) { d.open = kapaliVar; }); kapat(); });
       }
       g("kald", ui("kald"), "");
+      if (cdDestek()) g("cd", ui("cdAd"), "");
       if (document.documentElement.scrollHeight > innerHeight * 2) g("basa", ui("basa"), "", function () { kapat(); setTimeout(function () { scrollTo(0, 0); }, 60); });
       g("dil", ui("dil"), { tr: "Türkçe", en: "English", pt: "Português" }[dil()]);
       g("gor", ui("gor"), "");
@@ -170,10 +303,7 @@
         if (simdiki) setTimeout(function () { simdiki.scrollIntoView({ block: "center" }); }, 80);
       });
     });
-    view("kald", function (v) {
-      geri(v); var k = kayit();
-      if (k && k.y > 60) v.appendChild(satir(ui("devam"), k.baslik, null, k.yol + "?y0=" + k.y)); else v.appendChild(el("p", "not", ui("yok")));
-    });
+    kaldView();
     view("dil", function (v) {
       geri(v);
       [["tr", "Türkçe"], ["en", "English"], ["pt", "Português"]].forEach(function (x) {
@@ -203,6 +333,7 @@
       v.appendChild(satir(ui("gizlilik"), "", null, ONEK[dil()] + "gizlilik/"));
       v.appendChild(satir(ui("iletisim"), "", null, ONEK[dil()] + "iletisim/?hata=1"));
     });
+    cdAlt();
     if (!panel.querySelector(".on")) goster("ana");
   }
   function ac(v) { sh.classList.add("acik"); H.classList.add("kilit"); fab.textContent = "×"; fab.classList.remove("sol"); fab.setAttribute("aria-label", ui("kapat")); goster(v || "ana"); arka(true); if (!panel.querySelector(".on input")) mk.focus({ preventScroll: true }); try { history.pushState({ m: 1 }, ""); } catch (e) {} }
@@ -222,7 +353,7 @@
   addEventListener("scroll", function () {
     var y = scrollY; if (sh.classList.contains("acik")) return;
     if (y > ly + 6 && y > 80) fab.classList.add("sol"); else if (y < ly - 6) fab.classList.remove("sol"); ly = y;
-    clearTimeout(tm); tm = setTimeout(function () { ls("dost-m-kald", JSON.stringify({ yol: ADR[dil()] || S, baslik: document.title, y: Math.round(scrollY) })); }, 400);
+    clearTimeout(tm); tm = setTimeout(gecmisYaz, 400);
   }, { passive: true });
   addEventListener("touchstart", function () { fab.classList.remove("sol"); }, { passive: true });
   var y0 = parseInt((location.search.match(/[?&]y0=(\d+)/) || [])[1] || "0", 10); if (y0) addEventListener("load", function () { scrollTo(0, y0); });
@@ -390,6 +521,8 @@
   ayetGruplari();
   duzeltmeler();
   kitapSonu();
+  dizinCila();
+  devamKarti();
   yenile();
   veriBolumleri();
   hashAc();
