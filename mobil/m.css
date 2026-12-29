@@ -158,7 +158,7 @@ blockquote{margin:1.2em 0 1.4em}
 /* buton: sağ kenara yaslı yarım daire, başparmak menzilinde, yarı yükseklikte; yüzey sağdan kayar */
 .fab{right:0;bottom:24vh;width:52px;height:64px;border-radius:32px 0 0 32px;background:var(--ink);color:var(--bg);font:600 15px/1 var(--ui);letter-spacing:.02em}
 .fab.sol{border-radius:32px 0 0 32px}
-.sheet__panel{inset:0;background:var(--panel);padding:34px 28px 110px;transform:translateX(100%);transition:transform .28s}
+.sheet__panel{inset:0;background:var(--panel);--sx:max(28px,env(safe-area-inset-left),env(safe-area-inset-right));padding:0 var(--sx) calc(110px + env(safe-area-inset-bottom));transform:translateX(100%);transition:transform .28s}
 .sheet.acik .sheet__panel{transform:none}
 .sheet button.satir,.sheet a.satir{font-size:1.42em;font-weight:600;padding:.55em 0}
 .sheet .alt2{font-weight:400;font-size:15px}
@@ -181,7 +181,7 @@ details.kayit>summary h2{margin:0;padding:.6em 0;font-size:1.12em;flex:1}
 details.kayit>summary::after{content:"›";font-family:var(--ui);font-size:1.5em;color:var(--ink2);transition:transform .2s}
 details.kayit[open]>summary::after{transform:rotate(90deg)}
 details.kayit>summary::after{color:var(--acc,var(--ink2))}
-details.ayetg>summary h3{margin:0;padding:.7em 0;font-size:1.05em;font-weight:600;flex:1;font-family:var(--ui)}
+details.ayetg>summary h2{margin:0;padding:.7em 0;font-size:1.05em;font-weight:600;flex:1;font-family:var(--ui)}
 details.kayit>summary:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
 details.kayit[open]{padding-bottom:1.2em}
 .ilerle{position:fixed;left:0;top:0;width:100%;height:3px;background:var(--acc,var(--ink2));transform-origin:0 50%;transform:scaleX(0);z-index:10;pointer-events:none}
@@ -209,3 +209,39 @@ p.duz a{display:inline-flex;align-items:center;min-height:40px;font-family:var(-
 details.kayit>summary small.dk{font-family:var(--ui);font-size:.72em;font-weight:400;color:var(--ink2);white-space:nowrap}
 .sheet input[type=search]::-webkit-search-cancel-button{filter:grayscale(1) opacity(.65)}
 html[data-tema=koyu] .sheet input[type=search]::-webkit-search-cancel-button{filter:grayscale(1) invert(1) opacity(.7)}
+
+/* 7. tur (2026-12-29): menü üst çubuğu, kenar sekmesi, "neredeyim" şeridi, kitap sonu kartları, 44 px hedefler, güvenli alan */
+html{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.sheet.acik+.fab{display:none}
+.mtop{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;margin:0 calc(-1*var(--sx)) 6px;height:calc(60px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(20px,env(safe-area-inset-right)) 0 var(--sx);background:var(--panel);border-bottom:1px solid color-mix(in srgb,var(--ink2) 30%,transparent)}
+.mtop b{font:600 13px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.mkapat{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px/1 var(--ui);cursor:pointer}
+.mkapat span{font-size:19px;line-height:1}
+.mfade{display:none;position:sticky;bottom:calc(-110px - env(safe-area-inset-bottom));height:64px;margin-top:-64px;background:linear-gradient(transparent,var(--panel) 85%);pointer-events:none;align-items:flex-end;justify-content:center;padding-bottom:10px;font:600 12px var(--ui);color:var(--ink2)}
+.mfade.var{display:flex}
+.fab{right:env(safe-area-inset-right,0px)}
+.fab.sol{transform:none!important;width:11px;min-width:0;height:76px;font-size:0;color:transparent!important;border-radius:11px 0 0 11px;background:var(--acc)!important;opacity:.9;box-shadow:none!important}
+.fab.sol::before{content:"";position:absolute;inset:-14px 0 -14px -30px}
+.nere{position:fixed;left:0;right:0;top:0;z-index:9;box-sizing:border-box;height:calc(44px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid color-mix(in srgb,var(--ink2) 25%,transparent);font:600 13px/1.2 var(--ui);color:var(--ink2);transform:translateY(-101%);transition:transform .2s;pointer-events:none}
+.nere.var{transform:none}
+.nere b{flex:0 1 auto;max-width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nere i{font-style:normal;opacity:.6}.nere i.bos,.nere i.bos+span{display:none}
+.nere span{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+html.kilit .nere{display:none}
+main.metin [id],main.metin h2,main.metin summary{scroll-margin-top:56px}
+main.metin a{padding-block:.5em}
+.nav-gizli{display:none!important}
+article nav.cift{display:grid;gap:12px;margin:28px 0 8px}
+article nav.cift a{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:68px;padding:12px 18px;border:1.5px solid color-mix(in srgb,var(--ink2) 45%,transparent);border-radius:14px;text-decoration:none;color:var(--ink)}
+nav.cift small{font:600 11px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+nav.cift span{font-weight:600;line-height:1.25}
+nav.cift a.s{text-align:right;align-items:flex-end}
+details.kaynakd>summary{display:flex;align-items:center;gap:.6em;min-height:52px;cursor:pointer;list-style:none;font-family:var(--ui);border-top:1px solid color-mix(in srgb,var(--ink2) 30%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink2) 30%,transparent)}
+details.kaynakd>summary::-webkit-details-marker{display:none}
+details.kaynakd>summary h2{margin:0!important;font:600 15px/1.2 var(--ui)!important}
+details.kaynakd>summary small{color:var(--ink2);font:400 13px var(--ui)}
+details.kaynakd>summary::after{content:"›";margin-left:auto;font-size:22px;color:var(--acc);transition:transform .2s}
+details.kaynakd[open]>summary::after{transform:rotate(90deg)}
+details.kaynakd>summary:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
+p.cum.rozet{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+p.cum.rozet a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid color-mix(in srgb,var(--ink2) 50%,transparent);border-radius:22px;font-family:var(--ui);font-size:.82em;color:var(--ink);text-decoration:none}

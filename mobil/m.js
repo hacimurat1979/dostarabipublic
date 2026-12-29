@@ -25,11 +25,15 @@
   function dil() { var l = String(H.lang || "").slice(0, 2).toLowerCase(); return l === "en" ? "en" : l === "pt" ? "pt" : "tr"; }   // masaüstü kabuğundaki <html lang="pt-BR"> korunur
   function ui(k) { var d = UI[dil()]; return d[k] !== undefined ? d[k] : UI2[dil()][k]; }
   var UI2 = {
-    tr: { ay: "Ayet",  ana: "Ana sayfa", bol: "Bölümler", onc: "Önceki", son: "Sonraki", basa: "Başa dön", ac: "Tümünü aç", kp: "Tümünü kapat", ph2: "Bu sayfada ara…", gec: "Geç", kis: "Tüm kısımlar", arKap: "Yalnız başlıklarda arar (metin içinde aramaz). Aranan yerler: ", sonuc2: "Sonuç yok. Yalnız başlıklarda arıyorum; metin içinde aramıyorum.", dk: "≈ %d dk" },
-    en: { ay: "Verses", ana: "Home", bol: "Sections", onc: "Previous", son: "Next", basa: "Back to top", ac: "Expand all", kp: "Collapse all", ph2: "Search this page…", gec: "Skip", kis: "All parts", arKap: "Searches titles only, not the text. Searched places: ", sonuc2: "No results. I search titles only, not the text.", dk: "≈ %d min" },
-    pt: { ay: "Versículos", ana: "Página inicial", bol: "Seções", onc: "Anterior", son: "Próxima", basa: "Voltar ao topo", ac: "Abrir todos", kp: "Fechar todos", ph2: "Buscar nesta página…", gec: "Pular", kis: "Todas as partes", arKap: "Busca apenas nos títulos, não no texto. Locais buscados: ", sonuc2: "Sem resultados. Busco apenas nos títulos, não no texto.", dk: "≈ %d min" }
+    tr: { ay: "Ayet",  ana: "Ana sayfa", bol: "Bölümler", onc: "Önceki", son: "Sonraki", basa: "Başa dön", ac: "Tümünü aç", kp: "Tümünü kapat", ph2: "Bu sayfada ara…", gec: "Geç", dh: "daha fazla", kis: "Tüm kısımlar", arKap: "Yalnız başlıklarda arar (metin içinde aramaz). Aranan yerler: ", sonuc2: "Sonuç yok. Yalnız başlıklarda arıyorum; metin içinde aramıyorum.", dk: "≈ %d dk" },
+    en: { ay: "Verses", ana: "Home", bol: "Sections", onc: "Previous", son: "Next", basa: "Back to top", ac: "Expand all", kp: "Collapse all", ph2: "Search this page…", gec: "Skip", dh: "more", kis: "All parts", arKap: "Searches titles only, not the text. Searched places: ", sonuc2: "No results. I search titles only, not the text.", dk: "≈ %d min" },
+    pt: { ay: "Versículos", ana: "Página inicial", bol: "Seções", onc: "Anterior", son: "Próxima", basa: "Voltar ao topo", ac: "Abrir todos", kp: "Fechar todos", ph2: "Buscar nesta página…", gec: "Pular", dh: "mais", kis: "Todas as partes", arKap: "Busca apenas nos títulos, não no texto. Locais buscados: ", sonuc2: "Sem resultados. Busco apenas nos títulos, não no texto.", dk: "≈ %d min" }
   };
-  function tema(t) { H.setAttribute("data-tema", t === "dark" ? "koyu" : "acik"); }
+  function tema(t) {
+    H.setAttribute("data-tema", t === "dark" ? "koyu" : "acik");
+    var m = document.querySelector('meta[name="theme-color"]'); if (!m) { m = document.createElement("meta"); m.name = "theme-color"; document.head.appendChild(m); }
+    m.content = t === "dark" ? "#0a0907" : "#f1e8d4";   // tarayıcı çubuğu sayfanın zeminiyle aynı
+  }
   function setTema(t) { ls("dost-theme", t); tema(t); }
   function yazi(px) { px = Math.max(18, Math.min(26, px)); H.style.setProperty("--fs", px + "px"); ls("dost-m-yazi", String(px)); }
   var kt = ls("dost-theme");
@@ -40,6 +44,16 @@
   sh.innerHTML = '<div class="sheet__scrim"></div><div class="sheet__panel"></div>';
   document.body.appendChild(sh); document.body.appendChild(fab);
   var panel = sh.querySelector(".sheet__panel");
+  sh.setAttribute("aria-label", ui("menu"));
+  var mt = document.createElement("div"); mt.className = "mtop"; var mtb = document.createElement("b"); mtb.textContent = ui("menu");
+  var mk = document.createElement("button"); mk.type = "button"; mk.className = "mkapat"; mk.innerHTML = ui("kapat") + ' <span aria-hidden="true">×</span>';
+  mt.appendChild(mtb); mt.appendChild(mk); panel.appendChild(mt);
+  var mf = document.createElement("div"); mf.className = "mfade"; mf.setAttribute("aria-hidden", "true"); mf.textContent = "⌄ " + ui("dh"); panel.appendChild(mf);
+  function fade() { var r = panel.scrollHeight - panel.clientHeight; mf.classList.toggle("var", r > 12 && panel.scrollTop < r - 12); }
+  panel.addEventListener("scroll", fade, { passive: true }); addEventListener("resize", fade);
+  if (window.MutationObserver) new MutationObserver(fade).observe(panel, { childList: true, subtree: true });
+  function girdi(i) { i.spellcheck = false; i.setAttribute("autocomplete", "off"); i.setAttribute("autocapitalize", "off"); i.setAttribute("enterkeyhint", "search"); return i; }
+  function arka(v) { [].forEach.call(document.body.children, function (c) { if (c === sh || c === fab || c.tagName === "SCRIPT") return; if (v) c.setAttribute("inert", ""); else c.removeAttribute("inert"); }); }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
   function satir(txt, alt, fn, href) {
     var b = el(href ? "a" : "button", "satir"); if (href) b.href = href; else b.type = "button";
@@ -47,12 +61,12 @@
   }
   function view(id, build) {
     var v = panel.querySelector('[data-view="' + id + '"]');
-    if (!v) { v = el("div", "sheet__view"); v.setAttribute("data-view", id); panel.appendChild(v); }
+    if (!v) { v = el("div", "sheet__view"); v.setAttribute("data-view", id); panel.insertBefore(v, mf); }
     v.innerHTML = ""; build(v); return v;
   }
   function goster(id) {
     [].forEach.call(panel.children, function (v) { v.classList.toggle("on", v.getAttribute("data-view") === id); });
-    panel.scrollTop = 0; var i = panel.querySelector(".on input"); if (i) i.focus();
+    panel.scrollTop = 0; var i = panel.querySelector(".on input"); if (i) i.focus(); fade();
   }
   function geri(v) { var g = el("button", "geri", ui("geri")); g.type = "button"; g.addEventListener("click", function () { goster("ana"); }); v.appendChild(g); }
   var dizin = null, aramaG = {};
@@ -106,7 +120,7 @@
     });
     view("bol", function (v) { geri(v); v.appendChild(el("div", "bolumler")); bolDoldur(); });
     view("ara", function (v) {
-      geri(v); var i = el("input"); i.type = "search"; i.placeholder = ui("ph"); i.setAttribute("aria-label", ui("ara")); var out = el("div");
+      geri(v); var i = girdi(el("input")); i.type = "search"; i.placeholder = ui("ph"); i.setAttribute("aria-label", ui("ara")); var out = el("div");
       var ipucu = el("p", "not", ui("arKap")); out.appendChild(ipucu);
       dizinYukle(function () { ipucu.textContent = ui("arKap") + ["futuhat", "fusus", "miskat", "esma", "terimler", "sirlar", "sorular", "ontoloji", "menziller", "hal", "hocalar", "eser-agi", "kuran", "hadis"].map(grupAd).filter(Boolean).join(", ") + "."; });
       i.addEventListener("input", function () {
@@ -122,11 +136,11 @@
       v.appendChild(i); v.appendChild(out);
     });
     view("icin", function (v) {
-      geri(v); var hs = [].filter.call(document.querySelectorAll("article h2, article details.ayetg > summary h3"), function (h) { return !h.closest(".kaynak"); });
+      geri(v); var hs = [].filter.call(document.querySelectorAll("article h2"), function (h) { return !h.closest(".kaynak"); });
       if (!hs.length) v.appendChild(el("p", "not", ui("icinYok")));
       var sat = [];
       if (hs.length > 12) {   // uzun liste: yalnız kayıt adlarında süz
-        var f = el("input"); f.type = "search"; f.placeholder = ui("ph2"); f.setAttribute("aria-label", ui("ph2"));
+        var f = girdi(el("input")); f.type = "search"; f.placeholder = ui("ph2"); f.setAttribute("aria-label", ui("ph2"));
         var git = null;
         f.addEventListener("input", function () {
           var q = f.value.trim().toLocaleLowerCase(dil()); sat.forEach(function (x) { x[0].style.display = !q || x[1].indexOf(q) > -1 ? "" : "none"; });
@@ -146,7 +160,7 @@
     });
     view("kis", function (v) {
       geri(v); var kt = kitapYolu(); if (!kt) return;
-      var sat = [], f = el("input"); f.type = "search"; f.placeholder = ui("ph2"); f.setAttribute("aria-label", ui("ph2")); v.appendChild(f);
+      var sat = [], f = girdi(el("input")); f.type = "search"; f.placeholder = ui("ph2"); f.setAttribute("aria-label", ui("ph2")); v.appendChild(f);
       f.addEventListener("input", function () { var q = nrm(f.value.trim()); sat.forEach(function (x) { x[0].style.display = !q || x[1].indexOf(q) > -1 ? "" : "none"; }); });
       dizinYukle(function (d) {
         var bu = location.pathname.replace(/^\/+/, ""), simdiki = null;
@@ -191,12 +205,19 @@
     });
     if (!panel.querySelector(".on")) goster("ana");
   }
-  function ac(v) { sh.classList.add("acik"); H.classList.add("kilit"); fab.textContent = "×"; fab.classList.remove("sol"); fab.setAttribute("aria-label", ui("kapat")); goster(v || "ana"); try { history.pushState({ m: 1 }, ""); } catch (e) {} }
-  function kapat(pop) { if (!sh.classList.contains("acik")) return; sh.classList.remove("acik"); H.classList.remove("kilit"); fab.textContent = "Dost"; fab.setAttribute("aria-label", ui("menu")); if (!pop && history.state && history.state.m) history.back(); }
+  function ac(v) { sh.classList.add("acik"); H.classList.add("kilit"); fab.textContent = "×"; fab.classList.remove("sol"); fab.setAttribute("aria-label", ui("kapat")); goster(v || "ana"); arka(true); if (!panel.querySelector(".on input")) mk.focus({ preventScroll: true }); try { history.pushState({ m: 1 }, ""); } catch (e) {} }
+  function kapat(pop) { if (!sh.classList.contains("acik")) return; sh.classList.remove("acik"); H.classList.remove("kilit"); fab.textContent = "Dost"; fab.setAttribute("aria-label", ui("menu")); arka(false); fab.focus({ preventScroll: true }); if (!pop && history.state && history.state.m) history.back(); }
   fab.addEventListener("click", function () { sh.classList.contains("acik") ? kapat() : ac(); });
+  mk.addEventListener("click", function () { kapat(); });
   sh.querySelector(".sheet__scrim").addEventListener("click", function () { kapat(); });
   addEventListener("popstate", function () { kapat(true); });
   addEventListener("keydown", function (e) { if (e.key === "Escape") kapat(); });
+  addEventListener("keydown", function (e) {   // odak tuzağı: Tab menünün içinde döner
+    if (e.key !== "Tab" || !sh.classList.contains("acik")) return;
+    var f = [].filter.call(sh.querySelectorAll(".mkapat,.sheet__view.on a,.sheet__view.on button,.sheet__view.on input"), function (x) { return x.getClientRects().length && x.style.display !== "none"; });
+    if (!f.length) return; var i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && (i === f.length - 1 || i < 0)) { e.preventDefault(); f[0].focus(); }
+  });
   var ly = scrollY, tm;
   addEventListener("scroll", function () {
     var y = scrollY; if (sh.classList.contains("acik")) return;
@@ -274,15 +295,42 @@
     if (!bitis) return;
     for (var g = 0; g < is.length; g += 10) {
       var ilk = is[g], sonEl = g + 10 < is.length ? is[g + 10].previousElementSibling : bitis;
-      var d = el("details", "kayit ayetg"), sm = el("summary"), h = el("h3", "", ui("ay") + " " + is[g].id.slice(1) + "–" + is[Math.min(g + 9, is.length - 1)].id.slice(1));
+      var d = el("details", "kayit ayetg"), sm = el("summary"), h = el("h2", "", ui("ay") + " " + is[g].id.slice(1) + "–" + is[Math.min(g + 9, is.length - 1)].id.slice(1));
       art.insertBefore(d, ilk); sm.appendChild(h); d.appendChild(sm);
       for (var n = ilk === d ? null : d.nextSibling; n; ) { var nx = n.nextSibling; d.appendChild(n); if (n === sonEl) break; n = nx; }
       if (g === 0) d.open = true;
     }
   }
+  function kaynakKapat() {
+    [].forEach.call(document.querySelectorAll("article section.kaynak"), function (sec) {
+      var h = sec.querySelector(":scope > h2"), ps = sec.querySelectorAll(":scope > p"); if (!h || ps.length < 4 || sec.querySelector("details")) return;
+      var d = el("details", "kaynakd"), sm = el("summary"), n = el("small", "", "(" + ps.length + ")");
+      sm.appendChild(h); sm.appendChild(n); d.appendChild(sm);
+      [].slice.call(sec.children).forEach(function (c) { d.appendChild(c); });
+      sec.appendChild(d);
+    });
+  }
+  function kitapSonu() {
+    var art = document.querySelector("article"); if (!art) return;
+    var o = art.querySelector("p.onceki:not(.ana)"), s = art.querySelector("p.sonraki:not(.ana)"); if (!o && !s) return;
+    var nav = el("nav", "cift");
+    function kart(p, cls, lab) {
+      var a = p.querySelector("a"); if (!a) return;
+      var k = el("a", cls); k.href = a.getAttribute("href"); k.appendChild(el("small", "", lab));
+      k.appendChild(el("span", "", a.textContent.replace(/^\s*(←\s*)?(Önceki|Previous|Anterior|Sonraki|Next|Próxima)\s*:\s*/i, "").replace(/\s*→\s*$/, "")));
+      nav.appendChild(k); p.classList.add("nav-gizli");
+    }
+    if (o) kart(o, "o", "‹ " + ui("onc")); if (s) kart(s, "s", ui("son") + " ›");
+    if (!nav.children.length) return;
+    var ilk = o && s ? ((o.compareDocumentPosition(s) & 4) ? o : s) : (o || s); ilk.parentNode.insertBefore(nav, ilk);
+  }
   function duzeltmeler() {
     [].forEach.call(document.querySelectorAll('article p.cum > a[href*="hata=1"]'), function (a) {
       var p = a.parentNode; if (p.children.length === 1 && p.textContent.trim() === a.textContent.trim()) p.classList.add("duz");
+    });
+    // Hadis sayfalarındaki eylem bağlantıları (kaynağa git, sitede ara, düzeltme öner) parmağa uygun düğmeler
+    [].forEach.call(document.querySelectorAll("article p.cum:not(.duz)"), function (p) {
+      if (p.querySelector('a[href*="hadeethenc.com/"],a[href*="?ara="],a[href*="hata=1"]')) p.classList.add("rozet");
     });
   }
   function hashAc() {
@@ -300,6 +348,17 @@
   addEventListener("scroll", function () { if (!ilk) ilk = requestAnimationFrame(ilerle); }, { passive: true });
   addEventListener("toggle", ilerle, true);
   addEventListener("load", ilerle);
+
+  // ---- "Neredeyim" şeridi: uzun sayfada kaydırınca sayfa adı + içinde bulunulan başlık (süs; ekran okuyucuya gizli) ----
+  var nere = el("div", "nere"), nb = el("b"), ni = el("i", "", "·"), ns = el("span"), nbas = [], nh1 = null, nk = 0, nSon = "";
+  nere.setAttribute("aria-hidden", "true"); nere.appendChild(nb); nere.appendChild(ni); nere.appendChild(ns); document.body.appendChild(nere);
+  function nereHazirla() { nh1 = document.querySelector("article h1"); nbas = [].slice.call(document.querySelectorAll("article h2")); if (nh1) nb.textContent = nh1.textContent; }
+  function nereYaz() {
+    nk = 0; var goster2 = scrollY > 300 && nh1 && document.documentElement.scrollHeight > innerHeight * 2.5; nere.classList.toggle("var", !!goster2); if (!goster2) return;
+    var lo = 0, hi = nbas.length - 1, r = -1; while (lo <= hi) { var m = (lo + hi) >> 1; if (nbas[m].getBoundingClientRect().top < 90) { r = m; lo = m + 1; } else hi = m - 1; }
+    var t = r >= 0 ? nbas[r].textContent : ""; if (t !== nSon) { nSon = t; ns.textContent = t; ni.classList.toggle("bos", !t); }
+  }
+  addEventListener("scroll", function () { if (!nk) nk = requestAnimationFrame(nereYaz); }, { passive: true });
 
   // ---- Açılış dairesi: ana sayfa (kök, en/, pt/) site dışından/yenilemeyle açıldığında; site içi gezintide (menüden "Ana sayfa") çıkmaz ----
   function acilis() {
@@ -326,12 +385,15 @@
     H.classList.add("kilit"); document.body.appendChild(o);
   }
 
+  kaynakKapat();
   akordeon();
   ayetGruplari();
   duzeltmeler();
+  kitapSonu();
   yenile();
   veriBolumleri();
   hashAc();
+  nereHazirla();
   ilerle();
   acilis();
 })();
