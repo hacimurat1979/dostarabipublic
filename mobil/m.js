@@ -39,7 +39,7 @@
   var kt = ls("dost-theme");
   tema(kt === "dark" || kt === "light" ? kt : (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"));
   yazi(parseInt(ls("dost-m-yazi") || "18", 10));
-  var fab = document.createElement("button"); fab.className = "fab"; fab.type = "button"; fab.textContent = ""; fab.setAttribute("aria-haspopup", "dialog");
+  var fab = document.createElement("button"); fab.className = "fab"; fab.type = "button"; fab.textContent = "Dost"; fab.setAttribute("aria-haspopup", "dialog");
   var sh = document.createElement("div"); sh.className = "sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true");
   sh.innerHTML = '<div class="sheet__scrim"></div><div class="sheet__panel"></div>';
   document.body.appendChild(sh); document.body.appendChild(fab);
@@ -66,6 +66,7 @@
   }
   function goster(id) {
     if (id === "kald") kaldView(); else if (id === "cd") cdCiz(true);
+    if (id === "ara" || id === "kis") dizinBaslat();
     [].forEach.call(panel.children, function (v) { v.classList.toggle("on", v.getAttribute("data-view") === id); });
     panel.scrollTop = 0; var i = panel.querySelector(".on input"); if (i) i.focus(); fade();
   }
@@ -84,6 +85,10 @@
     al("data/ibn-arabi/miskat-atlas.json", function (d) { kitap("miskat", "miskat/", d.hadisler); });
     al("mobil/arama.json", function (d) { aramaG = d.g || {}; (d[d0] || []).forEach(function (e) { out.push(e); }); });
   }
+  // 9. tur: dizin (~780 KB JSON) menü kurulurken değil, Ara / Kitap içi görünümü ilk gösterildiğinde iner
+  var dizinBekleyen = [], dizinBasladi = false;
+  function dizinIste(cb) { if (dizin) return cb(dizin); dizinBekleyen.push(cb); }
+  function dizinBaslat() { if (dizinBasladi) return; dizinBasladi = true; dizinYukle(function (d) { dizinBekleyen.splice(0).forEach(function (f) { f(d); }); }); }
   function grupAd(id) { var g = aramaG[id] || {}; return g[dil()] || g.tr || ""; }
   var ONEK = { tr: "", en: "en/", pt: "pt/" };
   var bolumler = null, bolDolu = false;
@@ -255,10 +260,10 @@
     view("ara", function (v) {
       geri(v); var i = girdi(el("input")); i.type = "search"; i.placeholder = ui("ph"); i.setAttribute("aria-label", ui("ara")); var out = el("div");
       var ipucu = el("p", "not", ui("arKap")); out.appendChild(ipucu);
-      dizinYukle(function () { ipucu.textContent = ui("arKap") + ["futuhat", "fusus", "miskat", "esma", "terimler", "sirlar", "sorular", "ontoloji", "menziller", "hal", "hocalar", "eser-agi", "kuran", "hadis"].map(grupAd).filter(Boolean).join(", ") + "."; });
+      dizinIste(function () { ipucu.textContent = ui("arKap") + ["futuhat", "fusus", "miskat", "esma", "terimler", "sirlar", "sorular", "ontoloji", "menziller", "hal", "hocalar", "eser-agi", "kuran", "hadis"].map(grupAd).filter(Boolean).join(", ") + "."; });
       i.addEventListener("input", function () {
         var s = nrm(i.value.trim()); out.innerHTML = ""; if (s.length < 2) { out.appendChild(ipucu); return; }
-        dizinYukle(function (d) {
+        dizinIste(function (d) {
           var bas = [], ic = [];
           d.forEach(function (p) { var k = p[3].indexOf(s); if (k === 0 || (k > 0 && /[\s\d(\-–]/.test(p[3].charAt(k - 1)))) bas.push(p); else if (k > 0) ic.push(p); });
           var liste = bas.concat(ic).slice(0, 30);
@@ -295,7 +300,7 @@
       geri(v); var kt = kitapYolu(); if (!kt) return;
       var sat = [], f = girdi(el("input")); f.type = "search"; f.placeholder = ui("ph2"); f.setAttribute("aria-label", ui("ph2")); v.appendChild(f);
       f.addEventListener("input", function () { var q = nrm(f.value.trim()); sat.forEach(function (x) { x[0].style.display = !q || x[1].indexOf(q) > -1 ? "" : "none"; }); });
-      dizinYukle(function (d) {
+      dizinIste(function (d) {
         var bu = location.pathname.replace(/^\/+/, ""), simdiki = null;
         d.filter(function (p) { return p[2] === kt; }).forEach(function (p) {
           var r = satir(p[1], "", null, p[0]); if (bu.indexOf(p[0]) > -1 && /\/$/.test(p[0]) && bu.replace(/\/$/, "") === p[0].replace(/\/$/, "")) { r.setAttribute("aria-current", "true"); simdiki = r; } sat.push([r, p[3]]); v.appendChild(r);
@@ -336,8 +341,8 @@
     cdAlt();
     if (!panel.querySelector(".on")) goster("ana");
   }
-  function ac(v) { sh.classList.add("acik"); H.classList.add("kilit"); fab.textContent = ""; fab.classList.remove("sol"); fab.setAttribute("aria-label", ui("kapat")); goster(v || "ana"); arka(true); if (!panel.querySelector(".on input")) mk.focus({ preventScroll: true }); try { history.pushState({ m: 1 }, ""); } catch (e) {} }
-  function kapat(pop) { if (!sh.classList.contains("acik")) return; sh.classList.remove("acik"); H.classList.remove("kilit"); fab.textContent = ""; fab.setAttribute("aria-label", ui("menu")); arka(false); fab.focus({ preventScroll: true }); if (!pop && history.state && history.state.m) history.back(); }
+  function ac(v) { sh.classList.add("acik"); H.classList.add("kilit"); fab.textContent = "Dost"; fab.classList.remove("sol"); fab.setAttribute("aria-label", ui("kapat")); goster(v || "ana"); arka(true); if (!panel.querySelector(".on input")) mk.focus({ preventScroll: true }); try { history.pushState({ m: 1 }, ""); } catch (e) {} }
+  function kapat(pop) { if (!sh.classList.contains("acik")) return; sh.classList.remove("acik"); H.classList.remove("kilit"); fab.textContent = "Dost"; fab.setAttribute("aria-label", ui("menu")); arka(false); fab.focus({ preventScroll: true }); if (!pop && history.state && history.state.m) history.back(); }
   // ---- C taslağı (2026-12-29): halka düğme + başparmak yayı. Yalnız ?yay=1 ile açılır (kullanıcı onayına kadar tek sayfada denenir). ----
   var YAY = true, yayEl = null, yayScrim = null;   // 2026-12-29: C (başparmak yayı) kullanıcı onayıyla bütün telefon sayfalarında
   function yayKur() {
@@ -446,7 +451,8 @@
   }
   // ---- Liste sayfaları: kayıt başlıkları kapalı satır olur. Metin silinmez, özetlenmez, kısaltılmaz; yalnız açılır-kapanır. ----
   // Koşul: ≥12 kayıt başlığı ve ≥2500 kelime (kısa sayfalar olduğu gibi kalır). İçeriği olmayan başlık (kategori başlığı) düz başlık kalır.
-  function akordeon() {
+  function akordeon() { try { akordeonIc(); } finally { var a = document.querySelector("article"); if (a) a.classList.add("m-ak-ok"); } }
+  function akordeonIc() {
     var art = document.querySelector("article"); if (!art || art.querySelector("details.kayit")) return;
     var hs = [].filter.call(art.querySelectorAll("h2"), function (h) { return !h.closest(".kaynak") && (h.parentNode === art || h.parentNode.hasAttribute("data-veri") || (h.parentNode.tagName === "SECTION" && h.parentNode.parentNode === art)); });
     var sozcuk = art.textContent.split(/\s+/).length, ardisik = !!art.querySelector("p.onceki:not(.ana), p.sonraki:not(.ana)");

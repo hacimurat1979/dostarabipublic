@@ -271,12 +271,12 @@ details.kayit>summary .say{margin-left:auto;margin-right:10px;font:600 13px var(
 .cds{font:600 13px var(--ui);color:var(--ink2)}
 
 /* Başparmak yayı (C taslağı, 2026-12-29): yalnız html.yay (?yay=1). Halka = okuma ilerlemesi; dokununca yay açılır. */
-html.yay .fab{right:-34px;bottom:calc(120px + env(safe-area-inset-bottom));width:60px;height:60px;min-width:60px;border-radius:50%;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 3px 12px rgba(0,0,0,.18);font-size:0;transition:transform .25s,opacity .2s}
-html.yay .fab::before{content:"";position:absolute;left:11px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--ink)}
+html.yay .fab{right:-14px;padding:0 0 0 8px;justify-content:flex-start;text-align:left;bottom:calc(120px + env(safe-area-inset-bottom));width:60px;height:60px;min-width:60px;border-radius:50%;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 3px 12px rgba(0,0,0,.18);font-size:13px;font-weight:700;letter-spacing:.01em;transition:transform .25s,opacity .2s}
+html.yay .fab::before{content:none}
 html.yay .fab::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;background:conic-gradient(var(--acc) var(--pr,0%),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));pointer-events:none}
-html.yay .fab.sol{transform:none!important;width:60px;min-width:60px;height:60px;border-radius:50%;background:var(--bg)!important;color:var(--ink)!important;opacity:.82;box-shadow:0 3px 12px rgba(0,0,0,.18)!important;border:1.5px solid var(--ink)}
-html.yay .fab.sol::before{content:"";position:absolute;inset:auto;left:11px;top:50%}
-html.yay.yay-acik .fab,html.yay.yay-acik .fab.sol{transform:translateX(-50px)!important;opacity:1}
+html.yay .fab.sol{transform:translateX(22px)!important;width:60px;min-width:60px;height:60px;border-radius:50%;background:var(--bg)!important;color:var(--ink)!important;opacity:.82;box-shadow:0 3px 12px rgba(0,0,0,.18)!important;border:1.5px solid var(--ink)}
+html.yay .fab.sol::before{content:none}
+html.yay.yay-acik .fab,html.yay.yay-acik .fab.sol{transform:translateX(-30px)!important;opacity:1}
 .yay-scrim{position:fixed;inset:0;z-index:28;background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .25s}
 html.yay-acik .yay-scrim{opacity:1;pointer-events:auto}
 .yay-yay{position:fixed;z-index:31;right:16px;bottom:calc(150px + env(safe-area-inset-bottom));width:0;height:0}
@@ -287,3 +287,7 @@ html.yay-acik .yay-oge{visibility:visible;opacity:1;transform:none;transition:op
 .yay-oge{outline:none}.yay-oge:focus-visible b{outline:3px solid var(--acc);outline-offset:3px}
 @media (max-width:359px){.yay-oge span{font-size:14px;padding:6px 9px}}
 @media (prefers-reduced-motion:reduce){html.yay .fab,.yay-scrim,.yay-oge{transition:none!important}}
+
+/* 9. tur (CLS): uzun listeli sayfalarda akordeon kurulana (m-ak-ok) kadar bölüm gövdeleri daraltılır; m.js gelmezse 6 sn sonra hepsi açılır */
+article.m-ak:not(.m-ak-ok) section > :not(h2){max-height:0;overflow:hidden;margin-block:0;padding-block:0;animation:mak-ac 0s 6s forwards}
+@keyframes mak-ac{from{max-height:0}to{max-height:100000px;margin-block:revert;padding-block:revert}}
