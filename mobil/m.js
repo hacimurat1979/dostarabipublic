@@ -75,7 +75,7 @@
   }
   function geri(v) { var g = el("button", "geri", ui("geri")); g.type = "button"; g.addEventListener("click", function () { goster("ana"); }); v.appendChild(g); }
   var dizin = null, aramaG = {};
-  function nrm(x) { return String(x).toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’'`´]/g, ""); }
+  function nrm(x) { return String(x).toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’'`´\u2018\u201c\u201d\u2060]/g, ""); }
   // Dizin: [adres, başlık, bölüm kimliği, normalleştirilmiş başlık]. Kitap başlıkları (Fütûhât/Füsûs/Mişkât) kendi dizinlerinden, öteki bölümler mobil/arama.json'dan (scripts/mobil-arama-uret.py).
   function dizinYukle(cb) {
     if (dizin) return cb(dizin);
@@ -130,7 +130,7 @@
   function kaldView() {
     view("kald", function (v) {
       geri(v); gecmisYaz(); var a = gecmisOku();
-      if (!a.length) { v.appendChild(el("p", "not", ui("yok"))); return; }
+      if (!a.length) { v.appendChild(el("p", "not bos", ui("yok"))); return; }
       v.appendChild(el("p", "kb2", ui("kaldBas"))); var l = el("div", "kl");
       a.forEach(function (e) {
         var bu = e.yol === location.pathname, r = el("a", bu ? "bu" : ""); r.href = bu ? "#" : e.yol + "?y0=" + e.y;
@@ -271,7 +271,7 @@
           d.forEach(function (p) { var k = p[3].indexOf(s); if (k === 0 || (k > 0 && /[\s\d(\-–]/.test(p[3].charAt(k - 1)))) bas.push(p); else if (k > 0) ic.push(p); });
           var liste = bas.concat(ic).slice(0, 30);
           liste.forEach(function (p) { out.appendChild(satir(p[1], grupAd(p[2]), null, p[0])); });
-          if (!liste.length) out.appendChild(el("p", "not", ui("sonuc2")));
+          if (!liste.length) out.appendChild(el("p", "not bos", ui("sonuc2")));
         });
       });
       v.appendChild(i); v.appendChild(out);
@@ -324,7 +324,7 @@
       var cur = el("span", "not", parseInt(getComputedStyle(H).getPropertyValue("--fs"), 10) + " px"); cur.style.alignSelf = "center"; r.appendChild(cur); v.appendChild(r);
       v.appendChild(el("p", "not", ui("tema"))); var t = el("div", "ikili");
       [["light", ui("acik")], ["dark", ui("koyu")]].forEach(function (x) {
-        var b = el("button", "", x[1]); b.type = "button"; b.setAttribute("aria-pressed", (H.getAttribute("data-tema") === "koyu") === (x[0] === "dark")); b.addEventListener("click", function () { setTema(x[0]); yenile(); goster("gor"); }); t.appendChild(b);
+        var b = el("button", "tm tm-" + (x[0] === "dark" ? "dark" : "light"), x[1]); b.type = "button"; b.setAttribute("aria-pressed", (H.getAttribute("data-tema") === "koyu") === (x[0] === "dark")); b.addEventListener("click", function () { setTema(x[0]); yenile(); goster("gor"); }); t.appendChild(b);
       }); v.appendChild(t);
       var acik = ls("dost-analytics-consent") !== "denied";
       v.appendChild(satir(ui("olcum"), acik ? ui("olcumAcik") : ui("olcumKapali"), function () {
@@ -388,11 +388,14 @@
     fab.setAttribute("aria-expanded", "false"); fab.setAttribute("aria-haspopup", "true");
   }
   function yayYerles() {
-    var ogeler = yayEl.children, n = ogeler.length, dar = innerWidth < 360, son = dar ? 250 : 245, cx = innerWidth - 16, r = 230;
+    var ogeler = yayEl.children, n = ogeler.length, dar = innerWidth < 360, son = dar ? 250 : 245, cx = innerWidth - 16,
+      cy = innerHeight - (parseFloat(getComputedStyle(yayEl).bottom) || 0),   // yayın merkezi (halka merkezi)
+      r = Math.min(230, (cy - 36) / Math.abs(Math.sin(son * Math.PI / 180)));   // en üst öge en az 36 px aşağıda kalsın
     function koy(r) {
       [].forEach.call(ogeler, function (b, i) {
-        var th = (180 + i * ((son - 180) / (n - 1))) * Math.PI / 180;
-        b.style.left = Math.round(r * Math.cos(th)) + "px"; b.style.top = Math.round(r * Math.sin(th)) + "px";
+        var th = (180 + i * ((son - 180) / (n - 1))) * Math.PI / 180, l = Math.round(r * Math.cos(th)), t = Math.round(r * Math.sin(th));
+        b.style.left = l + "px"; b.style.top = t + "px";
+        b.style.transformOrigin = (26 - l) + "px " + (26 - t) + "px";   // ögeler halkanın merkezinden açılır
       });
     }
     koy(r);
@@ -527,6 +530,7 @@
     if (o) kart(o, "o", "‹ " + ui("onc")); if (s) kart(s, "s", ui("son") + " ›");
     if (!nav.children.length) return;
     var ilk = o && s ? ((o.compareDocumentPosition(s) & 4) ? o : s) : (o || s); ilk.parentNode.insertBefore(nav, ilk);
+    if (o && !s) { var ks = el("p", "kitap-sonu", { tr: "Kitabın sonu", en: "End of the book", pt: "Fim do livro" }[dil()]); nav.parentNode.insertBefore(ks, nav.nextSibling); }   // son sayfa: merkez noktalı kapanmış halka
   }
   function duzeltmeler() {
     [].forEach.call(document.querySelectorAll('article p.cum > a[href*="hata=1"]'), function (a) {
@@ -536,6 +540,132 @@
     [].forEach.call(document.querySelectorAll("article p.cum:not(.duz)"), function (p) {
       if (p.querySelector('a[href*="hadeethenc.com/"],a[href*="?ara="],a[href*="hata=1"]')) p.classList.add("rozet");
     });
+  }
+
+  // ---- 10. tur (2026-12-30, cep görsel tasarım taraması): okuma ritmi, kapı/liste bileşenleri. Hepsi görünüş; metin silinmez, kısaltılmaz. ----
+/* T6 — kıvrık tırnak/kesme: makale metnindeki düz ' ve " işaretlerini ‘ ’ “ ” biçimine çevirir (yalnız görünür metin;
+     Arapça, kod, düzenlenebilir alanlar hariç). m.js'te kaynakKapat()/akordeon()'dan sonra bir kez çağrılır. */
+  function tirnak() {
+    var art = document.querySelector("article"); if (!art) return;
+    var w = document.createTreeWalker(art, NodeFilter.SHOW_TEXT, null), n, son = " ", blok = null;
+    var ACIK = /[\s(\[{\u2014\u2013\-\u00ab\u201c\u2018\/]/;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode, t = n.nodeValue;
+      var b = p.closest && p.closest("p,h1,h2,h3,h4,li,summary,blockquote,figcaption");
+      if (b !== blok) { blok = b; son = " "; }              // yeni blokta "önceki karakter" boşluk sayılır
+      if (p.closest && p.closest("[lang=ar],.ar,script,style,textarea,code,pre")) { son = t.slice(-1) || son; continue; }
+      if (t.indexOf("'") > -1 || t.indexOf('"') > -1) {
+        var o = "";
+        for (var i = 0; i < t.length; i++) {
+          var c = t.charAt(i), on = i ? t.charAt(i - 1) : son;
+          if (c === "'") o += ACIK.test(on) ? "\u2018" : "\u2019";   // sözcük başında ‘, aksi hâlde ’ (kesme ya da kapanış)
+          else if (c === '"') o += ACIK.test(on) ? "\u201c" : "\u201d";
+          else o += c;
+        }
+        n.nodeValue = o; t = o;
+      }
+      son = t.slice(-1) || son;
+    }
+  }
+  
+  /* T7 — hadis Türkçesinde satır akışı iki küçük kusur:
+     (a) cümle bölücü "b." (bin/ibn), "Hz." gibi kısaltmalardan sonra da kesiyor: "Abdullah b." tek başına bir satır, devamı girintili ayrı bir satır oluyor → parçaları birleştir.
+     (b) "Rasûlullah -sallallahu aleyhi ve sellem-" ve "anh-'dan" gibi tireli kalıplar tireden sonra/önce satır sonuna bölünüyor → tireyi komşu sözcüğe kenetle (U+2060).
+     (Asıl çözüm kaynak tarafında: bölücünün kısaltma listesi. Bu, kabuk tarafında görünümü düzelten savunma katmanıdır.) */
+  function hadisAkis() {
+    var KISA = /(^|[\s(])(b|bin|Hz|Dr|Prof|ö|vb|vs|bkz|s|c|r)\.\s*$/;
+    [].forEach.call(document.querySelectorAll("article p.cum"), function (p) {
+      for (var i = 0; i < p.children.length - 1; i++) {
+        var a = p.children[i], b = p.children[i + 1];
+        if (a.tagName !== "SPAN" || b.tagName !== "SPAN" || a.lang || b.lang || !KISA.test(a.textContent)) continue;
+        while (a.lastChild) b.insertBefore(a.lastChild, b.firstChild);
+        p.removeChild(a); i--;
+      }
+    });
+    var w = document.createTreeWalker(document.querySelector("article") || document.body, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      if (n.parentNode.closest && n.parentNode.closest("[lang=ar],.ar,script,style")) continue;
+      var t = n.nodeValue, u = t.replace(/ -(?=[^\s\-\d])/g, " -\u2060").replace(/([^\s\-])-(?=['\u2019\s.,;:!?)])/g, "$1\u2060-").replace(/-(?=['\u2019])/g, "-\u2060");
+      if (u !== t) n.nodeValue = u;
+    }
+  }
+  
+  /* T9 — ayet numarası: mealin ilk sözcüğü gibi okunan "1 De ki…" → küçük, ikincil renkli, rakamları hizalı bir işaret.
+     Yalnız Arapça paragrafın hemen ardından gelen meal paragrafında. Önkoşul: html.m-kuran */
+  function ayetNo() {
+    if (!document.documentElement.classList.contains("m-kuran")) return;
+    [].forEach.call(document.querySelectorAll("article p.cum"), function (p) {
+      var ar = p.previousElementSibling; if (!ar || !ar.querySelector(":scope > span[lang=ar]")) return;
+      var s = p.querySelector(":scope > span:not([lang])"), t = s && s.firstChild;
+      if (!t || t.nodeType !== 3) return;
+      var m = /^\s*(\d{1,3})\s+/.exec(t.nodeValue); if (!m) return;
+      var b = document.createElement("b"); b.className = "ano"; b.textContent = m[1];
+      t.nodeValue = t.nodeValue.slice(m[0].length); s.insertBefore(b, t);
+    });
+  }
+  
+  function gorselCila() {
+    var P = location.pathname, art = document.querySelector("article"); if (!art) return;
+    function dene(f) { try { f(); } catch (e) {} }
+    // Kavram ve Dizin: bağlantı + açıklama satırı (başlık + en çok iki satır özet, tüm satır dokunma alanı)
+    if (/(^|\/)(kavram|dizin)(\/|$)/.test(P)) dene(function () {
+      [].forEach.call(art.querySelectorAll("p.mad"), function (p) {
+        var a = p.firstElementChild; if (!a || a.tagName !== "A" || p.children.length !== 1 || (p.firstChild !== a && p.firstChild.textContent.trim())) return;
+        var r = [].filter.call(p.childNodes, function (n) { return n !== a; }).map(function (n) { return n.textContent; }).join("").replace(/^\s*:\s*/, "").replace(/\s+/g, " ").trim();
+        if (r.length < 3) return; [].filter.call(p.childNodes, function (n) { return n !== a; }).forEach(function (n) { p.removeChild(n); });
+        var s = document.createElement("span"); s.className = "ac"; s.textContent = r; p.appendChild(s); p.classList.add("sat");
+      });
+    });
+    // "Bağlantı: açıklama" -> iki katman (başlık / açıklama)
+    dene(function () {
+      [].forEach.call(document.querySelectorAll("p.mad"), function (p) {
+        if (p.classList.contains("sat")) return;
+        var a = p.firstElementChild, t = a && a.nextSibling;
+        if (!a || a.tagName !== "A" || p.firstChild !== a || !t || t.nodeType !== 3 || !/\S/.test(t.nodeValue) || a.querySelector("strong,span")) return;
+        t.nodeValue = t.nodeValue.replace(/^\s*:\s*/, ""); p.classList.add("bs");
+      });
+    });
+    // Hadis konu satırı: konu adı kendi satırında
+    dene(function () {
+      [].forEach.call(document.querySelectorAll("p.mad>a"), function (a) {
+        var t = a.firstChild, s = a.querySelector(":scope>strong");
+        if (!s || !t || t.nodeType !== 3 || !/\S/.test(t.nodeValue)) return;
+        var k = document.createElement("span"); k.className = "kn"; k.textContent = t.nodeValue.trim(); a.replaceChild(k, t); a.classList.add("kn-satir");
+      });
+    });
+    // Sûre satırı: no / ad / Arapça / künye
+    dene(function () {
+      [].forEach.call(document.querySelectorAll('p.mad>a[href^="/kuran/"]:not([href*="#"])'), function (a) {
+        var ar = a.querySelector(".ar"); if (!ar || a.classList.contains("sr")) return;
+        var on = a.firstChild.nodeValue || "", so = ar.nextSibling && ar.nextSibling.nodeValue || "";
+        var m = on.match(/^\s*(\d+)\s+(.+?)\s*$/); if (!m) return;
+        a.classList.add("sr");
+        a.innerHTML = '<span class="sn">' + m[1] + '</span><span class="sa">' + m[2] + "</span>" + ar.outerHTML + '<span class="sm">' + so.trim() + "</span>";
+      });
+    });
+    // Akordeon satırının ikinci satırı (özet): ilk cümle ya da kısa açıklama
+    dene(function () {
+      [].forEach.call(document.querySelectorAll("details.kayit>summary"), function (s) {
+        if (s.querySelector(".dk,.say,.ozet") || !s.querySelector("h2")) return; var d = s.parentNode, t = "";
+        var k = d.querySelector(":scope>p.kisa") || [].find.call(d.querySelectorAll(":scope>p.mad"), function (p) { return !p.querySelector("a"); });
+        if (k) t = k.textContent; else { var sp = d.querySelector(":scope>p.cum>span:first-child"); if (sp) t = sp.textContent; }
+        t = t.replace(/\s+/g, " ").trim(); if (!t || (t.length > 64 && !k)) return; if (t.length > 120) return;
+        var e = document.createElement("span"); e.className = "ozet"; e.setAttribute("aria-hidden", "true"); e.textContent = t; s.insertBefore(e, s.querySelector("h2").nextSibling);
+      });
+    });
+    // Akademik künye kartı
+    if (/akademik-kaynaklar/.test(P)) dene(function () {
+      [].forEach.call(art.querySelectorAll("p.mad:has(>em)"), function (p) {
+        if (p.classList.contains("kn") || p.querySelector('a:not([href*="doi.org"])')) return; var em = p.querySelector("em"); if (!em) return;
+        var h = p.innerHTML, i = h.indexOf("<em>"), j = h.indexOf("</em>"); if (i < 0 || j < 0) return;
+        var pre = h.slice(0, i).trim(), post = h.slice(j + 5), doi = (post.match(/<a [^>]*doi\.org[^>]*>.*?<\/a>/) || [""])[0];
+        post = post.replace(doi, "").replace(/^\s*\.\s*/, "").trim();
+        p.innerHTML = '<span class="t">' + em.outerHTML.replace("<em>", '<em style="font-style:normal">') + '</span><span class="y">' + pre.replace(/\.\s*$/, "") + '</span><span class="m">' + post + "</span>" + doi; p.classList.add("kn");
+      });
+    });
+    dene(tirnak);
+    if (H.classList.contains("m-hadis")) dene(hadisAkis);
+    dene(ayetNo);
   }
   function hashAc() {
     var id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {} if (!id) return;
@@ -583,11 +713,12 @@
     });
     o.appendChild(dl);
     // Kendiliğinden kapanmaz: yalnız halkaya dokunmak, bir dil seçmek (ya da Enter/Boşluk/Esc) kapatır.
-    function bit() { if (!o.parentNode) return; o.classList.add("bitti"); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); H.classList.remove("kilit"); }, 260); }
+    function bit() { if (!o.parentNode) return; o.classList.add("bitti"); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); H.classList.remove("kilit"); tema(H.getAttribute("data-tema") === "koyu" ? "dark" : "light"); }, 260); }
     sahne.addEventListener("click", bit);
     sahne.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bit(); } });
     addEventListener("keydown", function (e) { if (e.key === "Escape") bit(); });
     H.classList.add("kilit"); document.body.appendChild(o);
+    var tcm = document.querySelector('meta[name="theme-color"]'); if (tcm) tcm.content = "#06070a";   // açılış koyu: tarayıcı çubuğu da
   }
 
   // ---- Bulunamayan adres: 404.html adresi ?p=…&g=yok ile ana sayfaya getirir. Telefon kabuğu bunu okur: dil önekliyse o dilin ana sayfasına gider, üstte "bulunamadı" notu çıkar. ----
@@ -614,6 +745,7 @@
     });
   }
   if (/\/hadis\//.test(location.pathname)) H.classList.add("m-hadis");
+  if (/\/kuran\//.test(location.pathname)) H.classList.add("m-kuran");
   kaynakKapat();
   akordeon();
   arapcaIsaretle();
@@ -621,6 +753,7 @@
   duzeltmeler();
   kitapSonu();
   dizinCila();
+  gorselCila();
   devamKarti();
   yenile();
   veriBolumleri();

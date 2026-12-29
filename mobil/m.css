@@ -208,7 +208,7 @@ p.duz{margin:0;text-align:right}
 p.duz a{display:inline-flex;align-items:center;min-height:40px;font-family:var(--ui);font-size:.78em;color:var(--ink2);text-decoration:none;border-bottom:1px dotted var(--ink2)}
 details.kayit>summary small.dk{font-family:var(--ui);font-size:.72em;font-weight:400;color:var(--ink2);white-space:nowrap}
 .sheet input[type=search]::-webkit-search-cancel-button{filter:grayscale(1) opacity(.65)}
-html[data-tema=koyu] .sheet input[type=search]::-webkit-search-cancel-button{filter:grayscale(1) invert(1) opacity(.7)}
+html[data-tema=koyu] .sheet input[type=search]::-webkit-search-cancel-button{filter:grayscale(1) opacity(.8)}
 
 /* 7. tur (2026-12-29): menü üst çubuğu, kenar sekmesi, "neredeyim" şeridi, kitap sonu kartları, 44 px hedefler, güvenli alan */
 html{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -255,7 +255,8 @@ p.cum.rozet a{display:inline-flex;align-items:center;min-height:44px;padding:0 1
 .kl small{display:flex;justify-content:space-between;gap:12px;margin-top:3px;font:400 13px var(--ui);color:var(--ink2)}
 .cb{height:3px;margin-top:9px;border-radius:2px;background:color-mix(in srgb,var(--ink2) 25%,transparent);overflow:hidden}
 .cb i{display:block;height:100%;background:var(--acc)}
-.kl a.bu small span:first-child{color:var(--acc)}
+html{--acc-yazi:#85500a}html[data-tema=koyu]{--acc-yazi:var(--acc)}
+.kl a.bu small span:first-child{color:var(--acc-yazi)}
 a.dev{display:block;margin:6px 0 18px;padding:14px 18px;border:1.5px solid var(--acc);border-radius:14px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--acc) 8%,transparent)}
 a.dev small{display:block;font:600 11px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
 a.dev b{display:block;margin-top:6px;font:600 19px/1.25 var(--font)}
@@ -302,3 +303,200 @@ html.m-hadis details.kayit:not([open])>summary h2{display:-webkit-box;-webkit-bo
 .yolyok{margin:0 0 14px;padding:12px 14px;border:1px solid currentColor;border-radius:10px;font-family:var(--ui);font-size:15px;line-height:1.5}
 .baslat{margin:.2em 0 1em}.baslat a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--ui)}
 .acilis__ipucu{position:absolute;left:0;right:0;bottom:calc(max(10vh,48px) + 48px + 14px);margin:0;text-align:center;font:400 15px var(--ui);color:#c9bfa6}
+
+/* ===== 10. tur (2026-12-30): cep görsel tasarım taraması — 46 öneri. Gerçek dosyada !important gerekmez; özgüllük sırası aşağıdaki sıradır. ===== */
+
+/* T1 — bir ayetin parçaları (Arapça · meal · atıf · düzeltme) bir arada; ayetler arası daha geniş.
+   Önkoşul: m.js'te  if (/\/kuran\//.test(location.pathname)) H.classList.add("m-kuran");  (616. satırdaki m-hadis gibi) */
+html.m-kuran p.cum:has(>span[lang=ar]:only-child):has(+p.cum){margin-bottom:.4em}
+html.m-kuran p.cum:has(>span[lang=ar]:only-child)+p.cum{margin-bottom:.35em}
+html.m-kuran p.duz{margin-bottom:1.9em}
+
+/* T2 — "Düzeltme öner": noktalı çizgi 44px'lik kutunun dibinde değil, yazının altında */
+p.duz a{border-bottom:0;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:.28em}
+
+/* T3 — sûre/hadis konu sayfası: giriş notları ve künye ikincil katmanda (ui 15px, ikincil mürekkep, cümleler satır içi akar);
+   sûre adı (Arapça) başlıkla tek blok.  Önkoşul: html.m-kuran (T1) ve html.m-hadis (m.js 616'da zaten var) */
+html:is(.m-kuran,.m-hadis) article>h1+p.cum,
+html:is(.m-kuran,.m-hadis) article>h1+p.cum+p.cum,
+html.m-hadis article>h1+p.cum+p.cum+p.cum,
+html.m-kuran article>h2~p.cum{font-family:var(--ui);font-size:max(15px,calc(var(--fs)*.84));line-height:1.5;color:var(--ink2);margin-bottom:.9em}
+html:is(.m-kuran,.m-hadis) article>h1+p.cum span,
+html:is(.m-kuran,.m-hadis) article>h1+p.cum+p.cum span,
+html.m-hadis article>h1+p.cum+p.cum+p.cum span,
+html.m-kuran article>h2~p.cum span{display:inline;padding:0;margin:0}
+html:is(.m-kuran,.m-hadis) article>h1+p.cum strong{color:var(--ink)}
+html.m-kuran article>p.cum:first-child{margin-bottom:.1em}
+html.m-kuran article>p.cum:first-child>span[lang=ar]{font-size:1.7em;line-height:1.5}
+
+/* T4 — ayetin altındaki "Dost Arabî'de atıf" listesi ikincil katmanda: ayetin kendisinden sessiz olmalı. Önkoşul: html.m-kuran */
+html.m-kuran p.mad{font-family:var(--ui);font-size:15px;line-height:1.45;color:var(--ink2)}
+html.m-kuran p.mad:not(:has(>a)){margin:.5em 0 .1em;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+html.m-kuran p.mad:has(>a):not(:has(>a.sr)):not(:has(>a[href*="/#a"])){display:flex;flex-wrap:wrap;align-items:center;column-gap:.7em;margin-bottom:.45em}
+html.m-kuran p.mad>a:first-child{color:var(--ink);font-weight:600;font-size:16.5px}
+
+/* T5 — kapalı hadis özetinde 3 satır sınırı: dolgu kutunun içindeydi, 4. satırın üst yarısı görünüyordu. Dolgu → dış boşluk. */
+html.m-hadis details.kayit:not([open])>summary h2{padding-block:0;margin-block:.6em}
+
+/* T8 — Kur'ân Arapçası: 23px → 27px; koyu temada ince Amiri vuruşlarına 0.25px kontur */
+html.m-kuran p.cum>span[lang=ar]:only-child{font-size:1.5em;line-height:2}
+html.m-kuran[data-tema=koyu] p.cum>span[lang=ar]{-webkit-text-stroke:.25px currentColor}
+
+b.ano{font:600 .72em var(--ui);color:var(--ink2);margin-right:.75em;font-variant-numeric:tabular-nums;letter-spacing:.02em;vertical-align:.1em}
+
+/* T10 — hadis ayrıntısı: üst-başlık/etiket/değer ayrımı. Yalnız "Arapça ile başlayan" hadis kayıtlarında (ipuçları kayıtlarındaki düzyazı p.mad'lere dokunmaz). */
+html.m-hadis details.kayit:has(>summary+p.cum) p.mad:not(:has(a)){font-family:var(--ui);font-size:15px;line-height:1.45;color:var(--ink2);margin:0 0 .25em}
+html.m-hadis details.kayit:has(>summary+p.cum) p.cum+p.mad:not(:has(a)):has(+p.cum){font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:1.9em 0 .6em}
+html.m-hadis details.kayit:has(>summary+p.cum) p.mad:not(:has(a)):has(+p.cum){margin-bottom:.9em}
+
+/* "İlk kez mi geldin?" bağlantısı: ana sayfanın tek öncelikli eylemi → altın çerçeveli ince düğme (a.dev kartıyla aynı dil) */
+.baslat{margin:.4em 0 1.4em}
+.baslat a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1.5px solid var(--acc);border-radius:24px;text-decoration:none;color:var(--ink);
+  background:color-mix(in srgb,var(--acc) 8%,transparent);font-size:.9em}
+
+/* Ana sayfa başlığının üstünde, açılış halkasının kapanmış hâli: altın halka + tepede kıvılcım */
+article:has(>nav.kapi)>h1::before{content:"";display:block;width:40px;height:40px;margin:0 0 16px;box-sizing:border-box;border-radius:50%;border:2px solid var(--acc);
+  background:radial-gradient(circle at 50% 0,var(--ink) 0 3.5px,transparent 4px)}
+
+/* On dört satır tek düz liste: üç grubun sonuna (kitaplar | haritalar | Kur'ân-Hadis | araçlar) biraz daha boşluk — etiket yok, yalnız ritim */
+nav.kapi>p:nth-child(3),nav.kapi>p:nth-child(10),nav.kapi>p:nth-child(12){margin-bottom:22px}
+
+/* Ana liste: her satırın sağında, ayrıntı listelerindeki (details.kayit) ile aynı altın "›" — "dokun, gir" ipucu */
+nav.kapi p>a{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}
+nav.kapi p>a>.ad{grid-column:1}nav.kapi p>a>.alt2{grid-column:1}
+nav.kapi p>a::after{content:"›" / "";grid-column:2;grid-row:1/3;font:400 1.5em/1 var(--ui);color:var(--acc)}
+
+/* h1'in hemen üstündeki tek satırlık üst başlık ("Sünnetin İzinde") gövde yazısı gibi duruyordu → küçük, aralıklı, ikincil üst başlık (Arapça başlık hariç) */
+article>p.cum:first-child:has(+h1):not(:has([lang=ar])){margin:0 0 .6em}
+article>p.cum:first-child:has(+h1):not(:has([lang=ar])) span{display:block;padding:0;font:600 13px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+
+/* Konu satırı: ad = başlık; sayılar = ikincil, kısa ve sönük */
+p.mad>a.kn-satir{display:block;min-height:44px;padding:.35em 0 .45em;text-decoration:none;font:400 14px/1.6 var(--ui);color:var(--ink2)}
+a.kn-satir .kn{display:block;font:600 calc(var(--fs)*1.06)/1.3 var(--font);color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent);text-underline-offset:.18em;text-decoration-thickness:.06em;width:max-content;max-width:100%;margin-bottom:.15em}
+a.kn-satir strong{font-weight:600;color:var(--ink)}
+
+/* "Bağlantı: açıklama" satırı → iki katman: başlık (serif, kalın) / açıklama (arayüz yazısı, ikincil renk) */
+p.mad.bs{margin:0 0 1.2em;font-family:var(--ui);font-size:max(15px,calc(var(--fs)*.84));line-height:1.5;color:var(--ink2)}
+p.mad.bs>a:first-child{display:block;min-height:0;padding:.35em 0 .15em;font-family:var(--font);font-weight:600;font-size:var(--fs);line-height:1.3;color:var(--ink);
+  text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+
+/* 30 cüz bağlantısı: 1.320 px'lik tek sütun yerine 5 sütunlu, 48 px yüksekliğinde halka-uçlu düğmeler (ilk ekrana sığar) */
+p.mad:has(>a[href*="/#a"]){display:inline-block;vertical-align:top;width:calc(20% - 6px);margin:0 3px 6px}
+p.mad>a[href*="/#a"]{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0;border:1.5px solid color-mix(in srgb,var(--ink2) 50%,transparent);border-radius:24px;
+  font:600 14.5px/1 var(--ui);text-decoration:none;color:var(--ink);white-space:nowrap}
+@media (max-width:359px){p.mad:has(>a[href*="/#a"]){width:calc(25% - 6px)}}
+
+/* Sûre satırı: numara bir halkada (sitenin daire dili), ad + Arapça adı aynı hizada, künye altında */
+p.mad>a.sr{display:grid;grid-template-columns:40px 1fr auto;column-gap:14px;align-items:center;min-height:56px;padding:.4em 0;text-decoration:none;color:var(--ink)}
+a.sr .sn{grid-row:1/3;width:40px;height:40px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--ink2) 55%,transparent);display:grid;place-items:center;font:600 14px/1 var(--ui);color:var(--ink2);font-variant-numeric:tabular-nums}
+a.sr .sa{font:600 calc(var(--fs)*1.04)/1.25 var(--font);min-width:0}
+a.sr .ar{font-size:1.2em;line-height:1.5;justify-self:end}
+a.sr .sm{grid-column:2/4;font:400 13.5px/1.35 var(--ui);color:var(--ink2)}
+
+/* "Nereden başlamalı": duraklı yollar → her durak bir halka, aralarında ince yol çizgisi (kapı: daire; çizgi: yol) */
+html[data-rel*="nereden-baslamali"] section>p.mad{position:relative;padding-left:32px;margin-bottom:0;padding-bottom:1.2em}
+html[data-rel*="nereden-baslamali"] section>p.mad::before{content:"";position:absolute;left:0;top:.62em;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border:2px solid var(--acc);background:var(--bg);z-index:1}
+html[data-rel*="nereden-baslamali"] section>p.mad::after{content:"";position:absolute;left:7px;top:calc(.62em + 16px);bottom:0;width:2px;background:color-mix(in srgb,var(--ink2) 30%,transparent)}
+html[data-rel*="nereden-baslamali"] section>p.mad:last-child::after{display:none}
+html[data-rel*="nereden-baslamali"] section>p.mad:last-child{padding-bottom:0}
+
+/* f1 akordeon-iki-satir — özet satırı: başlık + (süre/özet) ikinci satırı, ok sağda ortalı */
+details.kayit>summary:has(>small.dk,>.ozet,>.say){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .8em;align-items:center}
+details.kayit>summary:has(>small.dk,>.ozet)>h2{grid-column:1;grid-row:1;padding:.55em 0 .1em}
+details.kayit>summary>small.dk,details.kayit>summary>.ozet{grid-column:1;grid-row:2;display:block;min-width:0;margin:0;padding:0 0 .65em;font:400 15px/1.35 var(--ui);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.kayit>summary:has(>small.dk,>.ozet)::after{grid-column:2;grid-row:1/span 2;align-self:center;line-height:1}
+details.kayit>summary:has(>.say){grid-template-columns:minmax(0,1fr) auto auto}
+details.kayit>summary>.say{grid-column:2;margin:0}
+details.kayit>summary:has(>.say)::after{grid-column:3}
+
+/* f2 akordeon-ok-ve-acik-durum — CSS ile çizilmiş, kutusu kare ok; açıkken satır sonu çizgisi vurgu rengi */
+details.kayit>summary::after,details.kaynakd>summary::after{content:""!important;box-sizing:border-box;width:10px;height:10px;font-size:0;border:solid var(--acc);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin-right:5px;transition:transform .2s}
+details.kayit[open]>summary::after,details.kaynakd[open]>summary::after{transform:rotate(45deg) translate(-2px,-2px)}
+details.kayit[open]{border-bottom:2px solid var(--acc)}
+
+/* f3 grup-baslik-etiketi — akordeon gruplarını ayıran h2: satır başlığı gibi kalın serif değil, küçük arayüz etiketi */
+article:has(>details.kayit)>h2,article:has(>section>details.kayit)>section>h2{font:600 13px/1.2 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:2.2em 0 .1em}
+article:has(>details.kayit)>h2:first-of-type{margin-top:1.4em}
+
+/* f4 baglanti-aciklama-satiri — "bağlantı + açıklama" paragrafları: başlık satırı + 2 satırlık özet, tüm satır dokunma alanı */
+p.mad.sat{position:relative;margin:0!important;padding:.75em 0 .8em;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+p.mad.sat>a:first-child{display:block;min-height:0;padding:0;font-weight:600;font-size:1.05em;line-height:1.3;text-decoration:none}
+p.mad.sat>a:first-child::after{content:"";position:absolute;inset:0}
+p.mad.sat>.ac{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:.2em;font:400 15px/1.4 var(--ui);color:var(--ink2)}
+
+/* f8 kunye-karti — akademik künye: başlık öne, yazar/yıl ikinci satır, tür·atıf üçüncü, DOI hap düğmesi */
+p.mad.kn{margin:0!important;padding:.85em 0 .9em;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);font-family:var(--ui);font-size:15px;line-height:1.45;color:var(--ink2)}
+p.mad.kn .t{display:block;margin-bottom:.15em;font:600 1.15em/1.3 var(--font);color:var(--ink)}
+p.mad.kn .y{display:block}
+p.mad.kn .m{display:inline-block;margin-top:.15em}
+p.mad.kn a{display:inline-flex;align-items:center;min-height:36px;margin:.25em 0 0 .6em;padding:0 14px;border:1.5px solid color-mix(in srgb,var(--ink2) 50%,transparent);border-radius:18px;font:600 13px var(--ui);color:var(--ink);text-decoration:none;vertical-align:middle}
+
+/* f9 giris-girinti — liste sayfalarının giriş paragrafında 2. ve sonraki cümle girintisi kalkar (okuma metnindeki cümle ritmi korunur) */
+article:has(>details.kayit,>p.mad,>section>details.kayit)>p.cum span+span{padding-left:0}
+article:has(>details.kayit,>p.mad,>section>details.kayit)>p.cum span{margin-bottom:.5em}
+
+/* Arama girdisi: yalnız alt çizgi olan alan kutuya + büyüteç simgesine dönüşür; odakta halka. */
+.sheet__view:is([data-view=ara],[data-view=icin]) input[type=search]{box-sizing:border-box;min-height:54px;margin:6px 0 10px;padding:0 8px 0 44px;border:1.5px solid color-mix(in srgb,var(--ink2) 55%,transparent);border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6' fill='none' stroke='%23706a5a' stroke-width='2'/%3E%3Cpath d='M15 15l5 5' stroke='%23706a5a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 14px 50%/22px;font-size:1.05em}
+html[data-tema=koyu] .sheet__view:is([data-view=ara],[data-view=icin]) input[type=search]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6' fill='none' stroke='%23b3a98f' stroke-width='2'/%3E%3Cpath d='M15 15l5 5' stroke='%23b3a98f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.sheet__view:is([data-view=ara],[data-view=icin]) input[type=search]:focus{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 32%,transparent)}
+.sheet__view:is([data-view=ara],[data-view=icin]) input[type=search]::placeholder{font:400 15px var(--ui);text-overflow:ellipsis}
+
+/* Dil listesinde seçili dil: aria-current var ama `.sheet a.satir{text-decoration:none}` altı çizgiyi eziyor; görünür işaret yok. */
+.sheet a.satir[aria-current=true] .ad::after{content:"✓" / "";margin-left:.55em;font:600 .75em var(--ui);color:var(--acc)}
+
+/* Dinlenme hâlinde yalnız 24 px görünen "Dost" etiketi "Do" diye kırpılıyor; yazıyı gizle, kenar tutamağı çiz. Açıkken/uyanıkken etiket aynen kalır. */
+html.yay:not(.yay-acik) .fab.sol{color:transparent!important}
+html.yay:not(.yay-acik) .fab.sol::before{content:"";position:absolute;left:8px;top:calc(50% - 10px);width:3px;height:20px;border-radius:2px;background:var(--ink2)}
+
+/* Görünüm: tema iki seçenekli parça (segment), A−/A+ kenarlıklı düğme; etiketler küçük başlık. */
+.sheet__view[data-view=gor] p.not:has(+ .ikili){font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;margin:20px 0 8px}
+.sheet__view[data-view=gor] .ikili{align-items:center}
+.sheet__view[data-view=gor] .ikili:not(:has(.not)){display:inline-flex;gap:0;border:1.5px solid var(--ink);border-radius:24px;overflow:hidden}
+.sheet__view[data-view=gor] .ikili:not(:has(.not)) button{padding:0 22px;min-height:46px;font:600 16px var(--ui);text-decoration:none}
+.sheet__view[data-view=gor] .ikili:not(:has(.not)) button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sheet__view[data-view=gor] .ikili:has(.not){gap:12px}
+.sheet__view[data-view=gor] .ikili:has(.not) button{min-width:60px;min-height:46px;border:1.5px solid var(--ink);border-radius:23px;font:600 17px var(--ui)}
+
+/* Ana menü: satırlar eşit ağırlıkta 25 px; alt menüye açılanlara "›", Önceki/Sonraki kitap sonu kartlarıyla aynı etiket dili, ikincil işler daha hafif. */
+.sheet__view[data-view=ana] .satir{font-size:1.2em;padding:.5em 0;border-bottom:1px solid color-mix(in srgb,var(--ink2) 22%,transparent)}
+.sheet__view[data-view=ana] .satir:is([data-g=bol],[data-g=ara],[data-g=icin],[data-g=dil],[data-g=gor],[data-g=kis],[data-g=kald],[data-g=cd]){position:relative;padding-right:30px}
+.sheet__view[data-view=ana] .satir:is([data-g=bol],[data-g=ara],[data-g=icin],[data-g=dil],[data-g=gor],[data-g=kis],[data-g=kald],[data-g=cd])::after{content:"›" / "";position:absolute;right:2px;top:50%;transform:translateY(-50%);font:400 28px/1 var(--ui);color:var(--acc)}
+.sheet__view[data-view=ana] :is([data-g=onceki],[data-g=sonraki]) .ad{font:600 11px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.sheet__view[data-view=ana] [data-g=onceki] .ad::before{content:"‹ " / ""}
+.sheet__view[data-view=ana] [data-g=sonraki] .ad::after{content:" ›" / ""}
+.sheet__view[data-view=ana] :is([data-g=onceki],[data-g=sonraki]) .alt2{font:600 19px/1.28 var(--font);color:var(--ink);margin-top:0}
+.sheet__view[data-view=ana] :is([data-g=tum],[data-g=basa]){font-size:1.05em;font-weight:400;color:var(--ink2)}
+
+/* Menü geçişi: kapanışta panel hiç kaymıyor (visibility anında düşüyor); açılış yumuşak yavaşlar, kapanış daha kısa ve hızlanır. prefers-reduced-motion'daki "* {transition:none!important}" aynen geçerli kalır. */
+.sheet{transition:visibility 0s .24s}
+.sheet.acik{transition-delay:0s}
+.sheet__panel{transition:transform .36s cubic-bezier(.22,.9,.26,1),box-shadow .36s;box-shadow:-14px 0 36px rgba(0,0,0,0)}
+.sheet.acik .sheet__panel{box-shadow:-14px 0 36px rgba(0,0,0,.14)}
+.sheet:not(.acik) .sheet__panel{transition:transform .24s cubic-bezier(.4,0,1,1),box-shadow .24s}
+.sheet__scrim{transition:opacity .3s}
+.sheet:not(.acik) .sheet__scrim{transition:opacity .24s}
+
+/* İçindekiler / Bölümler / Arama sonuçları: 25 px kalın başlık satırları tarama için ağır; 20 px + ince ayraç. */
+.sheet__view:is([data-view=icin],[data-view=bol],[data-view=ara]) .satir{font-size:1.12em;font-weight:600;line-height:1.3;padding:.62em 0;min-height:52px;border-bottom:1px solid color-mix(in srgb,var(--ink2) 22%,transparent)}
+.sheet__view[data-view=ara] .satir .alt2{font-size:13px;letter-spacing:.04em}
+
+/* Yay ögeleri kendi merkezlerinden değil Dost halkasının merkezinden açılır (JS: transform-origin), perde daha dolu, eğri yumuşak. */
+.yay-scrim{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.yay-oge{transform:scale(.2);transition:opacity .3s cubic-bezier(.22,.9,.26,1),transform .34s cubic-bezier(.22,.9,.26,1),visibility 0s .3s}
+html.yay-acik .yay-oge{transition:opacity .3s cubic-bezier(.22,.9,.26,1),transform .34s cubic-bezier(.22,.9,.26,1),visibility 0s}
+
+.sheet .not.bos{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:28px}
+.sheet .not.bos::before{content:"";width:56px;height:56px;background:var(--acc);opacity:.9;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Ccircle cx='28' cy='28' r='22' fill='none' stroke='%23000' stroke-width='3.4' stroke-dasharray='0.1 6.91' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Ccircle cx='28' cy='28' r='22' fill='none' stroke='%23000' stroke-width='3.4' stroke-dasharray='0.1 6.91' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.yolyok{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border:1px solid var(--cizgi,color-mix(in srgb,var(--ink2) 35%,transparent));border-radius:14px;background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.yolyok::before{content:"";flex:none;width:28px;height:28px;margin-top:-1px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Ccircle cx='28' cy='28' r='22' fill='none' stroke='%23000' stroke-width='3.4' stroke-dasharray='0.1 6.91' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Ccircle cx='28' cy='28' r='22' fill='none' stroke='%23000' stroke-width='3.4' stroke-dasharray='0.1 6.91' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.sheet .ikili:has(.tm){flex-wrap:wrap;gap:.2em 1.2em}.sheet .ikili button.tm{display:inline-flex;align-items:center;gap:.5em;white-space:nowrap;text-decoration:none!important}
+.sheet .ikili button.tm::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink2);background:var(--tm-bg);box-shadow:0 0 0 0 var(--acc);transition:box-shadow .15s}
+.sheet .ikili button.tm-light{--tm-bg:#f1e8d4}.sheet .ikili button.tm-dark{--tm-bg:#0a0907}
+.sheet .ikili button.tm[aria-pressed=true]::before{border-color:var(--acc);box-shadow:0 0 0 3px var(--panel),0 0 0 4.5px var(--acc)}
+.sheet .ikili button.tm[aria-pressed=true]{font-weight:600}
+.kaynak{margin-top:2.6em}
+.kaynak::before{content:"";display:block;height:12px;margin-bottom:1.2em;background:radial-gradient(circle at 6px 6px,transparent 3.2px,var(--acc) 3.6px 5px,transparent 5.4px) 0 0/12px 12px no-repeat,linear-gradient(var(--cizgi,color-mix(in srgb,var(--ink2) 28%,transparent)),var(--cizgi,color-mix(in srgb,var(--ink2) 28%,transparent))) 20px 50%/calc(100% - 20px) 1px no-repeat}
+.kitap-sonu{display:flex;align-items:center;gap:14px;margin:26px 0 0;font:600 13px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.kitap-sonu::before{content:"";flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--acc);background:radial-gradient(circle,var(--acc) 0 3.2px,transparent 3.7px)}
+.sonraki.ana a{display:inline-flex;align-items:center;gap:.55em}
+.sonraki.ana a::before{content:"";flex:none;width:.85em;height:.85em;border-radius:50%;border:2px solid var(--acc);background:radial-gradient(circle,var(--acc) 0 1.5px,transparent 2px)}p.mad>a.kn-satir:first-child:has(>strong){padding:.35em 0 .45em}
