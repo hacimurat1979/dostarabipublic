@@ -39,7 +39,7 @@
   var kt = ls("dost-theme");
   tema(kt === "dark" || kt === "light" ? kt : (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"));
   yazi(parseInt(ls("dost-m-yazi") || "18", 10));
-  var fab = document.createElement("button"); fab.className = "fab"; fab.type = "button"; fab.textContent = "Dost"; fab.setAttribute("aria-haspopup", "dialog");
+  var fab = document.createElement("button"); fab.className = "fab"; fab.type = "button"; fab.textContent = ""; fab.setAttribute("aria-haspopup", "dialog");
   var sh = document.createElement("div"); sh.className = "sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true");
   sh.innerHTML = '<div class="sheet__scrim"></div><div class="sheet__panel"></div>';
   document.body.appendChild(sh); document.body.appendChild(fab);
@@ -336,9 +336,53 @@
     cdAlt();
     if (!panel.querySelector(".on")) goster("ana");
   }
-  function ac(v) { sh.classList.add("acik"); H.classList.add("kilit"); fab.textContent = "×"; fab.classList.remove("sol"); fab.setAttribute("aria-label", ui("kapat")); goster(v || "ana"); arka(true); if (!panel.querySelector(".on input")) mk.focus({ preventScroll: true }); try { history.pushState({ m: 1 }, ""); } catch (e) {} }
-  function kapat(pop) { if (!sh.classList.contains("acik")) return; sh.classList.remove("acik"); H.classList.remove("kilit"); fab.textContent = "Dost"; fab.setAttribute("aria-label", ui("menu")); arka(false); fab.focus({ preventScroll: true }); if (!pop && history.state && history.state.m) history.back(); }
-  fab.addEventListener("click", function () { sh.classList.contains("acik") ? kapat() : ac(); });
+  function ac(v) { sh.classList.add("acik"); H.classList.add("kilit"); fab.textContent = ""; fab.classList.remove("sol"); fab.setAttribute("aria-label", ui("kapat")); goster(v || "ana"); arka(true); if (!panel.querySelector(".on input")) mk.focus({ preventScroll: true }); try { history.pushState({ m: 1 }, ""); } catch (e) {} }
+  function kapat(pop) { if (!sh.classList.contains("acik")) return; sh.classList.remove("acik"); H.classList.remove("kilit"); fab.textContent = ""; fab.setAttribute("aria-label", ui("menu")); arka(false); fab.focus({ preventScroll: true }); if (!pop && history.state && history.state.m) history.back(); }
+  // ---- C taslağı (2026-12-29): halka düğme + başparmak yayı. Yalnız ?yay=1 ile açılır (kullanıcı onayına kadar tek sayfada denenir). ----
+  var YAY = true, yayEl = null, yayScrim = null;   // 2026-12-29: C (başparmak yayı) kullanıcı onayıyla bütün telefon sayfalarında
+  function yayKur() {
+    H.classList.add("yay");
+    var IK = {
+      ara: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      icin: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      bol: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 9h7M8.5 13h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      dh: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="6" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="18" cy="12" r="1.8" fill="currentColor"/></svg>'
+    };
+    var dh = ui("dh"); dh = dh.charAt(0).toLocaleUpperCase(dil() === "tr" ? "tr" : undefined) + dh.slice(1);
+    var ogeler = [["ara", ui("ara"), function () { ac("ara"); }], ["icin", ui("icin"), function () { ac("icin"); }], ["bol", ui("bol"), function () { ac(); bolAc(); }], ["dh", dh, function () { ac(); }]];
+    yayScrim = el("div", "yay-scrim"); yayScrim.addEventListener("click", function () { yayKapat(true); });
+    yayEl = el("nav", "yay-yay"); yayEl.setAttribute("aria-label", ui("menu"));
+    ogeler.forEach(function (o) {
+      var b = el("button", "yay-oge"); b.type = "button"; b.setAttribute("data-y", o[0]);
+      var ik = el("b"); ik.innerHTML = IK[o[0]]; b.appendChild(ik); b.appendChild(el("span", "", o[1]));
+      b.addEventListener("click", function () { yayKapat(false); o[2](); }); yayEl.appendChild(b);
+    });
+    document.body.appendChild(yayScrim); document.body.appendChild(yayEl);
+    fab.setAttribute("aria-expanded", "false"); fab.setAttribute("aria-haspopup", "true");
+  }
+  function yayYerles() {
+    var ogeler = yayEl.children, n = ogeler.length, dar = innerWidth < 360, son = dar ? 250 : 245, cx = innerWidth - 16, r = 230;
+    function koy(r) {
+      [].forEach.call(ogeler, function (b, i) {
+        var th = (180 + i * ((son - 180) / (n - 1))) * Math.PI / 180;
+        b.style.left = Math.round(r * Math.cos(th)) + "px"; b.style.top = Math.round(r * Math.sin(th)) + "px";
+      });
+    }
+    koy(r);
+    // etiket soldan taşmayana kadar yarıçapı küçült (ölçülen genişlikle; sabit sayı değil)
+    for (var k = 0; k < 40; k++) {
+      var tasan = [].some.call(ogeler, function (b) { var th = parseFloat(b.style.left) || 0; return cx + th - 26 - 10 - b.querySelector("span").offsetWidth < 8; });
+      if (!tasan || r <= 120) break; r -= 6; koy(r);
+    }
+    [].forEach.call(ogeler, function (b, i) { b.style.transitionDelay = (H.classList.contains("yay-acik") ? i * 30 : 0) + "ms"; });
+  }
+  function yayAc() { yayYerles(); H.classList.add("yay-acik"); fab.setAttribute("aria-expanded", "true"); var b = yayEl.querySelector(".yay-oge"); if (b) b.focus({ preventScroll: true }); }
+  function yayKapat(odak) { if (!H.classList.contains("yay-acik")) return; H.classList.remove("yay-acik"); fab.setAttribute("aria-expanded", "false"); if (odak) fab.focus({ preventScroll: true }); }
+  if (YAY) { yayKur(); addEventListener("resize", function () { if (H.classList.contains("yay-acik")) yayYerles(); }); addEventListener("keydown", function (e) { if (e.key === "Escape") yayKapat(true); }); }
+  fab.addEventListener("click", function () {
+    if (YAY && !sh.classList.contains("acik")) { H.classList.contains("yay-acik") ? yayKapat(true) : yayAc(); return; }
+    sh.classList.contains("acik") ? kapat() : ac();
+  });
   mk.addEventListener("click", function () { kapat(); });
   sh.querySelector(".sheet__scrim").addEventListener("click", function () { kapat(); });
   addEventListener("popstate", function () { kapat(true); });
@@ -353,6 +397,7 @@
   addEventListener("scroll", function () {
     var y = scrollY; if (sh.classList.contains("acik")) return;
     if (y > ly + 6 && y > 80) fab.classList.add("sol"); else if (y < ly - 6) fab.classList.remove("sol"); ly = y;
+    if (YAY) { var hh = document.documentElement.scrollHeight - innerHeight; H.style.setProperty("--pr", (hh > 0 ? Math.min(100, Math.round(y / hh * 100)) : 0) + "%"); }
     clearTimeout(tm); tm = setTimeout(gecmisYaz, 400);
   }, { passive: true });
   addEventListener("touchstart", function () { fab.classList.remove("sol"); }, { passive: true });

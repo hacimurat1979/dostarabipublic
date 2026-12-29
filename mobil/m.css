@@ -269,3 +269,21 @@ details.kayit>summary .say{margin-left:auto;margin-right:10px;font:600 13px var(
 .cdd{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:22px;background:transparent;color:var(--ink);font:600 15px var(--ui);cursor:pointer}
 .cdd:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
 .cds{font:600 13px var(--ui);color:var(--ink2)}
+
+/* Başparmak yayı (C taslağı, 2026-12-29): yalnız html.yay (?yay=1). Halka = okuma ilerlemesi; dokununca yay açılır. */
+html.yay .fab{right:-34px;bottom:calc(120px + env(safe-area-inset-bottom));width:60px;height:60px;min-width:60px;border-radius:50%;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 3px 12px rgba(0,0,0,.18);font-size:0;transition:transform .25s,opacity .2s}
+html.yay .fab::before{content:"";position:absolute;left:11px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--ink)}
+html.yay .fab::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;background:conic-gradient(var(--acc) var(--pr,0%),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));pointer-events:none}
+html.yay .fab.sol{transform:none!important;width:60px;min-width:60px;height:60px;border-radius:50%;background:var(--bg)!important;color:var(--ink)!important;opacity:.82;box-shadow:0 3px 12px rgba(0,0,0,.18)!important;border:1.5px solid var(--ink)}
+html.yay .fab.sol::before{content:"";position:absolute;inset:auto;left:11px;top:50%}
+html.yay.yay-acik .fab,html.yay.yay-acik .fab.sol{transform:translateX(-50px)!important;opacity:1}
+.yay-scrim{position:fixed;inset:0;z-index:28;background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .25s}
+html.yay-acik .yay-scrim{opacity:1;pointer-events:auto}
+.yay-yay{position:fixed;z-index:31;right:16px;bottom:calc(150px + env(safe-area-inset-bottom));width:0;height:0}
+.yay-oge{position:absolute;display:flex;flex-direction:row-reverse;align-items:center;gap:10px;width:52px;height:52px;margin:-26px 0 0 -26px;padding:0;border:0;background:none;color:var(--ink);white-space:nowrap;cursor:pointer;visibility:hidden;opacity:0;transform:scale(.5);transform-origin:26px 26px;transition:opacity .28s,transform .28s,visibility 0s .28s}
+html.yay-acik .yay-oge{visibility:visible;opacity:1;transform:none;transition:opacity .28s,transform .28s,visibility 0s}
+.yay-oge b{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.yay-oge span{padding:7px 13px;border-radius:14px;background:var(--bg);border:1px solid color-mix(in srgb,var(--ink2) 35%,transparent);box-shadow:0 2px 8px rgba(0,0,0,.14);font:600 16px var(--ui)}
+.yay-oge{outline:none}.yay-oge:focus-visible b{outline:3px solid var(--acc);outline-offset:3px}
+@media (max-width:359px){.yay-oge span{font-size:14px;padding:6px 9px}}
+@media (prefers-reduced-motion:reduce){html.yay .fab,.yay-scrim,.yay-oge{transition:none!important}}
