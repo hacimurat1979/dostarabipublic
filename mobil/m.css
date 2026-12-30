@@ -1109,3 +1109,75 @@ html.yay-acik .yay-oge{transition-delay:var(--yd,0s),var(--yd,0s),0s}
 details.kayit>summary::after,details.kaynakd>summary::after{transition:transform .28s cubic-bezier(.22,.9,.26,1)}
 .sheet .not.bos.hata::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cpath d='M28 6A22 22 0 1 1 6 28' fill='none' stroke='%23000' stroke-width='3.4' stroke-dasharray='0.1 6.91' stroke-linecap='round'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cpath d='M28 6A22 22 0 1 1 6 28' fill='none' stroke='%23000' stroke-width='3.4' stroke-dasharray='0.1 6.91' stroke-linecap='round'/%3E%3C/svg%3E")}
 .sheet .bosgit{margin-right:8px}
+
+/* ===== 16. tur (tarama 11) ===== */
+/* fab-halka-yay — dinlenme hâlinde (.fab.sol) halkanın yalnız ~158°'lik sol yayı ekranda; ilerleme o yay boyunca (alttan üste) dolar. Açıkken (.yay-acik) eski tam halka kalır. */
+html.yay:not(.yay-acik) .fab.sol::after{background:conic-gradient(from 190deg,var(--acc) calc(var(--pr,0%)*.44),transparent 0)}
+
+/* hal-don — Hâller'in sonunda daire kapanır: açık halka (üstte boşluk) + boşluğun ucunda nokta (ana sayfa başlığındaki halkanın "başlangıç noktası" ile aynı dil) */
+a.don-bas{display:flex;align-items:center;gap:14px;margin:28px 0 0;min-height:48px;text-decoration:none;color:var(--ink)}
+a.don-bas::before{content:"";flex:none;width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:2px solid var(--acc);border-top-color:transparent;background:radial-gradient(circle at 50% 0,var(--acc) 0 3px,transparent 3.5px)}
+a.don-bas>span{display:block;min-width:0}
+a.don-bas b{display:block;font:600 13px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase}
+a.don-bas small{display:block;margin-top:.25em;font:400 14px/1.45 var(--ui);color:var(--ink2);text-wrap:balance}
+a.don-bas:active::before{background:radial-gradient(circle at 50% 0,var(--acc) 0 3px,transparent 3.5px),color-mix(in srgb,var(--acc) 14%,transparent)}
+
+/* simdiki-halka — "buradasın" işareti ✓ değil: ✓ okunmuş/tamamlanmış çağrıştırır. Merkez noktalı halka (kitap-sonu/ana sayfa alt imzası ile aynı dil). Dil listesi (seçim) ✓ kalır. */
+.sheet__view:not([data-view=dil]) a.satir[aria-current=true] .ad::after{content:"";display:inline-block;box-sizing:border-box;width:13px;height:13px;margin-left:9px;vertical-align:-1px;border:2px solid var(--acc);border-radius:50%;background:radial-gradient(circle,var(--acc) 0 1.4px,transparent 1.9px);font-size:0}
+
+/* geri-ok — başlıktaki "‹" yazı karakteri (~5 px) yerine, sitedeki öbür oklarla aynı ölçüde (--ok-b/--ok-k) çizilmiş sol ok */
+.mgeri .mgok{flex:none;box-sizing:border-box;width:var(--ok-b);height:var(--ok-b);margin:0 12px 0 5px;border:solid var(--acc);border-width:var(--ok-k) 0 0 var(--ok-k);transform:rotate(-45deg)}
+
+/* B1 — Fütûhât kısım satırları + menü listesi: numara (Füsûs/Mişkât'taki p.mad.sat[data-no] diliyle aynı) */
+details.kayit>p.mad[data-no]{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center}
+details.kayit>p.mad[data-no]::before{content:attr(data-no);font:600 13px/1 var(--ui);color:var(--ink2);font-variant-numeric:tabular-nums}
+.sheet__view[data-view=kis] a.satir[data-no]{position:relative;padding-left:40px}
+.sheet__view[data-view=kis] a.satir[data-no]::before{content:attr(data-no);position:absolute;left:0;top:1.38em;font:600 13px/1 var(--ui);color:var(--ink2);font-variant-numeric:tabular-nums}
+/* B2 — son okunan satır işareti (a.dev kartı mevcut kurallardan gelir) */
+details.kayit>p.mad.son,p.mad.sat.son{background:color-mix(in srgb,var(--acc) 9%,transparent);border-radius:10px}
+details.kayit>p.mad.son{margin-inline:-8px!important;padding-inline:8px}
+p.mad.sat.son{margin-inline:-8px!important;padding-inline:8px 38px}
+p.mad.sat[data-no].son{padding-left:42px}
+p.mad.son[data-no]::before{color:var(--acc-yazi)}
+/* B3 — "Tüm kısımlar" halka satırı: button.basa-don ile aynı ölçü */
+a.kis-don{display:flex;align-items:center;gap:14px;box-sizing:border-box;min-height:48px;margin:18px 0 0;padding:0;text-decoration:none;font:600 13px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);-webkit-tap-highlight-color:transparent}
+a.kis-don svg{flex:none;width:34px;height:34px;box-sizing:border-box;padding:8px;border:2px solid var(--acc);border-radius:50%;color:var(--acc);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+a.kis-don:active svg{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+a.kis-don:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
+/* B4 — uzun etiket sarabilsin; "Sonraki" kartındaki sağ üst halkanın altına girmesin */
+nav.cift small.cok{line-height:1.35}
+nav.cift a.s small.cok{padding-right:40px}
+/* giriş paragrafı: bütün blok italik olunca içindeki <em> (Dost'un sözü, terim) ayırt edilemiyordu */
+article>p.giris{font-style:normal}
+article>p.giris em,article>p.giris i{font-style:italic}
+
+.kaynak p .kn-on{display:block;font-size:max(14px,.92em);line-height:1.35}
+.kaynak p .kn-ay{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kaynak p .kn-ad{display:block;color:var(--ink);margin-top:.1em}
+.kaynak details>p:first-of-type{margin-top:.8em}
+
+/* kısa dikey ekranda (iPhone SE + Safari çubukları, klavye, 320×460) açılış halkası ipucuna/dil düğmelerine binmesin */
+@media (orientation:portrait) and (max-height:640px){
+  .acilis__sahne{width:min(84vw,360px,max(240px,calc(100vh - 2*max(10vh,48px) - 182px)))}
+  @supports (height:1dvh){.acilis__sahne{width:min(84vw,360px,max(240px,calc(100dvh - 2*max(10vh,48px) - 182px)))}}
+}
+/* aşırı kısa (≤480 px) dikeyde halka küçülemez (yazı sığmaz): ipucu satırı kalkar; halkanın aria-label'ı "devam etmek için dokun" demeye devam eder */
+@media (orientation:portrait) and (max-height:480px){.acilis__ipucu{display:none}}
+
+/* Sûre listesi: ad + Arapça yan yana sığmayınca ad sözcük ortasından bölünüyordu ("Mümtehi/ne", "Münâfik/ûn"). */
+/* (a) 299 px ve altı (katlanabilir dış ekran ~280): daire + boşluklar sıkılaşır, ad kendi en uzun sözcüğünden dar olamaz */
+@media (max-width:299px){
+  p.mad>a.sr{grid-template-columns:32px minmax(min-content,1fr) auto var(--ok-b);column-gap:8px}
+  p.mad>a.sr .sn{width:32px;height:32px;font-size:13px}
+  p.mad>a.sr .ar{font-size:1.05em}
+}
+/* (b) büyük yazı (A+ ≥ 22 px) + 359 px ve altı: sıkılaştırma yetmez; Arapça adın altına, künyeyle aynı sütuna iner */
+@media (max-width:359px){
+  html.m-yz-buyuk p.mad>a.sr{grid-template-columns:40px minmax(0,1fr) var(--ok-b);column-gap:12px}
+  html.m-yz-buyuk p.mad>a.sr .sn{grid-row:1/4;width:40px;height:40px;font-size:14px}
+  html.m-yz-buyuk p.mad>a.sr .sa{grid-column:2;grid-row:1;overflow-wrap:normal}
+  html.m-yz-buyuk p.mad>a.sr .ar{grid-column:2;grid-row:2;justify-self:start;font-size:1.1em;line-height:1.4}
+  html.m-yz-buyuk p.mad>a.sr .sm{grid-column:2/-1;grid-row:3}
+  html.m-yz-buyuk p.mad>a.sr::after{grid-column:3;grid-row:1/4}
+}
+

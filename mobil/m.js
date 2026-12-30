@@ -89,7 +89,7 @@
     if (id === "ara" || id === "kis") dizinBaslat();
     [].forEach.call(panel.children, function (v) { v.classList.toggle("on", v.getAttribute("data-view") === id); });
     var BAS = { ara: "ara", icin: "icin", bol: "bol", kis: "kis", kald: "kaldBas", cd: "cdAd", gor: "gor", dil: "dil" };
-    if (BAS[id] && ui(BAS[id])) { mg.hidden = false; mtb.hidden = true; mg.textContent = ""; mg.appendChild(el("span", "mgt", "‹ " + ui(BAS[id]))); mg.setAttribute("aria-label", ui("geri").replace(/^\S+\s/, "") + ": " + ui(BAS[id])); } else { mg.hidden = true; mtb.hidden = false; }
+    if (BAS[id] && ui(BAS[id])) { mg.hidden = false; mtb.hidden = true; mg.textContent = ""; var ok = el("i", "mgok"); ok.setAttribute("aria-hidden", "true"); mg.appendChild(ok); mg.appendChild(el("span", "mgt", ui(BAS[id]))); mg.setAttribute("aria-label", ui("geri").replace(/^\S+\s/, "") + ": " + ui(BAS[id])); } else { mg.hidden = true; mtb.hidden = false; }
     panel.scrollTop = 0; var i = panel.querySelector(".on input"); if (i) i.focus(); fade();
   }
   function geri(v) { var g = el("button", "geri", ui("geri")); g.type = "button"; g.addEventListener("click", function () { goster("ana", true); }); v.appendChild(g); }
@@ -364,7 +364,7 @@
       dizinIste(function (d) {
         var bu = location.pathname.replace(/^\/+/, ""), simdiki = null;
         d.filter(function (p) { return p[2] === kt; }).forEach(function (p) {
-          var r = satir(p[1], "", null, p[0]); if (bu.indexOf(p[0]) > -1 && /\/$/.test(p[0]) && bu.replace(/\/$/, "") === p[0].replace(/\/$/, "")) { r.setAttribute("aria-current", "true"); simdiki = r; } sat.push([r, p[3]]); v.appendChild(r);
+          var r = satir(p[1], "", null, p[0]); var nm = p[2] === "futuhat" && p[0].match(/\/c\d+k(\d+)\/$/); if (nm) r.setAttribute("data-no", nm[1]); if (bu.indexOf(p[0]) > -1 && /\/$/.test(p[0]) && bu.replace(/\/$/, "") === p[0].replace(/\/$/, "")) { r.setAttribute("aria-current", "true"); simdiki = r; } sat.push([r, p[3]]); v.appendChild(r);
         });
         if (simdiki) setTimeout(function () { simdiki.scrollIntoView({ block: "center" }); }, 80);
       });
@@ -610,13 +610,16 @@
       sec.appendChild(d);
     });
   }
+  function rom(n) { var r = ""; [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].forEach(function (x) { while (n >= x[0]) { r += x[1]; n -= x[0]; } }); return r; }
   function kitapSonu() {
     var art = document.querySelector("article"); if (!art) return;
     var o = art.querySelector("p.onceki:not(.ana)"), s = art.querySelector("p.sonraki:not(.ana)"); if (!o && !s) return;
     var nav = el("nav", "cift");
     function kart(p, cls, lab) {
       var a = p.querySelector("a"); if (!a) return;
-      var k = el("a", cls); k.href = a.getAttribute("href"); k.appendChild(el("small", "", lab));
+      var k = el("a", cls); k.href = a.getAttribute("href"); var sm = el("small", "", lab); k.appendChild(sm);
+      var cur = location.pathname.match(/\/c(\d+)k(\d+)\/?$/), tgt = k.getAttribute("href").match(/\/c(\d+)k(\d+)\/?$/);
+      if (cur && tgt) { var w = KONUM[dil()]; sm.textContent += " · " + w[1] + "\u00a0" + rom(+tgt[2]) + (tgt[1] !== cur[1] ? " · " + w[0] + "\u00a0" + rom(+tgt[1]) : ""); sm.classList.add("cok"); }
       k.appendChild(el("span", "", a.textContent.replace(/^\s*(←\s*)?(Önceki|Previous|Anterior|Sonraki|Next|Próxima)\s*:\s*/i, "").replace(/\s*→\s*$/, "")));
       nav.appendChild(k); p.classList.add("nav-gizli");
     }
@@ -624,6 +627,12 @@
     if (!nav.children.length) return;
     var ilk = o && s ? ((o.compareDocumentPosition(s) & 4) ? o : s) : (o || s); ilk.parentNode.insertBefore(nav, ilk);
     if (o && !s) { var ks = el("p", "kitap-sonu", { tr: "Kitabın sonu", en: "End of the book", pt: "Fim do livro" }[dil()]); nav.parentNode.insertBefore(ks, nav.nextSibling); }   // son sayfa: merkez noktalı kapanmış halka
+    var kt = kitapYolu();
+    if (kt) {
+      var ka = el("a", "kis-don"); ka.href = (ONEK[dil()] || "") + kt + "/";
+      ka.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 4h8M3 7h8M3 10h8"/></svg>'; ka.appendChild(document.createTextNode(ui("kis")));
+      var rf = nav.nextElementSibling; rf = rf && rf.classList.contains("kitap-sonu") ? rf : nav; rf.parentNode.insertBefore(ka, rf.nextSibling);
+    }
   }
   function duzeltmeler() {
     [].forEach.call(document.querySelectorAll('article p.cum > a[href*="hata=1"]'), function (a) {
@@ -748,6 +757,10 @@
     if (/^\/(?:fusus|miskat)\/$/.test(P)) {
       [].forEach.call(art.querySelectorAll("p.mad.sat"), function (p) {
         var a = p.querySelector("a"), m = a && a.getAttribute("href").match(/\/(?:fs|h)(\d+)\/?$/); if (m) p.setAttribute("data-no", m[1]);
+      });
+    } else if (/^\/futuhat\/$/.test(P)) {
+      [].forEach.call(art.querySelectorAll("details.kayit>p.mad>a"), function (a) {
+        var m = a.getAttribute("href").match(/\/c\d+k(\d+)\/?$/); if (m) a.parentNode.setAttribute("data-no", m[1]);
       });
     } else if (/^\/(?:hal|menziller)\/$/.test(P)) {
       var n = 0, hal = /^\/hal\/$/.test(P);
@@ -1301,6 +1314,120 @@
       nav.appendChild(a);
     });
     secs[0].parentNode.insertBefore(nav, secs[0]);
+  });
+
+  // ---- 16. tur (tarama 11) ----
+  function kitapDevam() {
+    if (!/^\/(?:(?:en|pt)\/)?(?:futuhat|fusus|miskat)\/$/.test(location.pathname)) return;
+    var art = document.querySelector("article"), h1 = art && art.querySelector("h1"); if (!h1) return;
+    var a = gecmisOku().filter(function (e) { return e.yol.indexOf(location.pathname) === 0 && e.yol !== location.pathname; })[0]; if (!a) return;
+    var k = el("a", "dev"); k.href = a.yol + "?y0=" + a.y; k.appendChild(el("small", "", ui("devEt"))); k.appendChild(el("b", "", a.baslik));
+    k.appendChild(el("span", "", pctYaz(a.p)));
+    var cb = el("div", "cb"), i = el("i"); i.style.width = a.p + "%"; cb.appendChild(i); k.appendChild(cb);
+    var ref = h1.nextElementSibling; ref = ref && ref.matches("p.cum") ? ref : h1; ref.parentNode.insertBefore(k, ref.nextSibling);
+    var s = [].filter.call(art.querySelectorAll("p.mad>a:first-child"), function (x) { return new URL(x.href).pathname === a.yol; })[0];
+    if (s) { s.parentNode.classList.add("son"); var d = s.closest("details"); if (d) d.open = true; }
+  }
+  function halDon() {
+    if (H.getAttribute("data-rel") !== "hal/" || !document.getElementById("nefs") || !document.getElementById("hayret")) return;
+    var T = { tr: ["Nefs’e dön", "Haritamızda Hayret’ten Nefs’e bir dönüş çiziyoruz; bu bizim okumamız."],
+              en: ["Back to the Soul", "On our map we draw a return from Bewilderment to the Soul; this is our reading."],
+              pt: ["De volta à Alma", "No nosso mapa traçamos um retorno do Espanto à Alma; esta é a nossa leitura."] }[dil()];
+    var a = el("a", "don-bas"), s = el("span"); a.href = "#nefs";
+    s.appendChild(el("b", "", T[0])); s.appendChild(el("small", "", T[1])); a.appendChild(s);
+    var ref = document.querySelector("article > .basa-don") || document.querySelector("article > p.sonraki.ana");
+    if (ref) ref.parentNode.insertBefore(a, ref);
+  }
+  
+  dene(kitapDevam); dene(halDon);
+  dene(function () {
+/* m.js'e eklenir (tire.js'ten ÖNCE, DOMContentLoaded sonrası): metinde açık kalmış *işaretleme* yıldızlarını
+   (*el-Mevâkıf*) <em>'e çevirir. Eşleşme paragraf düzeyindedir: m.js'in <d-nb> sarması yıldızları ayrı
+   metin düğümlerine bölebilir, bu yüzden düğüm düğüm değil, birleşik metin üzerinden çalışılır. */
+(function () {
+  document.querySelectorAll("article p").forEach(function (p) {
+    if (p.textContent.indexOf("*") < 0) return;
+    var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), map = [], s = "", n, m, hits = [];
+    while ((n = w.nextNode())) { map.push({ n: n, o: s.length }); s += n.nodeValue; }
+    var re = /\*([^*\n]{1,90}?)\*/g;
+    while ((m = re.exec(s))) hits.push([m.index, m.index + m[0].length - 1]);   // [açılış*, kapanış*] karakter indeksleri
+    function at(i) {
+      for (var k = 0; k < map.length; k++)
+        if (i >= map[k].o && i < map[k].o + map[k].n.nodeValue.length) return [map[k].n, i - map[k].o];
+    }
+    for (var h = hits.length - 1; h >= 0; h--) {
+      var a = at(hits[h][0]), z = at(hits[h][1]);
+      if (!a || !z) continue;
+      z[0].deleteData(z[1], 1);
+      a[0].deleteData(a[1], 1);
+      var r = document.createRange();
+      r.setStart(a[0], a[1]);
+      r.setEnd(z[0], z[0] === a[0] ? z[1] - 1 : z[1]);
+      var em = document.createElement("em");
+      em.appendChild(r.extractContents());
+      r.insertNode(em);
+    }
+  });
+})();
+
+/* m.js'e eklenir (DOMContentLoaded sonrası, yalnız <article> içinde): metindeki "-" tirelerini
+   ayraç tiresine (—, sitenin Füsûs/Kaynak metinlerinde zaten kullandığı çizgi) çevirir; sözcük içi tire (Hakikat-i, el-Cîlî, 103-104) ASLA dokunulmaz. */
+(function () {
+  var A = document.querySelector("article");
+  if (!A) return;
+  var NB = "\u00a0", EN = "\u2014", ws = /\s/;
+  var w = document.createTreeWalker(A, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (n) {
+      return n.nodeValue.indexOf("-") < 0 || (n.parentNode.closest && n.parentNode.closest("[lang=ar],script,style"))
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  var nodes = [], n;
+  while ((n = w.nextNode())) nodes.push(n);
+  var blk = null, open = false, prev = " ";
+  nodes.forEach(function (t) {
+    var b = t.parentNode.closest("p,li,h1,h2,h3,blockquote,div") || A;
+    if (b !== blk) { blk = b; open = false; prev = " "; }
+    var s = t.nodeValue, o = "";
+    for (var i = 0; i < s.length; i++) {
+      var c = s[i], p = i ? s[i - 1] : prev, x = s[i + 1] || "";
+      if (c === "-") {
+        if (ws.test(p) && ws.test(x)) { o = i ? o.replace(/[ \t]+$/, "") + NB + EN : o + EN; open = false; continue; } // " - "
+        if (ws.test(p) && x && !/[\d\-]/.test(x)) { o = (i ? o.replace(/[ \t]+$/, "") + NB : o) + EN + " "; open = true; continue; } // " -bir"
+        if (open && p && !ws.test(p) && p !== "-" && (!x || ws.test(x) || /[.,;:)!?”’'"]/.test(x))) {         // "yaratmak- "
+          o += NB + EN; open = false; continue; }
+      }
+      o += c;
+    }
+    if (o !== s) t.nodeValue = o;
+    prev = s.slice(-1) || prev;
+  });
+})();
+
+/* "Kaynak" künyelerinde ortak öneki ("Fütûhât-ı Mekkiyye, Cilt I, Kısım IX") ikincil satıra alır;
+   ayırt edici kısım (bölüm adı + sayfa) kendi satırında, koyu. m.js'in <d-nb> sarmalarından SONRA çalışır. */
+(function () {
+  document.querySelectorAll(".kaynak p").forEach(function (p) {
+    if (p.querySelector(".kn-on")) return;
+    var tn = null;
+    for (var n = p.firstChild; n; n = n.nextSibling)
+      if (n.nodeType === 3 && /[\u00a0 ]\u2014 /.test(n.nodeValue)) { tn = n; break; }
+    if (!tn) return;
+    var m = /[\u00a0 ]\u2014 /.exec(tn.nodeValue), at = m.index, len = m[0].length;
+    var r = document.createRange();
+    r.setStart(p, 0); r.setEnd(tn, at);
+    if (!r.toString().trim() || r.toString().length < 8) return;
+    var on = document.createElement("span"); on.className = "kn-on"; on.appendChild(r.extractContents());
+    /* extractContents tn'yi böler: kalan metin " — Beş Duyu…" p'nin ilk çocuğu olur */
+    var rest = p.firstChild;
+    rest.nodeValue = rest.nodeValue.slice(len);
+    var dash = document.createElement("span"); dash.className = "kn-ay"; dash.textContent = " \u2014 ";   /* ekran okuyucuda ayraç kalır, görünmez */
+    var ad = document.createElement("span"); ad.className = "kn-ad";
+    while (p.firstChild) ad.appendChild(p.firstChild);
+    p.append(on, dash, ad);
+  });
+})();
+
   });
   acilis(); H.classList.remove("m-ilk");
 })();
