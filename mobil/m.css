@@ -1181,3 +1181,59 @@ article>p.giris em,article>p.giris i{font-style:italic}
   html.m-yz-buyuk p.mad>a.sr::after{grid-column:3;grid-row:1/4}
 }
 
+
+/* ===== 17. tur (tarama 12) ===== */
+.m-cizim-ozet{margin:.2em 0 1.4em;padding:2px 0 2px 14px;border-left:2px solid var(--acc);font:400 15px/1.5 var(--ui);color:var(--ink2);text-align:left}
+/* m.css'te 'cizim-ozet' / 'cizim-ozeti' sınıfı yok (grep=0); .m-cizim-yok (satır 987-993) ayrı sınıf, çakışma yok. Üretici <p class="m-cizim-ozet"> yazsın (aşağıdaki js'te 'cizim-ozeti' yazıldıysa m-cizim-ozet'e çevir). */
+.m-duyuru{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+/* çakışma: m.css'te .m-duyuru yok; benzer .kh-sr (l.818) ve .kn-ay (l.1155) başka öğelere ait, dokunulmadı */
+html.yay .fab.yay-gec{opacity:0!important;pointer-events:none}
+/* çakışma: m.css l.277-281 'html.yay .fab' / '.fab.sol' opaklığı !important olmadan veriyor; bu kural !important ile kazanır. l.756 .fab:focus-visible opaklığı 1'e çeker ama sınıf yalnız odak DÜĞME DIŞINDAYKEN eklenir, düğmeye odak gelince sınıf kalkar → çakışma yok */
+.yay-yay{visibility:hidden;transition:visibility 0s .3s}
+html.yay-acik .yay-yay{visibility:visible;transition:none}
+/* çakışma: .yay-yay m.css l.285 (konum/boyut) ve l.917 (yalnız right) — visibility'ye dokunmuyorlar. .yay-oge kendi visibility'sini (l.286-287) koruyor; çocuk 'visible' yazınca ebeveyn 'hidden' olsa da görünür kalır, bu yüzden kapalıyken .yay-oge hidden kalması şart ve zaten öyle. */
+.cdd[aria-disabled=true]{opacity:.35;cursor:default}
+.cdd[aria-disabled=true]:active{background-color:transparent;border-color:var(--ink)}
+/* çakışma: m.css 272/950 .cdd ve .cdd:active ; aria-disabled kuralı yok (grep). Özgüllük .cdd:active'i geçer. Precedent: satır 1009 .ikili button[aria-disabled=true]. */
+.kl small>span:last-child{flex:none;white-space:nowrap}
+/* çakışma: .kl small (255) ve .kl a.bu small span:first-child (259) başka özellik/başka span; çakışma yok (grep). */
+/* uo-kuran-dipnot — EN/PT meallerde çevirmenin [n] dipnotu mealin kendi boyutunda ve renginde akıyordu; dipnot ikincil katmana iner, işaret üst simge olur. Önkoşul: html.m-kuran + m.js dipnotAyir() */
+html.m-kuran p.cum.dn{margin:.15em 0 1.1em;padding:.1em 0 .1em 12px;border-left:2px solid color-mix(in srgb,var(--ink2) 45%,transparent);font-family:var(--ui);font-size:max(15px,calc(var(--fs)*.8));line-height:1.5;color:var(--ink2)}
+html.m-kuran p.cum.dn>span{display:inline;margin:0;padding:0}
+html.m-kuran p.cum.dn>span+span::before{content:" "}
+html.m-kuran p.cum.dn .dno{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:.25em}
+html.m-kuran sup.dm{font:600 .62em/0 var(--ui);color:var(--ink);margin-left:.12em;vertical-align:.5em;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* uo-hadis-derece-cift — Değerlendirmeler tablosu telefonda "etiketler önce, değerler sonra" diye düzleşiyordu; her değer kendi etiketinin altına */
+html.m-hadis details.kayit p.mad.dk.dk{margin:1.15em 0 .15em;font:600 12.5px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+html.m-hadis details.kayit p.mad.dv.dv{margin:0;font:400 max(16px,calc(var(--fs)*.9))/1.4 var(--ui);color:var(--ink)}
+html.m-hadis details.kayit p.mad.dv .ar{margin-inline-start:.45em;font-size:1.2em;line-height:1;vertical-align:-.08em}
+/* uo-hadis-rozet-etiketi — "araştırma önerisi Sözcük eşleşmesi: …" cümleye karışıyordu; masaüstündeki hap burada çizgi biçimiyle (nokta/kesik/düz) korunur */
+/* konu sayfası özet satırı: "kaynaklı ilişki 127 editoryal eşleştirme 2/2 kategori araştırma önerisi 2" ayraçsız akıyordu → çiftler arasında " ·" */
+html.m-hadis article>h1+p.cum+p.cum>span>strong:not(:last-of-type)::after{content:" \00b7";font-weight:400;color:var(--ink2)}
+b.etk{display:inline-block;margin:0 .55em .2em 0;padding:.12em .7em;border:1.5px solid color-mix(in srgb,var(--ink2) 65%,transparent);border-radius:1em;font:600 13.5px/1.3 var(--ui);color:var(--ink);white-space:nowrap}
+b.etk.etk-a{border-style:dotted}
+b.etk.etk-e{border-style:dashed}
+html.m-hadis p.cum.etk-t{margin:1.1em 0 .1em}
+html.m-hadis p.cum.etk-t>span{display:block;padding:0;margin:0}
+html.m-hadis p.cum.etk-s>span{padding-left:0}
+html.m-hadis p.cum.etk-s>span>b.etk{display:table;margin-bottom:.35em}
+/* uo-hadis-bos-konu — sıfır hadisli konu hapı, kendi sayfasında "eşleşen yok" diyen bir çıkmaza gidiyor; çizgi kesikli + ikincil renk, ama tıklanabilir ve okunur kalır (opacity yok → kontrast korunur) */
+nav.konular a.bos:not([aria-current]){border-style:dashed;font-weight:400;color:var(--ink2)}
+p.mad>a.kn-satir.bos .kn{color:var(--ink2);font-weight:400}
+/* uo-hadis-dizin-not — hadis dizininde "Kaynak notu" kısmı okuma serifinde ve etiketsizdi; konu sayfalarındaki aynı not ikincil arayüz yazısındadır. Aynı biçim + etiket küçük harf değil işaret olarak */
+html.m-hadis article>h1+p.cum+p.cum+p.mad:not(:has(a)){margin:1.2em 0 .3em;font:600 13px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+html.m-hadis article>h1+p.cum+p.cum+p.mad:not(:has(a))+p.cum{font-family:var(--ui);font-size:max(15px,calc(var(--fs)*.84));line-height:1.5;color:var(--ink2);margin-bottom:.9em}
+html.m-hadis article>h1+p.cum+p.cum+p.mad:not(:has(a))+p.cum span{display:inline;padding:0;margin:0}
+/* uo-hadis-konu-seridi — 15 konu hapı 5 satır (≈ 340px) kaplıyor; tek satır yatay kaydırma + geçerli hap görünür alana kaydırılır. Satır sonunda yarım hap görünerek kaydırılabilirliği gösterir */
+html.m-hadis nav.konular{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:-26px;padding:2px 26px 6px}
+html.m-hadis nav.konular::-webkit-scrollbar{display:none}
+html.m-hadis nav.konular a{flex:none;scroll-snap-align:start;white-space:nowrap}
+/* uo-hadis-ipucu — "HadeethEnc'in ipuçları" satırı hadis başlıklarıyla aynı ağırlıkta ve hangi hadise ait olduğu belli değil; kendi hadisinin alt satırı olarak girinti + ince sol çizgi, daha hafif başlık */
+details.kayit.ipucu{margin-left:14px;border-left:2px solid color-mix(in srgb,var(--ink2) 40%,transparent);padding-left:12px}
+details.kayit.ipucu>summary>h2{font-size:max(16px,calc(var(--fs)*.88));font-weight:600}
+.acilis{cursor:pointer}.acilis__diller{cursor:default}
+article>p.niyet{font-size:.92em;line-height:1.55;color:var(--ink2);margin:-.5em 0 .5em}
+article>p.niyet a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--ui);color:var(--ink);text-underline-offset:.2em}
+.fab-ip{position:fixed;z-index:29;right:calc(env(safe-area-inset-right,0px) + 66px);max-width:min(60vw,240px);padding:10px 14px;border-radius:14px;background:var(--bg);color:var(--ink);border:1px solid var(--kenar,var(--ink2));box-shadow:0 3px 14px rgba(0,0,0,.14);font:400 15px/1.35 var(--ui);opacity:0;pointer-events:none;transition:opacity .25s}
+.fab-ip.var{opacity:1}
+@media (prefers-reduced-motion:reduce){.fab-ip{transition:none}}
