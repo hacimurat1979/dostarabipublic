@@ -263,13 +263,15 @@ a.dev b{display:block;margin-top:6px;font:600 19px/1.25 var(--font)}
 a.dev span{display:block;margin-top:3px;font:400 13px var(--ui);color:var(--ink2)}
 details.kayit>summary .say{margin-left:auto;margin-right:10px;font:600 13px var(--ui);color:var(--ink2);padding:2px 9px;border:1px solid color-mix(in srgb,var(--ink2) 40%,transparent);border-radius:11px}
 .cdp{padding:14px 0 12px;border-bottom:1px solid color-mix(in srgb,var(--ink2) 28%,transparent)}
-.cdp b{display:block;font:600 18px/1.3 var(--font)}
-.cdp small{display:block;margin-top:3px;font:400 13px/1.4 var(--ui);color:var(--ink2)}
-.cdh{margin:8px 0 0;font:400 13px/1.4 var(--ui);color:var(--ink)}
+.cdp b{display:block;font:600 var(--fs)/1.3 var(--font)}
+.cdp small{display:block;margin-top:3px;font:400 var(--et)/1.4 var(--ui);color:var(--ink2)}
+.cdp .cdi{display:block;margin-top:2px;font:400 var(--et)/1.4 var(--ui);color:var(--ink2)}
+.cdh{display:flex;align-items:flex-start;gap:10px;margin:10px 0 0;font:600 var(--et)/1.4 var(--ui);color:var(--ink)}
+.cdh::before{content:"";flex:none;width:20px;height:20px;margin-top:-1px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Ccircle cx='28' cy='28' r='22' fill='none' stroke='%23000' stroke-width='3.4' stroke-dasharray='0.1 6.91' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Ccircle cx='28' cy='28' r='22' fill='none' stroke='%23000' stroke-width='3.4' stroke-dasharray='0.1 6.91' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .cdb{margin-top:10px;display:flex;gap:10px}
 .cdd{min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:22px;background:transparent;color:var(--ink);font:600 15px var(--ui);cursor:pointer}
 .cdd:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
-.cds{font:600 13px var(--ui);color:var(--ink2)}
+.cds{font:600 var(--et) var(--ui);color:var(--ink2)}
 
 /* Başparmak yayı (C taslağı, 2026-12-29): yalnız html.yay (?yay=1). Halka = okuma ilerlemesi; dokununca yay açılır. */
 html.yay .fab{right:-14px;padding:0 0 0 8px;justify-content:flex-start;text-align:left;bottom:calc(120px + env(safe-area-inset-bottom));width:60px;height:60px;min-width:60px;border-radius:50%;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 3px 12px rgba(0,0,0,.18);font-size:13px;font-weight:700;letter-spacing:.01em;transition:transform .25s,opacity .2s}
@@ -857,3 +859,60 @@ article.m-yol p.mad:not(:has(a))::before{content:"";position:absolute;left:-10px
 .m-sarmal circle.g{opacity:1;stroke-width:2;r:4}
 @media (prefers-reduced-motion:reduce){.m-sarmal circle{transition:none}}
 
+
+.yolyok{flex-wrap:wrap}
+.yolyok .yy{flex:1 1 calc(100% - 42px);min-width:0;overflow-wrap:anywhere}
+.yolyok .yolara{margin:2px 0 0 42px}
+.sheet .bosgit{margin:6px 0 0}
+
+/* ===== 13. tur (2026-12-30): cep tarama 7 — açılış, menü/gezinme, Arapça/alıntı, ekran boyutları, durumlar ===== */
+/* ilk kare: açılış dairesi kurulana kadar alttaki ana sayfa görünmesin (s0.js html'e .m-ilk koyar, m.js açılışı kurunca kaldırır) */
+html.m-ilk body{visibility:hidden}
+html.m-ilk .acilis{visibility:visible}
+html.m-ilk body{animation:m-ilk-g 0s 4s forwards}   /* m.js hiç gelmezse 4 sn sonra sayfa kendiliğinden görünür */
+@keyframes m-ilk-g{to{visibility:visible}}
+
+/* telefon yatay: halka alçak ekrana sığar, ipucu + dil düğmeleri sağ yana geçer */
+@media (orientation:landscape) and (max-height:520px){
+  .acilis{--ap:min(calc(100dvh - 40px),300px);--ax:max(24px,env(safe-area-inset-left),6vw)}
+  .acilis__sahne{position:absolute;left:var(--ax);top:50%;width:var(--ap);margin-top:calc(var(--ap)/-2)}
+  .acilis__ipucu{left:calc(var(--ax) + var(--ap) + 24px);right:max(24px,env(safe-area-inset-right));bottom:auto;top:calc(50% - 64px);text-align:left}
+  .acilis__diller{left:calc(var(--ax) + var(--ap) + 24px);right:max(24px,env(safe-area-inset-right));bottom:auto;top:calc(50% - 8px);justify-content:flex-start}
+}
+
+/* geçmişi olan okur "ilk kez" gelen değildir: ikinci altın çerçeve sessiz bir bağlantıya iner */
+a.dev~.baslat{margin:.2em 0 1.1em}
+a.dev~.baslat a{padding:0;min-height:44px;border-color:transparent;background:none;border-radius:0;font-size:.92em;color:var(--ink2);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink2) 45%,transparent);text-underline-offset:.2em}
+
+/* 1 — başlık + geri birleşik */
+.mgeri{display:inline-flex;align-items:center;min-height:44px;margin-left:-8px;padding:0 12px 0 8px;border:0;background:none;color:var(--ink);font:600 17px/1 var(--ui);cursor:pointer;border-radius:22px}
+.mgeri[hidden]{display:none}
+.sheet__view .geri{display:none!important}
+.mgeri{max-width:calc(100% - 120px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 3 — dikey ekranda panel açıkken düğme başparmak bölgesinde "×" olarak kalır */
+@media (orientation:portrait){
+  html.yay .sheet.acik+.fab{display:block;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));transform:none!important;opacity:1;padding:0;text-align:center;font-size:30px;font-weight:400;line-height:58px}
+}
+@media (prefers-reduced-motion:reduce){html.yay .sheet.acik+.fab{transition:none}}
+/* 4 — "Daha fazla" listesi yayın öğelerini yinelemesin */
+.sheet__view[data-view=ana] :is([data-g=bol],[data-g=ara],[data-g=icin]){display:none}
+/* 5 — Tüm kısımlar süzgeci de Ara/İçindekiler ile aynı alan biçiminde */
+.sheet__view[data-view=kis] input[type=search]{box-sizing:border-box;min-height:54px;margin:6px 0 10px;padding:0 8px 0 44px;border:1.5px solid color-mix(in srgb,var(--ink2) 55%,transparent);border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6' fill='none' stroke='%23706a5a' stroke-width='2'/%3E%3Cpath d='M15 15l5 5' stroke='%23706a5a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 14px 50%/22px;font-size:1.05em}
+html[data-tema=koyu] .sheet__view[data-view=kis] input[type=search]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6' fill='none' stroke='%23b3a98f' stroke-width='2'/%3E%3Cpath d='M15 15l5 5' stroke='%23b3a98f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.sheet__view[data-view=kis] input[type=search]:focus{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 32%,transparent)}
+.sheet__view[data-view=kis] input[type=search]::placeholder{font:400 15px var(--ui);text-overflow:ellipsis}
+/* m.css — 'html:not(.m-hadis)' kuralları bu seçiciye dokunmuyor; çakışma yok. grep: '.ar' kuralları satır 111 (taban), 341-343 (kuran), 'p.mad .ar' kuralı yok. */
+.mad .ar,.mad [lang=ar]{line-height:1.2;vertical-align:-.1em}
+/* satır 343'teki kuralın genelleştirilmesi; çakışma yok (aynı özellik, aynı değer; kuran kuralı bunun içinde kalır) */
+html[data-tema=koyu] :is(.ar,[lang=ar]){-webkit-text-stroke:.25px currentColor}
+/* m.css sonuna */
+@media (orientation:landscape) and (max-height:480px){
+.mtop{height:calc(52px + env(safe-area-inset-top))}
+.sheet .geri{min-height:44px;margin-bottom:0}   /* l.165 .sheet .geri{margin-bottom:.8em} ve l.127 min-height:48px ile çakışır; daha sonra geldiği için kazanır */
+.sheet__view:is([data-view=ara],[data-view=icin]) input[type=search]{margin:2px 0 6px}   /* l.439 margin:6px 0 10px ile aynı özgüllük; sona eklendiği için kazanır */
+}
+.sheet__panel:has(input:focus) .mfade{display:none}
+/* m.css sonuna; l.275 (html.yay .fab) ve l.283 (.yay-yay) ile aynı özgüllük, sonda olduğu için kazanır */
+html.yay .fab{right:calc(-14px + env(safe-area-inset-right))}
+.yay-yay{right:calc(16px + env(safe-area-inset-right))}
+.nere{padding-left:calc(env(safe-area-inset-left) + max(0px,(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 38rem)/2) + 26px);padding-right:calc(env(safe-area-inset-right) + max(0px,(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 38rem)/2) + 26px)}   /* m.css l.225'teki padding kısaltmasını sonda geçersiz kılar; 38rem = .metin max-width (l.106), 26px = main.metin yan dolgusu (ölçülen) */
