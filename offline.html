@@ -65,11 +65,17 @@
   }
   .eylem a.dolu { background: var(--accent-interactive); color: var(--page-plane); }
   .eylem a:focus-visible { outline: 2px solid var(--accent-interactive); outline-offset: 3px; }
+  @media (max-width:500px){
+    :root{--page-plane:#f1e8d4;--text-primary:#14100a;--text-secondary:#14100a;--text-muted:#5e533c;--gridline:color-mix(in srgb,#5e533c 40%,transparent);--accent-interactive:#85500a}
+    :root[data-theme="dark"]{--page-plane:#0a0907;--text-primary:#f1e8d4;--text-secondary:#f1e8d4;--text-muted:#c9bfa6;--gridline:color-mix(in srgb,#c9bfa6 40%,transparent);--accent-interactive:#d99a1d}
+    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page-plane:#0a0907;--text-primary:#f1e8d4;--text-secondary:#f1e8d4;--text-muted:#c9bfa6;--gridline:color-mix(in srgb,#c9bfa6 40%,transparent);--accent-interactive:#d99a1d}}
+    h1,h2{font-weight:700}
+  }
 </style>
 </head>
 <body>
 <main>
-  <svg class="halka" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 6" stroke-linecap="round"/></svg>
+  <svg class="halka" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="29" fill="none" stroke="currentColor" stroke-width="4.6" stroke-dasharray="0.1 6.9" stroke-linecap="round"/></svg>
 
   <nav class="diller" aria-label="Dil / Language / Idioma">
     <a href="#tr" lang="tr" aria-label="TR Türkçe">TR</a>
