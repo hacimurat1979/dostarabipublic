@@ -75,7 +75,7 @@
     if (id === "ara" || id === "kis") dizinBaslat();
     [].forEach.call(panel.children, function (v) { v.classList.toggle("on", v.getAttribute("data-view") === id); });
     var BAS = { ara: "ara", icin: "icin", bol: "bol", kis: "kis", kald: "kaldBas", cd: "cdAd", gor: "gor", dil: "dil" };
-    if (BAS[id] && ui(BAS[id])) { mg.hidden = false; mtb.hidden = true; mg.textContent = "‹ " + ui(BAS[id]); mg.setAttribute("aria-label", ui("geri").replace(/^\S+\s/, "") + ": " + ui(BAS[id])); } else { mg.hidden = true; mtb.hidden = false; }
+    if (BAS[id] && ui(BAS[id])) { mg.hidden = false; mtb.hidden = true; mg.textContent = ""; mg.appendChild(el("span", "mgt", "‹ " + ui(BAS[id]))); mg.setAttribute("aria-label", ui("geri").replace(/^\S+\s/, "") + ": " + ui(BAS[id])); } else { mg.hidden = true; mtb.hidden = false; }
     panel.scrollTop = 0; var i = panel.querySelector(".on input"); if (i) i.focus(); fade();
   }
   function geri(v) { var g = el("button", "geri", ui("geri")); g.type = "button"; g.addEventListener("click", function () { goster("ana"); }); v.appendChild(g); }
@@ -158,7 +158,7 @@
     bolumlerYukle(function () { alt.textContent = [bolEtiket(a.yol), pctYaz(a.p), zamanYaz(a.t)].filter(Boolean).join(" · "); });
   }
   function dizinCila() {
-    var art = document.querySelector("article"); if (!art || !/\/dizin\/(?:en\/|pt\/)?$/.test(location.pathname)) return;
+    var art = document.querySelector("article"); if (!art || !/\/(?:dizin|futuhat)\/(?:en\/|pt\/)?$/.test(location.pathname)) return;
     [].forEach.call(art.querySelectorAll(":scope > p.cum"), function (p) { var as = p.querySelectorAll("a"); if (as.length > 1 && [].every.call(as, function (a) { return /^#/.test(a.getAttribute("href")); })) p.classList.add("nav-gizli"); });
     [].forEach.call(art.querySelectorAll("details.kayit"), function (d) {
       var h = d.querySelector("summary h2"); if (!h || /\d/.test(h.textContent)) return;
@@ -464,6 +464,7 @@
     clearTimeout(tm); tm = setTimeout(gecmisYaz, 400);
   }, { passive: true });
   addEventListener("touchstart", function () { fab.classList.remove("sol"); }, { passive: true });
+  setTimeout(function () { if (!sh.classList.contains("acik") && scrollY < 80 && !fab.matches(":focus-visible")) fab.classList.add("sol"); }, 2600);   // açılışta ad bir kez görünür, sonra metnin üstünden çekilir
   var y0 = parseInt((location.search.match(/[?&]y0=(\d+)/) || [])[1] || "0", 10); if (y0) addEventListener("load", function () { scrollTo(0, y0); });
 
   // Veri bölümleri (yalnız ana sayfa: Ontoloji): kök index.html masaüstü ilk yüküdür (<80 KB kapısı), bu yüzden ≈100 KB'lık metin HTML'e gömülmez;
@@ -515,14 +516,14 @@
     var hs = [].filter.call(art.querySelectorAll("h2"), function (h) { return !h.closest(".kaynak") && (h.parentNode === art || h.parentNode.hasAttribute("data-veri") || (h.parentNode.tagName === "SECTION" && h.parentNode.parentNode === art)); });
     var sozcuk = art.textContent.split(/\s+/).length, ardisik = !!art.querySelector("p.onceki:not(.ana), p.sonraki:not(.ana)");
     // Uzun liste sayfaları kapalı satır olur; ardışık okuma sayfaları (Fütûhât/Füsûs/Mişkât) ve ayet gruplu sûreler olduğu gibi kalır.
-    if (!((hs.length >= 12 && sozcuk >= 2500) || (!ardisik && hs.length >= 8 && document.documentElement.scrollHeight > innerHeight * 8))) return;
+    if (!(/\/futuhat\/?$/.test(location.pathname.replace(/\/(?:en|pt)\/?$/, "/")) || (hs.length >= 12 && sozcuk >= 2500) || (!ardisik && hs.length >= 8 && document.documentElement.scrollHeight > innerHeight * 8))) return;
     var sorularMi = /\/sorular\/?$/.test(location.pathname);
     hs.forEach(function (h) {
       var par = h.parentNode, sib = h.nextSibling, id = h.id, d = el("details", "kayit"), sm = el("summary");
       par.insertBefore(d, h); sm.appendChild(h); d.appendChild(sm); if (id) { h.removeAttribute("id"); d.id = id; }
       while (sib && !(sib.nodeType === 1 && (sib.tagName === "H2" || /\b(kaynak|sonraki|onceki)\b/.test(sib.className)))) { var n = sib.nextSibling; d.appendChild(sib); sib = n; }
       if (d.childNodes.length === 1) { par.insertBefore(h, d); par.removeChild(d); if (id) h.id = id; }
-      else if (sorularMi) { var w = d.textContent.split(/\s+/).length; if (w > 60) { var dk = el("small", "dk", ui("dk").replace("%d", Math.max(1, Math.round(w / 200)))); sm.insertBefore(dk, sm.lastChild === h ? null : null); sm.appendChild(dk); } }
+      else if (sorularMi) { var w = d.textContent.length, K = dil() === "tr" ? 1 : 1.15; if (w > 440 * K) { var dk = el("small", "dk", ui("dk").replace("%d", Math.max(1, Math.round(w / (1440 * K))))); sm.insertBefore(dk, sm.lastChild === h ? null : null); sm.appendChild(dk); } }
     });
   }
   // ---- Sûre sayfaları: ≥30 ayetli sûrede ayetler 10'arlı gruplara bölünür (kapalı satır). Metin aynen kalır; ilk grup açık. ----
@@ -560,7 +561,7 @@
       k.appendChild(el("span", "", a.textContent.replace(/^\s*(←\s*)?(Önceki|Previous|Anterior|Sonraki|Next|Próxima)\s*:\s*/i, "").replace(/\s*→\s*$/, "")));
       nav.appendChild(k); p.classList.add("nav-gizli");
     }
-    if (o) kart(o, "o", "‹ " + ui("onc")); if (s) kart(s, "s", ui("son") + " ›");
+    if (o) kart(o, "o", "‹ " + ui("onc")); if (s) kart(s, "s", ui("son"));
     if (!nav.children.length) return;
     var ilk = o && s ? ((o.compareDocumentPosition(s) & 4) ? o : s) : (o || s); ilk.parentNode.insertBefore(nav, ilk);
     if (o && !s) { var ks = el("p", "kitap-sonu", { tr: "Kitabın sonu", en: "End of the book", pt: "Fim do livro" }[dil()]); nav.parentNode.insertBefore(ks, nav.nextSibling); }   // son sayfa: merkez noktalı kapanmış halka
@@ -572,6 +573,15 @@
     // Hadis sayfalarındaki eylem bağlantıları (kaynağa git, sitede ara, düzeltme öner) parmağa uygun düğmeler
     [].forEach.call(document.querySelectorAll("article p.cum:not(.duz)"), function (p) {
       if (p.querySelector('a[href*="hadeethenc.com/"],a[href*="?ara="],a[href*="hata=1"]')) p.classList.add("rozet");
+    });
+    // Yalnız bağlantılardan oluşan satırlar (önceki / üstte / sonraki) parmağa uygun düğme olur
+    [].forEach.call(document.querySelectorAll("article p.cum:not(.rozet):not(.duz):not(.sayfalar):not(.nav-gizli)"), function (p) {
+      var as = p.querySelectorAll(":scope > a");
+      if (as.length < 2 || p.matches("article > p.cum:first-child")) return;
+      var t = p.textContent; [].forEach.call(as, function (a) { t = t.replace(a.textContent, ""); });
+      if (t.replace(/[\s·|•–—]/g, "").length > 2) return;
+      if (parseFloat(getComputedStyle(as[0]).borderTopWidth) > 0) return;
+      p.classList.add("rozet", "gez");
     });
   }
 
@@ -648,8 +658,70 @@
       if (s.querySelector(".dk,.say,.ozet")) return;
       var k = d.querySelector(":scope>p.kisa") || [].find.call(d.querySelectorAll(":scope>p.mad"), function (p) { return !p.querySelector("a"); });
       if (k) t = k.textContent; else { var sp = d.querySelector(":scope>p.cum>span:first-child"); if (sp) t = sp.textContent; }
-      t = t.replace(/\s+/g, " ").trim(); if (!t || (t.length > 64 && !k)) return; if (t.length > 120) return;
+      var ol = dil() === "tr" ? 1 : 1.35;   // EN/PT çevirileri daha uzun
+      t = t.replace(/\s+/g, " ").trim(); if (!t || (t.length > 64 * ol && !k)) return; if (t.length > 120 * ol) return;
       var e = document.createElement("span"); e.className = "ozet"; e.setAttribute("aria-hidden", "true"); e.textContent = t; s.insertBefore(e, s.querySelector("h2").nextSibling);
+    });
+  }
+  // Kaynak/çekince satırlarının EN/PT karşılığı (veri alanları tek dilli olduğu için burada eşlenir; yalnız bu cümleler, hiçbiri başka yerde geçmez)
+  var CEK = [
+    ["roadmap'in işaret ettiği standart biyografi; henüz tam metnini okumadık.", "the standard biography the roadmap points to; we have not yet read its full text.", "a biografia de referência que o roadmap indica; ainda não lemos o texto completo."],
+    ["Anqa — henüz tam metnini okumadık.", "Anqa — we have not yet read its full text.", "Anqa — ainda não lemos o texto completo."],
+    ["eser-şehir-yıl verisinin doğrudan kaynağı (bkz. Eser Ağı sayfası).", "the direct source of the work–city–year data (see The Works Timeline page).", "fonte direta dos dados obra–cidade–ano (ver a página A Linha do Tempo das Obras)."],
+    ["Knysh'ten farklı, ikinci bir araştırma turunun ürünü; makale/kitap metnine doğrudan erişemedik, arama sonuçlarındaki alıntılara dayanıyoruz — Knysh'in sayfa referanslı kesinliğiyle aynı düzeyde değil", "Unlike Knysh, the product of a second round of research; we could not access the article/book text directly and rely on quotations in search results — not at the level of Knysh's page-referenced precision", "Diferente de Knysh, fruto de uma segunda rodada de pesquisa; não tivemos acesso direto ao texto do artigo/livro e nos apoiamos em trechos citados nos resultados de busca — não ao mesmo nível da precisão com referência de página de Knysh"],
+    ["Makale metnine doğrudan erişemedik, arama sonuçlarındaki alıntılara dayanıyoruz", "We could not access the article text directly; we rely on quotations in search results", "Não tivemos acesso direto ao texto do artigo; nos apoiamos em trechos citados nos resultados de busca"],
+    ["Zarruq'un kendi metnine doğrudan erişemedik; Chodkiewicz'in makalesi ve arama sonucu özetlerine dayanıyoruz — Knysh'in sayfa referanslı kesinliğiyle aynı düzeyde değil", "We could not access Zarruq's own text directly; we rely on Chodkiewicz's article and search-result summaries — not at the level of Knysh's page-referenced precision", "Não tivemos acesso direto ao texto do próprio Zarruq; nos apoiamos no artigo de Chodkiewicz e em resumos de resultados de busca — não ao mesmo nível da precisão com referência de página de Knysh"],
+    ["Makalenin PDF'i mohammedrustom.com'da açık erişimde görünüyor ama bu ortamda dosyayı doğrudan açıp okuyamadık; arama sonucu özetine dayanıyoruz", "The article's PDF appears to be open access at mohammedrustom.com, but we could not open and read the file directly in this environment; we rely on a search-result summary", "O PDF do artigo aparece em acesso aberto em mohammedrustom.com, mas não conseguimos abrir e ler o arquivo diretamente neste ambiente; nos apoiamos em um resumo de resultado de busca"],
+    ["Makale metnine doğrudan erişemedik, arama sonucu özetine dayanıyoruz", "We could not access the article text directly; we rely on a search-result summary", "Não tivemos acesso direto ao texto do artigo; nos apoiamos em um resumo de resultado de busca"],
+    ["İkincil kaynaklardan; mektubun kendi metnine erişemedik", "From secondary sources; we could not access the letter's own text", "De fontes secundárias; não tivemos acesso ao texto da própria carta"],
+    ["(terimler sayfamızdaki kayda göre)", "(as recorded on our Terms page)", "(conforme o registro da nossa página de Termos)"]
+  ];
+  function cekinceCevir() {
+    var L = dil(); if (L === "tr") return; var k = L === "en" ? 1 : 2;
+    var art = document.querySelector("article"); if (!art) return;
+    var w = document.createTreeWalker(art, NodeFilter.SHOW_TEXT), n, liste = [];
+    while ((n = w.nextNode())) if (n.nodeValue.indexOf("erişemedik") > -1 || n.nodeValue.indexOf("okumadık") > -1 || n.nodeValue.indexOf("kayda göre") > -1 || n.nodeValue.indexOf("Eser Ağı sayfası") > -1) liste.push(n);
+    liste.forEach(function (t) { var v = t.nodeValue; CEK.forEach(function (c) { if (v.indexOf(c[0]) > -1) v = v.replace(c[0], c[k]); }); t.nodeValue = v; });
+  }
+  function siraNo() {
+    var art = document.querySelector("article"); if (!art) return;
+    var P = location.pathname.replace(/^\/(?:en|pt)\//, "/");
+    if (/^\/(?:fusus|miskat)\/$/.test(P)) {
+      [].forEach.call(art.querySelectorAll("p.mad.sat"), function (p) {
+        var a = p.querySelector("a"), m = a && a.getAttribute("href").match(/\/(?:fs|h)(\d+)\/?$/); if (m) p.setAttribute("data-no", m[1]);
+      });
+    } else if (/^\/(?:hal|menziller)\/$/.test(P)) {
+      var n = 0, hal = /^\/hal\/$/.test(P);
+      [].forEach.call(art.querySelectorAll("details.kayit>summary"), function (s) {
+        var d = s.parentNode, no = hal ? String(++n) : (/^\d+$/.test(d.id) ? d.id : "");
+        if (no) s.setAttribute("data-no", no);
+      });
+    }
+  }
+  function eserYil() {
+    if (!/(^|\/)eser-agi\/$/.test(location.pathname)) return;
+    fetch("/data/ibn-arabi/eser-agi.json").then(function (r) { return r.json(); }).then(function (j) {
+      (j.eserler || []).forEach(function (e) {
+        var d = document.getElementById(e.id), y = e.yil && e.yil.miladi; if (!d || !y) return;
+        var on = (e.yil.kesin ? "" : "≈ ") + y + " · ";
+        var o = d.querySelector("summary>.ozet"), m = d.querySelector(":scope>p.mad:not(:has(a))");
+        if (o && o.textContent.indexOf(on) !== 0) o.textContent = on + o.textContent;
+        if (m && m.textContent.indexOf(on) !== 0) m.textContent = on + m.textContent;
+      });
+    }).catch(function () {});
+  }
+  function knSayac() {
+    var re = { en: /(sourced relation|editorial mapping|research suggestion|no category mapping)/,
+               pt: /(relação da fonte|mapeamento editorial|sugestão de pesquisa|sem mapeamento de categoria)/ }[dil()]
+          || /(kaynaklı ilişki|editoryal eşleştirme|araştırma önerisi|kategori eşlemesi yok)/;
+    [].forEach.call(document.querySelectorAll("a.kn-satir"), function (a) {
+      if (a.querySelector(".ki")) return;
+      [].slice.call(a.childNodes).forEach(function (n) { if (n.nodeType !== 3) return;
+        var p = n.nodeValue.split(re); if (p.length < 2) return; var f = document.createDocumentFragment();
+        p.forEach(function (s, i) { if (i % 2) f.appendChild(el("span", "kl", s)); else f.appendChild(document.createTextNode(s)); });
+        a.replaceChild(f, n); });
+      var g = null; [].slice.call(a.childNodes).forEach(function (c) { if (c.nodeType === 1 && c.className === "kn") return;
+        if (!g || (c.nodeType === 1 && c.className === "kl")) { g = el("span", "ki"); a.appendChild(g); } g.appendChild(c); });
     });
   }
   function alintiIsaret() {
@@ -728,7 +800,7 @@
     var nav = el("nav", "cift");
     [].forEach.call(p.children, function (a) {
       var ad = a.textContent.trim().split(/\s+/).slice(2).join(" "), once = +a.getAttribute("href").match(re)[1] < bu;
-      var k = el("a", once ? "o" : "s"); k.href = a.getAttribute("href"); k.appendChild(el("small", "", once ? "‹ " + ui("onc") : ui("son") + " ›")); k.appendChild(el("span", "", ad));
+      var k = el("a", once ? "o" : "s"); k.href = a.getAttribute("href"); k.appendChild(el("small", "", once ? "‹ " + ui("onc") : ui("son"))); k.appendChild(el("span", "", ad));
       nav.appendChild(k);
     });
     p.parentNode.insertBefore(nav, p); p.classList.add("nav-gizli");
@@ -802,6 +874,7 @@
       });
     });
     dene(ozetSatirlari);   // akordeon satırının ikinci satırı
+    dene(knSayac); dene(siraNo); dene(eserYil); dene(cekinceCevir);
     // Akademik künye kartı
     if (/akademik-kaynaklar/.test(P)) dene(function () {
       [].forEach.call(art.querySelectorAll("p.mad:has(>em)"), function (p) {
@@ -913,6 +986,15 @@
   function ilerle() { ilk = 0; var h = document.documentElement.scrollHeight - innerHeight; il.style.transform = "scaleX(" + (h > innerHeight ? Math.min(1, Math.max(0, scrollY / h)) : 0) + ")"; }
   addEventListener("scroll", function () { if (!ilk) ilk = requestAnimationFrame(ilerle); }, { passive: true });
   addEventListener("toggle", ilerle, true);
+  // Ekranın alt yarısındaki satır açılınca gövde ekran dışında kalmasın: satırı üste getir
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest && e.target.closest("details.kayit>summary"); if (!s) return;
+    var d = s.parentNode;
+    setTimeout(function () {
+      if (!d.open || s.getBoundingClientRect().bottom <= innerHeight * .58) return;
+      s.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    }, 40);
+  });
   addEventListener("load", ilerle);
 
   // ---- "Neredeyim" şeridi: uzun sayfada kaydırınca sayfa adı + içinde bulunulan başlık (süs; ekran okuyucuya gizli) ----

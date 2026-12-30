@@ -916,3 +916,60 @@ html[data-tema=koyu] :is(.ar,[lang=ar]){-webkit-text-stroke:.25px currentColor}
 html.yay .fab{right:calc(-14px + env(safe-area-inset-right))}
 .yay-yay{right:calc(16px + env(safe-area-inset-right))}
 .nere{padding-left:calc(env(safe-area-inset-left) + max(0px,(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 38rem)/2) + 26px);padding-right:calc(env(safe-area-inset-right) + max(0px,(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 38rem)/2) + 26px)}   /* m.css l.225'teki padding kısaltmasını sonda geçersiz kılar; 38rem = .metin max-width (l.106), 26px = main.metin yan dolgusu (ölçülen) */
+
+/* ---- 14. tur (2026-12-30, tarama 8) ---- */
+/* esma-grup-basliklari */
+article:has(>details#zat)>details.kayit:is(#celal,#cemal,[id$="-grup"]){margin-top:1.2em;border-top:2px solid var(--acc)}
+article:has(>details#zat)>details.kayit:is(#celal,#cemal,[id$="-grup"])>summary>h2{font:600 13px/1.25 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+/* sira-no */
+details.kayit>summary[data-no]{position:relative;padding-left:34px}
+details.kayit>summary[data-no]::before{content:attr(data-no);position:absolute;left:0;top:1.42em;font:600 13px/1 var(--ui);color:var(--ink2);font-variant-numeric:tabular-nums}
+p.mad.sat[data-no]{padding-left:34px}
+p.mad.sat[data-no]::before{content:attr(data-no);position:absolute;left:0;top:1.48em;font:600 13px/1 var(--ui);color:var(--ink2);font-variant-numeric:tabular-nums}
+/* giris-satir-araligi */
+html:not(.m-hadis):not(.m-kuran) article:has(>details.kayit)>h1~p.cum:not(details~*):not(p.mad~*){font-size:max(15px,calc(var(--fs)*.84));line-height:1.5}
+html:not(.m-hadis):not(.m-kuran) article:has(>details.kayit)>h1+p.cum:not(details~*):not(p.mad~*)>span:first-child{font-size:var(--fs);line-height:1.62}
+/* kunye parcalari bolunmesin */
+article>p.ust>span{display:inline-block;max-width:100%}
+/* tanzil atif baglantisi */
+.kaynak a[href^="https://tanzil.net"]{color:var(--ink);text-decoration:underline;text-underline-offset:.18em;text-decoration-color:var(--acc);text-decoration-thickness:1.5px;overflow-wrap:anywhere;display:block;min-height:44px;line-height:1.5;padding-top:.35em}
+/* sonraki karti oku */
+nav.cift a.s::before{content:"";position:absolute;right:21px;top:19.5px;box-sizing:border-box;width:7px;height:7px;border:solid var(--acc);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);pointer-events:none}
+nav.cift a.s::after{content:""!important;font-size:0!important;padding:0!important}
+/* sahne satir oku */
+article p.mad>a.sh{position:relative;padding-right:30px}
+p.mad>a.sh::after{content:"";position:absolute;right:5px;top:50%;box-sizing:border-box;width:var(--ok-b);height:var(--ok-b);border:solid var(--acc);border-width:0 var(--ok-k) var(--ok-k) 0;transform:translateY(-50%) rotate(-45deg);pointer-events:none}
+article>h1+p.cum:has(>a[href$="/sahneler/"])>a:is(:first-child,:last-child){color:var(--ink)}
+html p.mad>a.kn-satir .kn{text-decoration:none}
+/* baglanti satirlari */
+p.cum.rozet a{padding-block:8px}
+html article>p.cum.rozet.gez{margin-block:16px}
+/* basili durum */
+@media (hover:none){
+  p.cum.rozet a,p.cum.sayfalar a,nav.konular a,p.mad.kn a,.cdd,.m-sahne-yok button{transition:background-color .16s,border-color .16s;-webkit-tap-highlight-color:transparent}
+  p.cum.rozet a:active,p.cum.sayfalar a:not([aria-current]):active,nav.konular a:not([aria-current]):active,p.mad.kn a:active,.cdd:active,.m-sahne-yok button:active{background-color:color-mix(in srgb,var(--acc) 14%,transparent);border-color:var(--acc);transition:none}
+  .sonraki.ana a{-webkit-tap-highlight-color:transparent}
+  .sonraki.ana a:active::before{background:var(--acc)}
+  .yay-oge b{transition:transform .12s}
+  .yay-oge:active b{transform:scale(.9)}
+  .yay-oge:active span{background:color-mix(in srgb,var(--acc) 16%,var(--bg))}
+}
+/* dokunma ayarlari */
+html,.sheet__panel{touch-action:manipulation}
+.fab,.yay-oge,summary,button,.sheet .satir,.mkapat,.cdd{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* kucuk hedefler */
+html.m-kuran article>p.cum>a[href^="https://"]{padding-block:.76em}
+p.mad.kn a{min-height:44px}
+/* geri dugmesi basligi kesilirken ... */
+.mgeri .mgt{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* kn-satir sayaclari */
+a.kn-satir strong{white-space:nowrap}a.kn-satir .ki{display:inline-block;margin-right:1.1em}a.kn-satir .ki:last-child{margin-right:0}
+/* neredeyim: dar ekranda EN/PT iki satir */
+@media (max-width:380px){
+html:is([lang=en],[lang|=pt]) .nere{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;column-gap:10px;row-gap:2px}
+html:is([lang=en],[lang|=pt]) .nere b{grid-column:1;grid-row:1;max-width:none;font-size:11px;line-height:1.15;letter-spacing:.02em}
+html:is([lang=en],[lang|=pt]) .nere i{display:none}
+html:is([lang=en],[lang|=pt]) .nere span{grid-column:1;grid-row:2;line-height:1.15}
+html:is([lang=en],[lang|=pt]) .nere em.say{grid-column:2;grid-row:1/span 2}
+html:is([lang=en],[lang|=pt]) .nere:has(i.bos) b{font-size:13px}
+}
