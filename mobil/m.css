@@ -361,7 +361,7 @@ article:has(>nav.kapi)>h1::before{content:"";display:block;width:40px;height:40p
   background:radial-gradient(circle at 50% 0,var(--ink) 0 3.5px,transparent 4px)}
 
 /* On dört satır tek düz liste: üç grubun sonuna (kitaplar | haritalar | Kur'ân-Hadis | araçlar) biraz daha boşluk — etiket yok, yalnız ritim */
-nav.kapi>p:nth-child(3),nav.kapi>p:nth-child(10),nav.kapi>p:nth-child(12){margin-bottom:22px}
+nav.kapi>p:nth-child(3),nav.kapi>p:nth-child(11),nav.kapi>p:nth-child(13){margin-bottom:22px}
 
 /* Ana liste: her satırın sağında, ayrıntı listelerindeki (details.kayit) ile aynı altın "›" — "dokun, gir" ipucu */
 nav.kapi p>a{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}
@@ -1011,3 +1011,18 @@ details.kayit[data-duz]>summary>.ozet{display:block;white-space:normal;overflow:
 html.m-zoom main{box-sizing:border-box;width:var(--vvw);max-width:var(--vvw);margin-left:var(--vvx);margin-right:0;overflow-wrap:break-word}
 html.m-zoom main img,html.m-zoom main table,html.m-zoom main pre{max-width:100%}
 html.m-zoom .fab{display:none}
+
+/* ===== 15. tur, ikinci yığın (arama ve yükleme) ===== */
+p.cum.ref>span{line-height:1.95}
+p.cum.ref>span>span.ay{display:inline;margin:0;padding:0;white-space:nowrap}
+p.cum.ref>span a{display:inline-block;padding:.05em .22em;margin:0 -.12em;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:.22em;color:var(--ink)}
+p.cum.ref>span a:active{background:color-mix(in srgb,var(--acc) 20%,transparent)}
+p.mad.sat>.kun{display:block;margin-top:.3em;font:600 12.5px/1.3 var(--ui);letter-spacing:.05em;font-variant-numeric:tabular-nums;color:var(--ink2)}
+p.mad.sat>.kun+.ac{margin-top:.15em}
+details.kayit>summary+p.cum:has(>a[href*="/dizin/"]){margin:.15em 0 .7em;font:400 14px/1.5 var(--ui);color:var(--ink2);text-wrap:balance}
+details.kayit>summary+p.cum>a[href*="/dizin/"]{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0;padding:0 .15em;white-space:nowrap;color:var(--ink)}
+article.m-ak:not(.m-ak-ok)>section>h2{margin:0;padding:.6em 0;font:700 1.12em/1.2 var(--font);letter-spacing:0;text-transform:none;color:var(--ink);min-height:56.6px;box-sizing:border-box;display:flex;align-items:center}
+article.m-ak:not(.m-ak-ok)>section>h2::before{content:none}
+
+/* d-nb: <d-nb> içeren bağlantıda boşluk kaybolmasın */
+p.mad>a:first-child:has(>d-nb){display:block;width:fit-content;max-width:100%;box-sizing:border-box;min-height:44px;padding-block:.55em .5em}
