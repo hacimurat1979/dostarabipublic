@@ -30,9 +30,9 @@
   function ui(k) { var kk = k === "kis" && KIS[kitapYolu()]; if (kk) return kk[dil()]; var d = UI[dil()]; return d[k] !== undefined ? d[k] : UI2[dil()][k]; }
   function sonAd() { return dil() === "pt" && /^(fusus|miskat)$/.test(kitapYolu() || "") ? "Próximo" : ui("son"); }   // Engaste ve Hadith eril
   var UI2 = {
-    tr: { aramaHata: "Başlık dizinini şu an okuyamadık (bağlantı yok olabilir). Bu, sonuç olmadığı anlamına gelmiyor; bağlantı gelince kendiliğinden yeniden deneriz; istersen şimdi de deneyebilirsin.", ay: "Ayet",  ana: "Ana sayfa", bol: "Bölümler", onc: "Önceki", son: "Sonraki", basa: "Başa dön", ac: "Tümünü aç", kp: "Tümünü kapat", ph2: "Bu sayfada ara…", gec: "Geç", dh: "daha fazla", kaldBas: "Son okuduklarım", bura: "şu an buradasın", zsn: "şu an", bug: "bugün", dun: "dün", gunO: "%d gün önce", gh: "geçen hafta", hfO: "%d hafta önce", devEt: "Kaldığın yerden devam et", cdAd: "Çevrimdışı okuma", cdNot: "İndirdiğin bölümler bağlantı olmadan açılır. Paketler yalnız şu anki dilde (%s) iner ve yalnız bu cihazda saklanır; hiçbir yere gönderilmez. İlk indirmede ortak kabuk dosyaları (≈ 1,3 MB) da iner.", cdBag: "Bağlantı var", cdBagYok: "Bağlantı yok", cdSayfaVar: "Bu sayfa bu cihazda kayıtlı", cdSayfaYok: "Bu sayfa bu cihazda kayıtlı değil", cdListeYok: "Paket listesi okunamadı (bağlantı yok olabilir).", cdDesteksiz: "Bu tarayıcı çevrimdışı kaydı desteklemiyor.", cdYok: "İndirilmedi", cdVar: "İndirildi", cdHazir: "Hazır", cdEski: "Güncelleme var", cdIniyor: "İniyor", cdSayfa: "sayfa", ind: "İndir", dur: "Durdur", kal: "Kaldır", gnc: "Güncelle", cdHataYer: "Cihazda yeterli yer yok.", cdHataAg: "İndirme yarım kaldı (bağlantı). Tekrar dokun, kaldığı yerden sürer.", cdHataBasla: "İndirme başlayamadı (bağlantı yok ya da çok zayıf). Bağlantı gelince tekrar dokun.", tekrar: "Yeniden dene", cdYarim: "Yarım kaldı", cdSurd: "Sürdür", cdSira: "Bir paket iniyor; bittiğinde ya da Durdur düğmesine dokunduğunda öbürünü indirebilirsin.", cdPbol: "Bölümler (Esmâ, Terimler, Sırlar, Sorular, Hâller, Menziller, Ontoloji, Hadis konuları, Hocalar…)", cdPfus: "Füsûsü'l-Hikem", cdPmis: "Mişkâtü'l-Envâr", cdPkur: "Kur'ân-ı Kerîm", cdPfut: "Fütûhât-ı Mekkiyye", kis: "Tüm kısımlar", araniyor: "Aranıyor…", nSonuc: "%d sonuç", ilk30: "%d sonuç · ilk 30", sahneYok: "Bu sahne telefon görünümünde yok; geniş ekran sürümünde açılıyor.", yaz: "Yaz", arKap: "Yalnız başlıklarda arar (metin içinde aramaz). Aranan yerler: ", sonuc2: "Sonuç yok. Burada yalnız başlıklarda arıyoruz, metin içinde aramıyoruz; başka bir yazılışı ya da Bölümler'i deneyebilirsin.", dk: "≈ %d dk" },
-    en: { aramaHata: "We couldn't read the title index just now (you may be offline). That doesn't mean there are no results; we'll try again on our own when the connection returns, or you can try now.", ay: "Verses", ana: "Home", bol: "Sections", onc: "Previous", son: "Next", basa: "Back to top", ac: "Expand all", kp: "Collapse all", ph2: "Search this page…", gec: "Skip", dh: "more", kaldBas: "Recently read", bura: "you are here", zsn: "now", bug: "today", dun: "yesterday", gunO: "%d days ago", gh: "last week", hfO: "%d weeks ago", devEt: "Continue where you left off", cdAd: "Offline reading", cdNot: "Sections you download open without a connection. Packs download in the current language only (%s) and stay on this device; nothing is sent anywhere. The first download also fetches the shared shell files (≈ 1.3 MB).", cdBag: "Online", cdBagYok: "Offline", cdSayfaVar: "This page is saved on this device", cdSayfaYok: "This page is not saved on this device", cdListeYok: "Could not read the pack list (you may be offline).", cdDesteksiz: "This browser does not support offline saving.", cdYok: "Not downloaded", cdVar: "Downloaded", cdHazir: "Ready", cdEski: "Update available", cdIniyor: "Downloading", cdSayfa: "pages", ind: "Download", dur: "Stop", kal: "Remove", gnc: "Update", cdHataYer: "Not enough space on this device.", cdHataAg: "The download stopped midway (connection). Tap again to resume.", cdHataBasla: "The download couldn't start (no connection, or a very weak one). Tap again once you're connected.", tekrar: "Try again", cdYarim: "Paused", cdSurd: "Resume", cdSira: "One package is downloading; once it finishes or you tap Stop, you can start another.", cdPbol: "Sections (Names, Terms, Mysteries, Questions, States, Mansions, Ontology, Hadith topics, Teachers…)", cdPfus: "Fusus al-Hikam", cdPmis: "Mishkat al-Anwar", cdPkur: "The Qur'an", cdPfut: "al-Futuhat al-Makkiyya", kis: "All parts", araniyor: "Searching…", nSonuc: "%d results", ilk30: "%d results · first 30", sahneYok: "This scene is not in the phone view; it opens in the wide-screen version.", yaz: "Write", arKap: "Searches titles only, not the text. Searched places: ", sonuc2: "No results. We search titles only, not the text; you could try another spelling or the Sections list.", dk: "≈ %d min" },
-    pt: { aramaHata: "Não conseguimos ler o índice de títulos agora (talvez sem conexão). Isso não significa que não há resultados; tentaremos de novo sozinhos quando a conexão voltar, ou você pode tentar agora.", ay: "Versículos", ana: "Página inicial", bol: "Seções", onc: "Anterior", son: "Próxima", basa: "Voltar ao topo", ac: "Abrir todos", kp: "Fechar todos", ph2: "Buscar nesta página…", gec: "Pular", dh: "mais", kaldBas: "Lidos recentemente", bura: "você está aqui", zsn: "agora", bug: "hoje", dun: "ontem", gunO: "há %d dias", gh: "semana passada", hfO: "há %d semanas", devEt: "Continue de onde parou", cdAd: "Leitura offline", cdNot: "As seções que você baixar abrem sem conexão. Os pacotes baixam só no idioma atual (%s) e ficam apenas neste dispositivo; nada é enviado a lugar nenhum. O primeiro download também traz os arquivos comuns da interface (≈ 1,3 MB).", cdBag: "Online", cdBagYok: "Offline", cdSayfaVar: "Esta página está salva neste dispositivo", cdSayfaYok: "Esta página não está salva neste dispositivo", cdListeYok: "Não foi possível ler a lista de pacotes (talvez sem conexão).", cdDesteksiz: "Este navegador não suporta salvamento offline.", cdYok: "Não baixado", cdVar: "Baixado", cdHazir: "Pronto", cdEski: "Atualização disponível", cdIniyor: "Baixando", cdSayfa: "páginas", ind: "Baixar", dur: "Parar", kal: "Remover", gnc: "Atualizar", cdHataYer: "Sem espaço suficiente no dispositivo.", cdHataAg: "O download parou no meio (conexão). Toque de novo para continuar.", cdHataBasla: "O download não conseguiu começar (sem conexão ou conexão muito fraca). Toque de novo quando estiver conectado.", tekrar: "Tentar de novo", cdYarim: "Interrompido", cdSurd: "Retomar", cdSira: "Um pacote está sendo baixado; quando terminar ou você tocar em Parar, poderá baixar outro.", cdPbol: "Seções (Nomes, Termos, Mistérios, Perguntas, Estados, Mansões, Ontologia, temas de hadith, Mestres…)", cdPfus: "Fusus al-Hikam", cdPmis: "Mishkat al-Anwar", cdPkur: "O Alcorão", cdPfut: "al-Futuhat al-Makkiyya", kis: "Todas as partes", araniyor: "Buscando…", nSonuc: "%d resultados", ilk30: "%d resultados · 30 primeiros", sahneYok: "Esta cena não está na visualização do celular; ela abre na versão para tela grande.", yaz: "Escrever", arKap: "Busca apenas nos títulos, não no texto. Locais buscados: ", sonuc2: "Sem resultados. Buscamos apenas nos títulos, não no texto; você pode tentar outra grafia ou a lista de Seções.", dk: "≈ %d min" }
+    tr: { aramaHata: "Başlık dizinini şu an okuyamadık (bağlantı yok olabilir). Bu, sonuç olmadığı anlamına gelmiyor; bağlantı gelince kendiliğinden yeniden deneriz; istersen şimdi de deneyebilirsin.", ay: "Ayet",  ana: "Ana sayfa", bol: "Bölümler", onc: "Önceki", son: "Sonraki", basa: "Başa dön", ac: "Tümünü aç", kp: "Tümünü kapat", ph2: "Bu sayfada ara…", gec: "Geç", dh: "daha fazla", kaldBas: "Son okuduklarım", bura: "şu an buradasın", zsn: "şu an", bug: "bugün", dun: "dün", gunO: "%d gün önce", gh: "geçen hafta", hfO: "%d hafta önce", devEt: "Kaldığın yerden devam et", cdAd: "Çevrimdışı okuma", cdNot: "İndirdiğin bölümler bağlantı olmadan açılır. Paketler yalnız şu anki dilde (%s) iner ve yalnız bu cihazda saklanır; hiçbir yere gönderilmez. İlk indirmede ortak kabuk dosyaları (≈ 1,3 MB) da iner.", cdBag: "Bağlantı var", cdBagYok: "Bağlantı yok", cdSayfaVar: "Bu sayfa bu cihazda kayıtlı", cdSayfaYok: "Bu sayfa bu cihazda kayıtlı değil", cdListeYok: "Paket listesi okunamadı (bağlantı yok olabilir).", cdDesteksiz: "Bu tarayıcı çevrimdışı kaydı desteklemiyor.", cdYok: "İndirilmedi", cdVar: "İndirildi", cdHazir: "Hazır", cdEski: "Güncelleme var", cdIniyor: "İniyor", cdSayfa: "sayfa", ind: "İndir", dur: "Durdur", kal: "Kaldır", gnc: "Güncelle", cdHataYer: "Cihazda yeterli yer yok.", cdHataAg: "İndirme yarım kaldı (bağlantı). Tekrar dokun, kaldığı yerden sürer.", cdHataBasla: "İndirme başlayamadı (bağlantı yok ya da çok zayıf). Bağlantı gelince tekrar dokun.", tekrar: "Yeniden dene", cdYarim: "Yarım kaldı", cdSurd: "Sürdür", cdSira: "Bir paket iniyor; bittiğinde ya da Durdur düğmesine dokunduğunda öbürünü indirebilirsin.", cdPbol: "Bölümler (Esmâ, Terimler, Sırlar, Sorular, Hâller, Menziller, Ontoloji, Hadis konuları, Hocalar…)", cdPfus: "Füsûsü'l-Hikem", cdPmis: "Mişkâtü'l-Envâr", cdPkur: "Kur'ân-ı Kerîm", cdPfut: "Fütûhât-ı Mekkiyye", kis: "Tüm kısımlar", araniyor: "Aranıyor…", nSonuc: "%d sonuç", ilk30: "%d sonuç · ilk 30", kokNot: "Kök olarak da aradık: %s", sahneYok: "Bu sahne telefon görünümünde yok; geniş ekran sürümünde açılıyor.", yaz: "Yaz", arKap: "Yalnız başlıklarda arar (metin içinde aramaz). Aranan yerler: ", sonuc2: "Sonuç yok. Burada yalnız başlıklarda arıyoruz, metin içinde aramıyoruz; başka bir yazılışı ya da Bölümler'i deneyebilirsin.", dk: "≈ %d dk" },
+    en: { aramaHata: "We couldn't read the title index just now (you may be offline). That doesn't mean there are no results; we'll try again on our own when the connection returns, or you can try now.", ay: "Verses", ana: "Home", bol: "Sections", onc: "Previous", son: "Next", basa: "Back to top", ac: "Expand all", kp: "Collapse all", ph2: "Search this page…", gec: "Skip", dh: "more", kaldBas: "Recently read", bura: "you are here", zsn: "now", bug: "today", dun: "yesterday", gunO: "%d days ago", gh: "last week", hfO: "%d weeks ago", devEt: "Continue where you left off", cdAd: "Offline reading", cdNot: "Sections you download open without a connection. Packs download in the current language only (%s) and stay on this device; nothing is sent anywhere. The first download also fetches the shared shell files (≈ 1.3 MB).", cdBag: "Online", cdBagYok: "Offline", cdSayfaVar: "This page is saved on this device", cdSayfaYok: "This page is not saved on this device", cdListeYok: "Could not read the pack list (you may be offline).", cdDesteksiz: "This browser does not support offline saving.", cdYok: "Not downloaded", cdVar: "Downloaded", cdHazir: "Ready", cdEski: "Update available", cdIniyor: "Downloading", cdSayfa: "pages", ind: "Download", dur: "Stop", kal: "Remove", gnc: "Update", cdHataYer: "Not enough space on this device.", cdHataAg: "The download stopped midway (connection). Tap again to resume.", cdHataBasla: "The download couldn't start (no connection, or a very weak one). Tap again once you're connected.", tekrar: "Try again", cdYarim: "Paused", cdSurd: "Resume", cdSira: "One package is downloading; once it finishes or you tap Stop, you can start another.", cdPbol: "Sections (Names, Terms, Mysteries, Questions, States, Mansions, Ontology, Hadith topics, Teachers…)", cdPfus: "Fusus al-Hikam", cdPmis: "Mishkat al-Anwar", cdPkur: "The Qur'an", cdPfut: "al-Futuhat al-Makkiyya", kis: "All parts", araniyor: "Searching…", nSonuc: "%d results", ilk30: "%d results · first 30", kokNot: "Also searched as stem: %s", sahneYok: "This scene is not in the phone view; it opens in the wide-screen version.", yaz: "Write", arKap: "Searches titles only, not the text. Searched places: ", sonuc2: "No results. We search titles only, not the text; you could try another spelling or the Sections list.", dk: "≈ %d min" },
+    pt: { aramaHata: "Não conseguimos ler o índice de títulos agora (talvez sem conexão). Isso não significa que não há resultados; tentaremos de novo sozinhos quando a conexão voltar, ou você pode tentar agora.", ay: "Versículos", ana: "Página inicial", bol: "Seções", onc: "Anterior", son: "Próxima", basa: "Voltar ao topo", ac: "Abrir todos", kp: "Fechar todos", ph2: "Buscar nesta página…", gec: "Pular", dh: "mais", kaldBas: "Lidos recentemente", bura: "você está aqui", zsn: "agora", bug: "hoje", dun: "ontem", gunO: "há %d dias", gh: "semana passada", hfO: "há %d semanas", devEt: "Continue de onde parou", cdAd: "Leitura offline", cdNot: "As seções que você baixar abrem sem conexão. Os pacotes baixam só no idioma atual (%s) e ficam apenas neste dispositivo; nada é enviado a lugar nenhum. O primeiro download também traz os arquivos comuns da interface (≈ 1,3 MB).", cdBag: "Online", cdBagYok: "Offline", cdSayfaVar: "Esta página está salva neste dispositivo", cdSayfaYok: "Esta página não está salva neste dispositivo", cdListeYok: "Não foi possível ler a lista de pacotes (talvez sem conexão).", cdDesteksiz: "Este navegador não suporta salvamento offline.", cdYok: "Não baixado", cdVar: "Baixado", cdHazir: "Pronto", cdEski: "Atualização disponível", cdIniyor: "Baixando", cdSayfa: "páginas", ind: "Baixar", dur: "Parar", kal: "Remover", gnc: "Atualizar", cdHataYer: "Sem espaço suficiente no dispositivo.", cdHataAg: "O download parou no meio (conexão). Toque de novo para continuar.", cdHataBasla: "O download não conseguiu começar (sem conexão ou conexão muito fraca). Toque de novo quando estiver conectado.", tekrar: "Tentar de novo", cdYarim: "Interrompido", cdSurd: "Retomar", cdSira: "Um pacote está sendo baixado; quando terminar ou você tocar em Parar, poderá baixar outro.", cdPbol: "Seções (Nomes, Termos, Mistérios, Perguntas, Estados, Mansões, Ontologia, temas de hadith, Mestres…)", cdPfus: "Fusus al-Hikam", cdPmis: "Mishkat al-Anwar", cdPkur: "O Alcorão", cdPfut: "al-Futuhat al-Makkiyya", kis: "Todas as partes", araniyor: "Buscando…", nSonuc: "%d resultados", ilk30: "%d resultados · 30 primeiros", kokNot: "Também buscado como radical: %s", sahneYok: "Esta cena não está na visualização do celular; ela abre na versão para tela grande.", yaz: "Escrever", arKap: "Busca apenas nos títulos, não no texto. Locais buscados: ", sonuc2: "Sem resultados. Buscamos apenas nos títulos, não no texto; você pode tentar outra grafia ou a lista de Seções.", dk: "≈ %d min" }
   };
   function tema(t) {
     H.setAttribute("data-tema", t === "dark" ? "koyu" : "acik");
@@ -74,7 +74,7 @@
   panel.addEventListener("scroll", fade, { passive: true }); addEventListener("resize", fade);
   if (window.MutationObserver) new MutationObserver(fade).observe(panel, { childList: true, subtree: true });
   function duyuru(v) { var d = el("p", "m-duyuru"); d.setAttribute("role", "status"); v.appendChild(d); return d; }
-  function girdi(i) { i.spellcheck = false; i.setAttribute("autocomplete", "off"); i.setAttribute("autocapitalize", "off"); i.setAttribute("enterkeyhint", "search"); return i; }
+  function girdi(i) { i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); i.blur(); } }); i.spellcheck = false; i.setAttribute("autocomplete", "off"); i.setAttribute("autocapitalize", "off"); i.setAttribute("enterkeyhint", "search"); return i; }
   function arka(v) { [].forEach.call(document.body.children, function (c) { if (c === sh || c === fab || c.tagName === "SCRIPT") return; if (v) c.setAttribute("inert", ""); else c.removeAttribute("inert"); }); }
   function tip(s) { return typeof s === "string" ? s.replace(/(\p{L})'(\p{L})/gu, "$1\u2019$2") : s; }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = tip(x); return e; }
@@ -94,7 +94,7 @@
     if (id === "kald") kaldView(); else if (id === "cd") cdCiz(true);
     if (id === "ara" || id === "kis") dizinBaslat();
     [].forEach.call(panel.children, function (v) { v.classList.toggle("on", v.getAttribute("data-view") === id); });
-    var BAS = { ara: "ara", icin: "icin", bol: "bol", kis: "kis", kald: "kaldBas", cd: "cdAd", gor: "gor", dil: "dil" };
+    var BAS = { ara: "ara", icin: "icin", bol: "bol", kis: "kis", kald: "kald", cd: "cdAd", gor: "gor", dil: "dil" };
     if (BAS[id] && ui(BAS[id])) { mg.hidden = false; mtb.hidden = true; mg.textContent = ""; var ok = el("i", "mgok"); ok.setAttribute("aria-hidden", "true"); mg.appendChild(ok); mg.appendChild(el("span", "mgt", ui(BAS[id]))); mg.setAttribute("aria-label", ui("geri").replace(/^\S+\s/, "") + ": " + ui(BAS[id])); } else { mg.hidden = true; mtb.hidden = false; }
     panel.scrollTop = 0; var i = panel.querySelector(".on input"); if (i) i.focus(); else if (sh.classList.contains("acik")) { (id === "ana" ? (geriYon && oOdak && oOdak.isConnected ? oOdak : mk) : (mg.hidden ? mk : mg)).focus({ preventScroll: true }); } fade();
   }
@@ -117,6 +117,15 @@
   var dizinBekleyen = [], dizinBasladi = false;
   function dizinIste(cb) { if (dizin) return cb(dizin); dizinBekleyen.push(cb); }
   function dizinBaslat() { if (dizinBasladi) return; dizinBasladi = true; dizinYukle(function (d, h) { if (h) dizinBasladi = false; dizinBekleyen.splice(0).forEach(function (f) { f(d, h); }); }); }
+  // Çekim eki payı: yazılan sözcük başlıktaki halinden uzunsa (kalpte, hearts, corações) kök adayları üretilir. Yalnız tam eşleşmenin ARDINA, ayrı bir notla eklenir.
+  function koklar(s) {
+    var d = dil(), o = [], g = {}, ALT = { b: "p", d: "t", g: "k" };
+    function ekle(x) { if (x.length >= 3 && x !== s && !g[x]) { g[x] = 1; o.push(x); } }
+    if (d === "tr") { var mn = Math.max(4, Math.ceil(s.length * 0.55)); for (var n = 1; n <= 6 && s.length - n >= mn; n++) { var k = s.slice(0, -n); ekle(k); if (ALT[k.slice(-1)]) ekle(k.slice(0, -1) + ALT[k.slice(-1)]); } }
+    else if (d === "pt") { if (/(oes|aes|aos)$/.test(s)) ekle(s.slice(0, -3) + "ao"); if (/ais$/.test(s)) ekle(s.slice(0, -3) + "al"); if (/es$/.test(s)) ekle(s.slice(0, -2)); if (/s$/.test(s)) ekle(s.slice(0, -1)); }
+    else { if (/ies$/.test(s)) ekle(s.slice(0, -3) + "y"); if (/es$/.test(s)) ekle(s.slice(0, -2)); if (/s$/.test(s)) ekle(s.slice(0, -1)); }
+    return o;
+  }
   var SIRA = ["futuhat", "fusus", "miskat", "esma", "terimler", "sirlar", "sorular", "ontoloji", "kavram", "menziller", "hal", "hocalar", "eser-agi", "kuran", "hadis"];
   var ROM_ = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII"], KONUM = { tr: ["Cilt", "Kısım"], en: ["Volume", "Part"], pt: ["Volume", "Parte"] };
   var KITAP_NO = { fusus: { tr: "Fass", en: "Bezel", pt: "Engaste" }, miskat: { tr: "Hadis", en: "Hadith", pt: "Hadith" } };
@@ -174,7 +183,7 @@
         var bu = e.yol === location.pathname, r = el("a", bu ? "bu" : ""); r.href = bu ? "#" : e.yol + "?y0=" + e.y;
         if (bu) r.addEventListener("click", function (ev) { ev.preventDefault(); kapat(); });
         r.appendChild(el("b", "", e.baslik)); var sm = el("small"), et = [bolEtiket(e.yol), pctYaz(e.p)].filter(Boolean).join(" · ");
-        sm.appendChild(el("span", "", et + (bu ? " · " + ui("bura") : ""))); sm.appendChild(el("span", "", zamanYaz(e.t))); r.appendChild(sm);
+        sm.appendChild(el("span", "", et + (bu ? " · " + ui("bura") : ""))); if (!bu) sm.appendChild(el("span", "", zamanYaz(e.t))); r.appendChild(sm);
         var cb = el("div", "cb"), i = el("i"); i.style.width = e.p + "%"; cb.appendChild(i); r.appendChild(cb); l.appendChild(r);
       });
       v.appendChild(l);
@@ -328,24 +337,36 @@
         dizinIste(function (d, h) {
           if (my !== sira) return;   // eski sorgunun geç kalan yanıtı
           out.innerHTML = ""; dy.textContent = "";
-          var tam = [], bas = [], ic = [];
-          d.forEach(function (p) {
-            var t = p[3], k = t.indexOf(s); if (k < 0) return;
-            if (t === s || t.replace(/\s*\(.*$/, "") === s) tam.push(p);
-            else if (k === 0 || /[\s\d(\-–]/.test(t.charAt(k - 1))) bas.push(p); else ic.push(p);
-          });
           function rk(p) { var n = SIRA.indexOf(p[2]); return n < 0 ? 99 : n; }
           function sirala(a, b) { return a[3].length - b[3].length || rk(a) - rk(b); }
-          tam.sort(sirala); bas.sort(sirala); ic.sort(sirala);
-          var tum = tam.concat(bas, ic), liste = tum.slice(0, 30);
-          dy.textContent = liste.length ? (tum.length > 30 ? ui("ilk30") : ui("nSonuc")).replace("%d", tum.length) : ui(h ? "aramaHata" : "sonuc2");
-          if (liste.length) out.appendChild(el("p", "not say", (tum.length > 30 ? ui("ilk30") : ui("nSonuc")).replace("%d", tum.length)));
-          liste.forEach(function (p) { var a = satir(p[1], konumAd(p), null, p[0]); try { vurgula(a.firstChild, s); } catch (e) {} out.appendChild(a); });
+          function bul(q) {
+            var tam = [], bas = [], ic = [];
+            d.forEach(function (p) {
+              var t = p[3], k = t.indexOf(q); if (k < 0) return;
+              if (t === q || t.replace(/\s*\(.*$/, "") === q) tam.push(p);
+              else if (k === 0 || /[\s\d(\-–]/.test(t.charAt(k - 1))) bas.push(p); else ic.push(p);
+            });
+            tam.sort(sirala); bas.sort(sirala); ic.sort(sirala); return tam.concat(bas, ic);
+          }
+          var tum = bul(s), ek = [], kk = [];
+          if (tum.length < 30) {
+            var tut = []; koklar(s).sort(function (a, b) { return a.length - b.length; }).forEach(function (k) { if (!tut.some(function (t) { return k.indexOf(t) === 0; })) tut.push(k); });   // "kalbi" zaten "kalb"ın içinde: yalnız en kısa kökler
+            tut.forEach(function (k) { var n = 0; bul(k).forEach(function (p) { if (tum.indexOf(p) < 0 && !ek.some(function (x) { return x[0] === p; })) { ek.push([p, k]); n++; } }); if (n) kk.push(k); });
+          }
+          function kokYaz(k) { var x = ek.filter(function (e) { return e[1] === k; })[0], e = el("span", "", x[0][1]); try { vurgula(e, k); } catch (z) {} var m = e.querySelector("mark"); return "“" + (m ? m.textContent : k).toLocaleLowerCase(dil()) + "…”"; }
+          var toplam = tum.length + ek.length, liste = tum.concat(ek.map(function (x) { return x[0]; })).slice(0, 30);
+          dy.textContent = liste.length ? (toplam > 30 ? ui("ilk30") : ui("nSonuc")).replace("%d", toplam) : ui(h ? "aramaHata" : "sonuc2");
+          if (liste.length) out.appendChild(el("p", "not say", (toplam > 30 ? ui("ilk30") : ui("nSonuc")).replace("%d", toplam)));
+          liste.forEach(function (p, ix) {
+            if (ek.length && ix === tum.length) out.appendChild(el("p", "not say kok" + (tum.length ? "" : " yal"), ui("kokNot").replace("%s", kk.map(kokYaz).join(", "))));
+            var a = satir(p[1], konumAd(p), null, p[0]); try { vurgula(a.firstChild, ix < tum.length ? s : ek[ix - tum.length][1]); } catch (e) {} out.appendChild(a);
+          });
           if (!liste.length) { out.appendChild(el("p", "not bos" + (h ? " hata" : ""), ui(h ? "aramaHata" : "sonuc2"))); if (h) { var yt = el("button", "cdd bosgit", ui("tekrar")); yt.type = "button"; yt.addEventListener("click", function () { i.dispatchEvent(new Event("input")); }); out.appendChild(yt); } out.appendChild(bosGit()); } else if (h) out.appendChild(el("p", "not", ui("aramaHata")));
         });
       });
       addEventListener("online", function () { if (i.isConnected && out.querySelector(".hata")) i.dispatchEvent(new Event("input")); });
       v.appendChild(i); v.appendChild(out); var dy = duyuru(v);
+      out.addEventListener("touchmove", function () { if (document.activeElement === i) i.blur(); }, { passive: true });   // sonuçları sürüklerken klavye iner
       try {
         var son = JSON.parse(sessionStorage.getItem(ANAHTAR) || "null");
         if (son && son.d === dil() && Date.now() - son.t < 1800000) { i.value = son.q; i.dispatchEvent(new Event("input")); setTimeout(function () { try { i.select(); } catch (x) {} }, 60); }
@@ -356,14 +377,14 @@
       if (!hs.length) v.appendChild(el("p", "not", ui("icinYok")));
       var sat = [];
       if (hs.length > 12) {   // uzun liste: yalnız kayıt adlarında süz
-        var f = girdi(el("input")); f.type = "search"; f.placeholder = ui("ph2"); f.setAttribute("aria-label", ui("ph2"));
+        var f = girdi(el("input")); f.type = "search"; var AY = { tr: { ph: "Ayet numarası yaz (örn. 255)…", git: "Bu ayete git" }, en: { ph: "Type a verse number (e.g. 255)…", git: "Go to this verse" }, pt: { ph: "Digite o número do versículo (ex.: 255)…", git: "Ir para este versículo" } }[dil()]; f.placeholder = document.querySelector("details.ayetg") ? AY.ph : ui("ph2"); f.setAttribute("aria-label", f.placeholder);
         var git = null, dy = duyuru(v);
         f.addEventListener("input", function () {
           var q = f.value.trim().toLocaleLowerCase(dil()); sat.forEach(function (x) { x[0].style.display = !q || x[1].indexOf(q) > -1 ? "" : "none"; });
           dy.textContent = q ? ui("nSonuc").replace("%d", sat.filter(function (x) { return x[0].style.display !== "none"; }).length) : "";
           if (git) { git.parentNode && git.parentNode.removeChild(git); git = null; }
           var h = /^\d+$/.test(q) && document.querySelector("details.ayetg") && document.getElementById("a" + q);   // sûre sayfasında "142" yazınca doğrudan o ayete git
-          if (h) { git = satir(ui("ay") + " " + q, "→", function () { for (var d = h.closest("details"); d; d = d.parentNode && d.parentNode.closest ? d.parentNode.closest("details") : null) d.open = true; kapat(); setTimeout(function () { h.scrollIntoView(); }, 60); }); v.insertBefore(git, f.nextSibling); }
+          if (h) { git = satir(ui("ay") + " " + q, AY.git, function () { for (var d = h.closest("details"); d; d = d.parentNode && d.parentNode.closest ? d.parentNode.closest("details") : null) d.open = true; kapat(); setTimeout(function () { h.scrollIntoView(); }, 60); }); v.insertBefore(git, f.nextSibling); }
         });
         v.appendChild(f);
       }
@@ -406,7 +427,7 @@
       var yb = []; function fsNow() { return parseInt(getComputedStyle(H).getPropertyValue("--fs"), 10); }
       function sinir() { var n = fsNow(); yb[0].setAttribute("aria-disabled", String(n <= 18)); yb[1].setAttribute("aria-disabled", String(n >= 26)); }
       [["A−", -2], ["A+", 2]].forEach(function (x) { var b = el("button", "", x[0]); b.type = "button"; b.setAttribute("aria-label", ui("yazi") + " " + x[0]); yb.push(b); b.addEventListener("click", function () { if (b.getAttribute("aria-disabled") === "true") return; var a = yerTut(); yazi(fsNow() + x[1]); if (a) a(); cur.textContent = fsNow() + " px"; sinir(); }); r.appendChild(b); });
-      var cur = el("span", "not", parseInt(getComputedStyle(H).getPropertyValue("--fs"), 10) + " px"); cur.style.alignSelf = "center"; r.appendChild(cur); v.appendChild(r);
+      var cur = el("span", "not", parseInt(getComputedStyle(H).getPropertyValue("--fs"), 10) + " px"); cur.style.alignSelf = "center"; cur.setAttribute("role", "status"); r.appendChild(cur); v.appendChild(r);
       sinir(); var orn = el("p", "ornek", TM[dil()].ornek); orn.setAttribute("aria-hidden", "true"); v.appendChild(orn);
       v.appendChild(el("p", "not", TM[dil()].tema)); var t = el("div", "ikili");
       [["light", TM[dil()].acik], ["dark", TM[dil()].koyu], ["auto", TM[dil()].oto]].forEach(function (x) {
@@ -472,6 +493,7 @@
       dh: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="6" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="18" cy="12" r="1.8" fill="currentColor"/></svg>'
     };
     var dh = ui("dh"); dh = dh.charAt(0).toLocaleUpperCase(dil() === "tr" ? "tr" : undefined) + dh.slice(1);
+    mtb.textContent = dh;   // yay "Daha fazla" ile açılan liste kendi adını taşır
     var ogeler = [["ara", ui("ara"), function () { ac("ara"); }], ["icin", ui("icin"), function () { ac("icin"); }], ["bol", ui("bol"), function () { ac(); bolAc(); }], ["dh", dh, function () { ac(); }]];
     yayScrim = el("div", "yay-scrim"); yayScrim.addEventListener("click", function () { yayKapat(true); });
     yayEl = el("nav", "yay-yay"); yayEl.setAttribute("aria-label", ui("menu"));
@@ -775,8 +797,8 @@
     var L = dil(); if (L === "tr") return; var k = L === "en" ? 1 : 2;
     var art = document.querySelector("article"); if (!art) return;
     var w = document.createTreeWalker(art, NodeFilter.SHOW_TEXT), n, liste = [];
-    while ((n = w.nextNode())) if (n.nodeValue.indexOf("erişemedik") > -1 || n.nodeValue.indexOf("okumadık") > -1 || n.nodeValue.indexOf("kayda göre") > -1 || n.nodeValue.indexOf("Eser Ağı sayfası") > -1) liste.push(n);
-    liste.forEach(function (t) { var v = t.nodeValue; CEK.forEach(function (c) { if (v.indexOf(c[0]) > -1) v = v.replace(c[0], c[k]); }); t.nodeValue = v; });
+    while ((n = w.nextNode())) if (n.nodeValue.indexOf("erişemedik") > -1 || n.nodeValue.indexOf("okumadık") > -1 || n.nodeValue.indexOf("okuyamadık") > -1 || n.nodeValue.indexOf("kayda göre") > -1 || n.nodeValue.indexOf("Eser Ağı sayfası") > -1) liste.push(n);
+    liste.forEach(function (t) { var v = t.nodeValue.replace(/[\u2019\u2018]/g, "'"); CEK.forEach(function (c) { if (v.indexOf(c[0]) > -1) v = v.replace(c[0], c[k]); }); t.nodeValue = v; });
   }
   function siraNo() {
     var art = document.querySelector("article"); if (!art) return;
@@ -827,15 +849,25 @@
   }
   function alintiIsaret() {
     [].forEach.call(document.querySelectorAll("article p.cum"), function (p) {
-      var ac = false;   // önceki cümle kapanmamış bir “ ile bittiyse bu cümle alıntının devamıdır
+      var ac = false, grup = [];
+      function bitir() {
+        if (!grup.length) return;
+        var T = 0, Q = 0, E = 0, G = grup[grup.length - 1], son = G.t;
+        grup.forEach(function (g) { T += g.t.length; Q += g.q; E += g.n; });
+        var k = son.lastIndexOf("\u201d"), em = G.s.querySelectorAll(":scope>em"), sk = "", x = em.length ? em[em.length - 1].nextSibling : null;
+        while (x) { sk += x.textContent; x = x.nextSibling; }
+        sk = sk.trim(); var kuyruk = (em.length && sk.length < (k < 0 ? 1e9 : son.length - k - 1) ? sk : k < 0 ? "" : son.slice(k + 1)).replace(/\(\s*(?:s|p|pp)\.?[\s\u00a0]*[\d\u2013\-, ]+\)/g, "").replace(/^[\s.,;]+|[\s.,;]+$/g, "");
+        if (T >= 90 && (E / T > .6 || Q / T > .6) && (kuyruk.length <= 80 || Math.max(E, Q) / T >= .75)) grup.forEach(function (g) { g.s.classList.add("al"); });
+        grup = [];
+      }
       [].forEach.call(p.querySelectorAll(":scope>span"), function (s) {
-        var t = s.textContent.trim(), inq = ac, q = 0, i, c;
+        var t = s.textContent.trim(), inq = ac, q = 0, i, c, n = 0;
         for (i = 0; i < t.length; i++) { c = t.charAt(i); if (c === "\u201c") inq = true; else if (c === "\u201d") inq = false; else if (c === '"') inq = !inq; else if (inq) q++; }
-        var devam = ac, n = 0; ac = inq;
-        if (!t.length) return;
         [].forEach.call(s.querySelectorAll(":scope>em"), function (e) { n += e.textContent.length; });
-        if ((t.length >= 90 && (n / t.length > .6 || q / t.length > .6)) || (devam && q / t.length > .6)) s.classList.add("al");
+        if (t.length) grup.push({ s: s, t: t, q: q, n: n });
+        ac = inq; if (!ac) bitir();
       });
+      bitir();
     });
   }
   function noktalama() {
@@ -1047,6 +1079,28 @@
       });
     });
     dene(alintiIsaret);
+    dene(function () {   // sûre: grup sonunda "Devamı: Ayet 11–20"
+      var T = { tr: "Devamı", en: "Continue", pt: "Continuar" }[dil()];
+      var gs = [].slice.call(document.querySelectorAll("details.ayetg"));
+      gs.forEach(function (d, i) {
+        var n = gs[i + 1]; if (!n) return;
+        var h = n.querySelector(":scope>summary>h2"); if (!h) return;
+        var b = el("button", "bolum-sonraki"); b.type = "button";
+        b.appendChild(el("span", "", T + ": " + h.textContent));
+        b.addEventListener("click", function () { n.open = true; d.open = false; n.firstElementChild.scrollIntoView({ block: "start" }); });
+        d.insertBefore(b, d.querySelector(":scope>button.bolum-kapat"));
+      });
+    });
+    dene(function () {   // uzun giriş notu: ilk üç cümle açık, gerisi "Notun devamı" altında
+      if (!/(^|\/)(elestiri-arkeolojisi|yolculuk)\/$/.test(location.pathname)) return;
+      var art = document.querySelector("article"); if (!art) return;
+      var p = [].find.call(art.querySelectorAll(":scope>p.cum"), function (e) { return e.textContent.length > 900; });
+      if (p && p.children.length >= 5) {
+        var d = el("details", "m-not"), s = el("summary", "", { tr: "Notun devamı", en: "Rest of the note", pt: "Resto da nota" }[dil()]), q = el("p", "cum");
+        [].slice.call(p.children, 3).forEach(function (x) { q.appendChild(x); });
+        d.appendChild(s); d.appendChild(q); p.parentNode.insertBefore(d, p.nextSibling);
+      }
+    });
     dene(dizinSekme); dene(tabloYap); dene(kunyeAyir);
     // İletişim: kabukta olmayan "Yaz" düğmesi (e-posta adresi düz metin değil; assets/iletisim.js tıklayınca kurar)
     if (/\/iletisim\/(?:(?:en|pt)\/)?$/.test(P)) dene(function () {
@@ -1198,7 +1252,7 @@
   function arapcaIsaretle() {
     [].forEach.call(document.querySelectorAll("article p.cum > span"), function (sp) {
       if (sp.hasAttribute("lang")) return; var t = sp.textContent, ar = (t.match(/[\u0600-\u06FF]/g) || []).length, lat = (t.match(/[A-Za-zÇĞİÖŞÜçğıöşü]/g) || []).length;
-      if (ar > 3 && ar > lat * 2) sp.setAttribute("lang", "ar");
+      if ((ar > 3 && ar > lat * 2) || (ar > 0 && lat === 0 && !/[0-9]/.test(t))) sp.setAttribute("lang", "ar");
     });
   }
   if (/\/hadis\//.test(location.pathname)) H.classList.add("m-hadis");
@@ -1373,7 +1427,7 @@
     var T = { tr: ["Nefs’e dön", "Haritamızda Hayret’ten Nefs’e bir dönüş çiziyoruz; bu bizim okumamız."],
               en: ["Back to the Soul", "On our map we draw a return from Bewilderment to the Soul; this is our reading."],
               pt: ["De volta à Alma", "No nosso mapa traçamos um retorno do Espanto à Alma; esta é a nossa leitura."] }[dil()];
-    var a = el("a", "don-bas"), s = el("span"); a.href = "#nefs";
+    var a = el("a", "don-bas"), s = el("span"); a.href = location.pathname + "#nefs";
     s.appendChild(el("b", "", T[0])); s.appendChild(el("small", "", T[1])); a.appendChild(s);
     var ref = document.querySelector("article > .basa-don") || document.querySelector("article > p.sonraki.ana");
     if (ref) ref.parentNode.insertBefore(a, ref);
@@ -1614,7 +1668,7 @@
     if (!document.querySelector(".acilis") && !ls("dost-m-fabip") && fab && document.body.contains(fab)) {
       var ft = { tr: "Menü, arama ve içindekiler burada", en: "Menu, search and contents are here", pt: "Menu, busca e índice estão aqui" }[L];
       setTimeout(function () {
-        if (document.querySelector(".acilis") || H.classList.contains("yay-acik")) return;
+        if (document.querySelector(".acilis") || H.classList.contains("yay-acik") || sh.classList.contains("acik")) return;
         var fp = el("p", "fab-ip", ft); fp.setAttribute("role", "status"); document.body.appendChild(fp);
         var r = fab.getBoundingClientRect(); fp.style.bottom = (innerHeight - r.bottom + (r.height - 40) / 2) + "px";
         requestAnimationFrame(function () { fp.classList.add("var"); }); ls("dost-m-fabip", "1");

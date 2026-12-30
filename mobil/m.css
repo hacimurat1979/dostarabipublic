@@ -1282,3 +1282,54 @@ html:is([lang=en],[lang|=pt]) .nere:has(i.bos) b{font-size:13px}
 /* grup-basligi-halka-yassi */
 article>section:has(>p.sat):not(.kaynak):not(:first-of-type)>h2::before{display:block;flex:none;width:12px;height:12px;margin:0;background:none}
 article>section:has(>p.sat):not(.kaynak):not(:first-of-type)>h2{margin-top:2.2em}
+
+/* 14. tur (arama-ayarlar): kök notu */
+.sheet__view[data-view=ara] p.say.kok{margin-top:20px;padding-top:14px;border-top:1px dashed var(--kenar,var(--ink2));letter-spacing:.04em;text-transform:none;font-weight:600}
+.sheet__view[data-view=ara] p.say.kok.yal{margin-top:10px;padding-top:0;border-top:0}
+
+/* ---- 19. tur (tarama 14) ---- */
+/* arama-girdi-yapiskan: arama/süzgeç alanı başlığın altında yapışık kalır */
+.sheet__view:is([data-view=ara],[data-view=icin],[data-view=kis]) input[type=search]{position:sticky;top:calc(60px + env(safe-area-inset-top,0px) + 2px);z-index:4;background-color:var(--panel);box-shadow:inset 0 0 0 60px color-mix(in srgb,var(--ink) 4%,transparent),0 0 0 8px var(--panel)}
+.sheet__view:is([data-view=ara],[data-view=icin],[data-view=kis]) input[type=search]:focus{box-shadow:inset 0 0 0 60px color-mix(in srgb,var(--ink) 4%,transparent),0 0 0 3px color-mix(in srgb,var(--acc) 32%,transparent),0 0 0 8px var(--panel)}
+@media (orientation:landscape) and (max-height:480px){.sheet__view:is([data-view=ara],[data-view=icin],[data-view=kis]) input[type=search]{top:calc(52px + env(safe-area-inset-top,0px) + 2px)}}
+/* kald-cd-baslik */
+.kl small>span:only-child{flex:0 1 auto;white-space:normal}
+.sheet__view[data-view=cd]>h2.kb{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* ana-yatay-iki-sutun */
+@media (orientation:landscape) and (max-height:500px){
+  .sheet__view[data-view=ana].on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--sx)}
+  .sheet__view[data-view=ana].on>.satir[data-g=ana]{grid-column:1/-1}
+  .sheet__view[data-view=ana].on>.m-duyuru{grid-column:1/-1}
+}
+/* kuran-sure-devami */
+button.bolum-sonraki{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;width:100%;min-height:52px;margin:26px 0 0;padding:0 20px;border:1.5px solid var(--kenar,color-mix(in srgb,var(--ink2) 72%,transparent));border-radius:26px;background:none;font:600 calc(var(--fs)*.92)/1.25 var(--ui);color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.bolum-sonraki::after{content:"";flex:none;width:9px;height:9px;border:solid var(--acc);border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
+button.bolum-sonraki:active{background-color:color-mix(in srgb,var(--acc) 14%,transparent);border-color:var(--acc)}
+button.bolum-sonraki:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
+button.bolum-sonraki+button.bolum-kapat{margin-top:6px}
+/* hadis-degerlendirme-hiyerarsi */
+html.m-hadis details.kayit:has(>summary+p.cum) p.cum:has(+p.mad.dk){margin:2.2em 0 .9em;padding-top:.9em;border-top:1px solid var(--kenar,color-mix(in srgb,var(--ink2) 55%,transparent));font:600 16.5px/1.3 var(--ui);color:var(--ink)}
+html.m-hadis details.kayit:has(>summary+p.cum) p.cum:has(+p.mad.dk) span{display:inline;padding:0;margin:0}
+html.m-hadis details.kayit:has(>summary+p.cum) p.mad.dv+p.cum:not(.etk-s),
+html.m-hadis details.kayit:has(>summary+p.cum) p.mad:not(:has(a))+p.cum:not(.etk-s):has(+p.cum+p.mad){font-family:var(--ui);font-size:max(15px,calc(var(--fs)*.84));line-height:1.5;color:var(--ink2);margin-bottom:.9em}
+html.m-hadis details.kayit:has(>summary+p.cum) p.mad.dv+p.cum:not(.etk-s) span,
+html.m-hadis details.kayit:has(>summary+p.cum) p.mad:not(:has(a))+p.cum:not(.etk-s):has(+p.cum+p.mad) span{display:inline;padding:0;margin:0}
+/* hadis-konu-hap-kenar */
+html.m-hadis nav.konular{scroll-padding-inline:26px}
+/* hadis-sayfalama-tek-yon */
+p.cum.sayfalar:not(:has(a.pn:not(.s))) a.pn.s,
+p.cum.sayfalar:not(:has(a.pn.s)) a.pn{flex-basis:100%}
+/* ozel-ad-tireleme */
+html:is(.m-kuran,.m-hadis):is([lang=en],[lang|=pt]) article>p.cum span{hyphenate-limit-chars:13 4 4}
+/* odak-ortuk-serit */
+main a[href],main summary,main button,main input{scroll-margin-top:calc(60px + env(safe-area-inset-top));scroll-margin-bottom:16px}
+main p.mad.sat>a:first-child{scroll-margin-top:calc(72px + env(safe-area-inset-top));scroll-margin-bottom:96px}
+/* sahneler-kaynak-kirpiliyor */
+html body a.sh .sh-kn{display:block;-webkit-line-clamp:unset;overflow:visible}
+/* yolculuk ara baslik */
+p.m-ara{margin:2.4em 0 .8em;padding-top:1em;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent);font:700 1.2em/1.25 var(--ui);color:var(--ink)}
+/* elestiri-giris-duvari */
+details.m-not{margin:.2em 0 1em}details.m-not>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font:600 14px var(--ui);color:var(--acc)}details.m-not>summary::-webkit-details-marker{display:none}details.m-not>summary::after{content:"›";margin-left:.5em;font-size:1.4em;transition:transform .2s}details.m-not[open]>summary::after{transform:rotate(90deg)}
+/* ozet-uc-satir-320 */
+@media (max-width:359px){html body details.kayit:not([open])>summary>.ozet{-webkit-line-clamp:3}}
+p.mad>span.ari{font-size:1.3em;line-height:1}
