@@ -244,7 +244,7 @@ details.kaynakd>summary::after{content:"›" / "";margin-left:auto;font-size:22p
 details.kaynakd[open]>summary::after{transform:rotate(90deg)}
 details.kaynakd>summary:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
 p.cum.rozet{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-p.cum.rozet a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;border:0;border-bottom:2px solid color-mix(in srgb,var(--ink2) 45%,transparent);border-radius:0;margin-right:14px;font-family:var(--ui);font-size:.82em;color:var(--ink);text-decoration:none}
+p.cum.rozet a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid color-mix(in srgb,var(--ink2) 50%,transparent);border-radius:22px;font-family:var(--ui);font-size:.82em;color:var(--ink);text-decoration:none}
 
 /* 8. tur (2026-12-29): Kaldığım yer listesi, ana sayfa "devam et" kartı, Dizin sayıları, çevrimdışı okuma */
 .sheet .kb{margin:.4em 0 .2em;font-size:1.3em}
@@ -783,11 +783,11 @@ html.m-kuran span[id^=a]:target+p.cum,html.m-kuran span[id^=a]:target+p.cum+p.cu
 html.m-kuran span[id^=a]{scroll-margin-top:76px}
 
 /* uo-hadis-konular — konu listesi (15 satır ≈ 660px) başlığın ÜSTÜNDE duruyordu; h1 ilk ekranın dışında (y≈754) kalıyordu. Hap kümesi + başlıktan sonra */
-nav.konular{display:flex;flex-wrap:wrap;gap:8px;margin:1.3em 0 .4em}
-nav.konular a{display:inline-flex;align-items:baseline;gap:.45em;box-sizing:border-box;min-height:44px;padding:0 14px;align-content:center;align-items:center;border:1.5px solid var(--kenar,color-mix(in srgb,var(--ink2) 72%,transparent));border-radius:22px;font:600 calc(var(--fs)*.84)/1 var(--ui);color:var(--ink);text-decoration:none}
+nav.konular{display:flex;flex-wrap:wrap;gap:6px 18px;margin:1.3em 0 .4em}
+nav.konular a{display:inline-flex;align-items:baseline;gap:.45em;box-sizing:border-box;min-height:44px;padding:0 2px;align-content:center;align-items:center;border:0;border-bottom:2px solid color-mix(in srgb,var(--ink2) 40%,transparent);border-radius:0;font:600 calc(var(--fs)*.84)/1 var(--ui);color:var(--ink);text-decoration:none}
 nav.konular a small{font:400 calc(var(--fs)*.72)/1 var(--ui);color:var(--ink2);font-variant-numeric:tabular-nums}
-nav.konular a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-nav.konular a[aria-current] small{color:inherit;opacity:.8}
+nav.konular a[aria-current]{border-bottom-color:var(--ink);font-weight:700}
+nav.konular a[aria-current] small{color:inherit}
 
 /* uo-kuran-sure-gecisi için ek CSS gerekmez: nav.cift ve .nav-gizli kuralları m.css'te var. Yalnız şu bir satır (kartların Künye ile aralığı): */
 html.m-kuran article>nav.cift{margin-bottom:34px}
@@ -1416,3 +1416,6 @@ details.kayit p.mad>.kd-yer{display:block;margin:-.35em 0 .7em;font:400 13px/1.3
 @media (forced-colors:active){
   nav.konular a[aria-current],p.cum.sayfalar a[aria-current],article>p.cum:first-child:has(>a+a+a)>a[aria-current=page]{border-width:4px;font-weight:700;text-decoration:underline;text-underline-offset:.25em;forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}
 }
+/* 2026-12-31 tarama C2: ilk-kullanım ipucu içeriğin üstüne binmesin — altta, kuyruksuz, 4,5 sn */
+.fab-ip{bottom:calc(env(safe-area-inset-bottom,0px) + 16px) !important;right:calc(env(safe-area-inset-right,0px) + 16px)}
+.fab-ip::after{display:none}
