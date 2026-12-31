@@ -1595,17 +1595,20 @@
   })();
   // Çizimi telefonda olmayan sayfalarda dürüst not
   dene(function () {
-    var NS = { tr: "Bu sayfadaki çizimler telefon görünümünde yok; burada yalnız yazısı var. Çizimler geniş ekran sürümünde açılıyor.", en: "The drawings on this page are not in the phone view; only their text is here. The drawings open in the wide-screen version.", pt: "Os desenhos desta página não estão na visualização do celular; aqui há apenas o texto. Os desenhos abrem na versão para tela grande." };
+    var NS = { tr: "Çizimler telefonda yok; burada yalnız yazısı var.", en: "The drawings are not in the phone view; only their text is here.", pt: "Os desenhos não estão na visualização do celular; aqui há apenas o texto." };
     var BT = { tr: "Geniş ekran sürümü", en: "Wide-screen version", pt: "Versão para tela grande" }, D = dil();
     var P = location.pathname.replace(/^\/(?:en|pt)\//, "/"), art = document.querySelector("article"), h1 = art && art.querySelector(":scope>h1");
     if (h1 && !H.classList.contains("m-kayitsiz") && !document.getElementById("stage") && !art.querySelector(".m-cizim-yok") &&
         /^\/(esma|menziller|yolculuk|seyahat-atlasi|tasiyicilar|semalar|cizimler|terimler|sirlar|sorular|ontoloji|hocalar|eser-agi|kuran-dokusu|elestiri-arkeolojisi|berzah-ve-otesi|vahdet-ilkeleri|kavram|sahneler|fusus\/[^/]+|futuhat\/c\d+k\d+|miskat\/h1)\/?$/.test(P)) {
-      var HR = { tr: "Bu sayfadaki harita telefon ekranında çizilmiyor; düğümlerini burada liste olarak okuyorsun.", en: "The map on this page is not drawn on a phone screen; you read its nodes here as a list.", pt: "O mapa desta página não é desenhado na tela do celular; aqui você lê seus nós como uma lista." };
+      var HR = { tr: "Harita telefonda çizilmiyor; düğümlerini burada liste olarak okuyorsun.", en: "The map is not drawn on a phone; you read its nodes here as a list.", pt: "O mapa não é desenhado no celular; aqui você lê seus nós como lista." };
       var HARITA = /^\/(esma|menziller|sirlar|ontoloji|yolculuk|seyahat-atlasi|sorular|eser-agi|kuran-dokusu|elestiri-arkeolojisi)\/?$/.test(P);
       var k = el("div", "m-cizim-yok"), b = el("button", "", BT[D]); k.setAttribute("role", "note"); b.type = "button";
       b.addEventListener("click", function () { try { sessionStorage.setItem("dost-genis", "1"); } catch (e) {} location.reload(); });
-      var ic = el("i"); ic.setAttribute("aria-hidden", "true"); k.appendChild(ic); k.appendChild(el("p", "", (HARITA ? HR : NS)[D])); if (!HARITA) k.appendChild(b);
-      h1.parentNode.insertBefore(k, h1.nextSibling);
+      var KP = { tr: "Notu kapat", en: "Dismiss note", pt: "Fechar nota" }, kx = el("button", "kapat", "×"), kk = "dost-m-cizimyok-kapali";
+      kx.type = "button"; kx.setAttribute("aria-label", KP[D]);
+      kx.addEventListener("click", function () { k.remove(); ls(kk, "1"); });   // 2026-12-31 tarama C3: kapatılınca hatırlanır
+      k.appendChild(el("p", "", (HARITA ? HR : NS)[D])); k.appendChild(kx); if (!HARITA) k.appendChild(b);
+      if (!ls(kk)) h1.parentNode.insertBefore(k, h1.nextSibling);
     }
   });
   // Şemalar: açılınca kendi özetini tekrar eden kayıtlar açılmaz
@@ -1931,7 +1934,7 @@
         var fz = Date.now();
         function fs2() { if (Date.now() - fz > 1200) { removeEventListener("scroll", fs2); fk(); } }
         addEventListener("scroll", fs2, { passive: true });
-        setTimeout(fk, 7000);
+        setTimeout(fk, 4500);
       }, 1500);
     }
   });
