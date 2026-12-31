@@ -346,6 +346,8 @@ function cevrimdisiSayfa(req) {
     adimlar.push(() => onbellekte(req, CACHE_VERSION));
     adimlar.push(() => onbellekte(req, GEZILEN));
     adimlar.push(() => onbellekte(req, ICERIK_CACHE));
+    const dilOn = /^\/(en|pt)\//.exec(url.pathname);
+    if (uygulama && dilOn) { adimlar.push(() => onbellekte("./" + dilOn[1] + "/", ICERIK_CACHE)); adimlar.push(() => onbellekte("./" + dilOn[1] + "/", GEZILEN)); }
     if (uygulama) {
       adimlar.push(() => onbellekte("./index.html", CACHE_VERSION));
       adimlar.push(() => onbellekte("./index.html", ICERIK_CACHE));

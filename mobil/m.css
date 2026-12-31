@@ -1333,3 +1333,70 @@ details.m-not{margin:.2em 0 1em}details.m-not>summary{display:flex;align-items:c
 /* ozet-uc-satir-320 */
 @media (max-width:359px){html body details.kayit:not([open])>summary>.ozet{-webkit-line-clamp:3}}
 p.mad>span.ari{font-size:1.3em;line-height:1}
+
+/* ---- 21. tur (tarama 15) ---- */
+/* fab-ipucu-kuyruk */
+.fab-ip{overflow:visible}
+.fab-ip::after{content:"";position:absolute;right:-6px;bottom:15px;width:10px;height:10px;background:var(--bg);border:solid var(--kenar,var(--ink2));border-width:1px 1px 0 0;transform:rotate(45deg)}
+/* fut-satir-ayrac */
+details.kayit>p.mad[data-no]{padding-block:.2em;border-bottom:1px solid var(--ayrac)}
+details.kayit>p.mad[data-no]:last-of-type{border-bottom:0}
+details.kayit>p.mad[data-no]>a:first-child{line-height:1.36}
+/* kuran-cuz-akordeon */
+html.m-kuran details.kayit>p.mad:has(>a[href*="/#a"]){margin-top:0}
+html.m-kuran details.kayit>summary+p.mad{margin-top:.2em}
+/* dizin-say-etiketleri */
+details.kayit>summary:has(>small.dk):has(>.say){grid-template-columns:minmax(0,1fr) auto auto}
+details.kayit>summary:has(>small.dk)>.say{grid-column:2;grid-row:1/span 2;align-self:center}
+details.kayit>summary:has(>small.dk):has(>.say)::after{grid-column:3;grid-row:1/span 2}
+/* dizin-dil-satiri */
+article>h2+p.cum:has(>a[href*="/dizin/"]):not(.rozet){margin:.15em 0 .9em;font:400 14px/1.5 var(--ui);color:var(--ink2);text-wrap:balance}
+/* sozluk-harf-sirasi */
+nav.harfler{display:flex;flex-wrap:wrap;gap:4px;margin:.2em 0 .6em}
+nav.harfler a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:42px;min-height:44px;padding:0 8px;border:1.5px solid color-mix(in srgb,var(--ink2) 45%,transparent);border-radius:22px;font:600 15px var(--ui);color:var(--ink);text-decoration:none}
+nav.harfler a:active{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+p.mad.harf{margin:1.4em 0 .1em!important;padding:0;font:700 13px/1.2 var(--ui);letter-spacing:.14em;color:var(--acc)}
+/* akademik-doi-hiza */
+p.mad.kn a{margin-left:0}
+p.mad.kn .m{margin-right:.6em}
+/* hareketler-ayrica-cift-etiket */
+article>h2:has(+p.mad>strong.et:first-child),article>section>h2:has(+p.mad>strong.et:first-child){margin-top:2.8em;padding-top:1.1em;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent);margin-bottom:1.1em;color:var(--ink2)}
+/* kaynakca-okuma-satiri */
+p.mad>.ok{display:block;margin-top:.35em;font:400 14px/1.4 var(--ui);color:var(--ink2)}
+p.mad>.ok b{font-weight:600;color:var(--ink)}
+p.mad>.ok a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+p.cum.ok-not{font:400 15px/1.45 var(--ui);color:var(--ink2)}
+
+/* tarama 15: f2-satirdan-kavram.css */
+/* satirdan-kavram-sayfasi — yeni sınıf (m-kv); m.css'te p.m-kv / details.kayit>p.m-kv kuralı yok. details.kayit>p.mad:not(:has(a)) kuralları (satır 597-598) bu p'ye değmez: sınıfı "mad" değil. */
+details.kayit>p.m-kv{margin:1.2em 0 0}
+details.kayit>p.m-kv>a{display:inline-flex;align-items:center;gap:.5em;min-height:44px;font:600 14px/1.3 var(--ui);letter-spacing:.03em;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--acc)}
+details.kayit>p.m-kv>a::after{content:"›";color:var(--acc);font-size:1.35em;line-height:1}
+details.kayit>p.m-kv>a:active{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+
+/* tarama 15: f5-ayet-duvari.css */
+/* ayet-duvari — .ref-devam / .ref-ac yeni; button.bolum-sonraki (m.css 1305-1309) yeniden kullanılıyor, çakışma yok.
+   Çakışan mevcut kurallar: m.css 649/1016 (p.cum.ref>span: line-height 1.8/1.95) ve 1018 (p.cum.ref>span a: padding .05em .22em → dokunma alanı 24×30).
+   Aşağıdaki satırlar m.css'in SONUNA konur (aynı özgüllük, sonraki kazanır). */
+span.ref-devam[hidden]{display:none}
+button.ref-ac{margin:16px 0 26px}
+button.ref-ac[aria-expanded=true]::after{transform:rotate(-45deg)}
+p.cum.ref>span{line-height:2.3}
+p.cum.ref>span a{padding:.3em .26em;margin:0 -.1em}
+/* taşınan başvurular p.cum.ref>span>span.ay seçicisinin (m.css 1017) dışına düşer; aynı kuralı onlara da ver */
+p.cum.ref span.ref-devam>span.ay{display:inline;margin:0;padding:0;white-space:nowrap}
+
+/* tarama 15: f7-nav-etiket.css */
+/* m.css'te p.m-nav-et yok; görünüm p.mad.yer .yl (635) ile aynı küçük-büyük harf etiketi. */
+p.m-nav-et{margin:1.6em 0 .2em;font:600 12.5px/1.3 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+
+/* tarama 15: f8-ozet-parcasi.css */
+/* ozet-parcasi-buyuk-harf — küçük harfle başlayan tanım parçası, kapalı satırda ve açık ön satırda büyük harfle görünür.
+   m.css'teki details.kayit>summary>.ozet (408, 691, 692) kurallarına ek; çakışma yok (::first-letter yeni). */
+details.kayit>summary>.ozet::first-letter,details.kayit>summary+p.mad::first-letter{text-transform:uppercase}
+p.mad.sat>.ac::first-letter{text-transform:uppercase}
+
+/* tarama 15: cls-yazi-yedek — yazı tipi gelmeden önceki satır sarımı gelince değişmesin */
+@font-face{font-family:"Source Sans 3 Fb";src:local("Arial"),local("ArialMT"),local("Helvetica");font-weight:400;size-adjust:92%}
+@font-face{font-family:"Source Sans 3 Fb";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold");font-weight:600 700;size-adjust:91.5%}
+html{--ui:"Source Sans 3","Source Sans 3 Fb",system-ui,sans-serif}
