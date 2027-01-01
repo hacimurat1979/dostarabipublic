@@ -1453,13 +1453,14 @@
       b.addEventListener("click", function () { ls("dost-lang", x[0]); if (dil() === x[0]) bit(); else location.href = ONEK[x[0]] || "./"; }); dl.appendChild(b);
     });
     o.appendChild(dl);
+    var gir = el("button", "acilis__gir", { tr: "Gir", en: "Enter", pt: "Entrar" }[dil()]); gir.type = "button"; o.appendChild(gir);   // tarama 5 / C-001: girişin nasıl yapıldığı görünür olsun (halkaya dokunmak da çalışmayı sürdürür)
     // Kendiliğinden kapanmaz: yalnız halkaya dokunmak, bir dil seçmek (ya da Enter/Boşluk/Esc) kapatır.
     function bit() { if (!o.parentNode) return; var oda = o.contains(document.activeElement); var fr = fab.getBoundingClientRect(); o.style.setProperty("--fx", Math.round(fr.left + fr.width / 2) + "px"); o.style.setProperty("--fy", Math.round(fr.top + fr.height / 2) + "px"); o.classList.add("bitti"); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); H.classList.remove("kilit"); arka(false); if (oda) fab.focus({ preventScroll: true }); tema(H.getAttribute("data-tema") === "koyu" ? "dark" : "light"); }, 360); }
     o.addEventListener("click", function (e) { if (!e.target.closest(".acilis__diller")) bit(); });
     sahne.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bit(); } });
     addEventListener("keydown", function (e) { if (e.key === "Escape") bit(); });
     H.classList.add("kilit"); o.setAttribute("aria-modal", "true"); arka(true); document.body.appendChild(o);
-    o.addEventListener("keydown", function (e) { if (e.key !== "Tab") return; var f = [sahne].concat([].slice.call(dl.querySelectorAll("button"))), i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && (i === f.length - 1 || i < 0)) { e.preventDefault(); f[0].focus(); } });
+    o.addEventListener("keydown", function (e) { if (e.key !== "Tab") return; var f = [sahne, gir].concat([].slice.call(dl.querySelectorAll("button"))), i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && (i === f.length - 1 || i < 0)) { e.preventDefault(); f[0].focus(); } });
     sahne.focus({ preventScroll: true });
     var tcm = document.querySelector('meta[name="theme-color"]'); if (tcm) tcm.content = "#06070a";   // açılış koyu: tarayıcı çubuğu da
   }
@@ -2079,5 +2080,21 @@ dene(function () {
     oncekiFut = /Fütûhât-ı\s*$/.test(t); if (oncekiFut) t = t.replace(/Fütûhât-ı(\s*)$/, "al-Futuhat$1");
     K.forEach(function (r) { t = t.replace(r[0], r[1]); }); if (t !== n.nodeValue) n.nodeValue = t; });
 });
+  /* tarama 5 / C-023: uzun Fütûhât kısımlarının başında açılır içindekiler (Dost menüsündeki "İçindekiler" ile aynı h2 listesi; menüyü açmadan erişilsin diye satır içi) */
+  try {
+    var ia = document.querySelector("article");
+    var ih = ia ? [].filter.call(ia.querySelectorAll("h2"), function (h) { return h.textContent.trim() && !h.closest(".kaynak"); }) : [];
+    if (ia && /\/futuhat\/[^/]+\/?$/.test(location.pathname) && ih.length >= 4 && document.documentElement.scrollHeight > 6000) {
+      var IT = { tr: ["İçindekiler", "bölüm"], en: ["Contents", "sections"], pt: ["Sumário", "seções"] }[dil()];
+      var idt = el("details", "ic-ind"); idt.appendChild(el("summary", "", IT[0] + " · " + ih.length + " " + IT[1]));
+      var iol = el("ol");
+      ih.forEach(function (h) {
+        var li = el("li"), a = el("a", "", h.textContent.trim()); a.href = "#";
+        a.addEventListener("click", function (e) { e.preventDefault(); idt.open = false; h.setAttribute("tabindex", "-1"); h.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" }); h.focus({ preventScroll: true }); });
+        li.appendChild(a); iol.appendChild(li);
+      });
+      idt.appendChild(iol); var ik = ih[0].closest("section"); if (ik && ik.parentNode === ia) ia.insertBefore(idt, ik); else ia.insertBefore(idt, ia.firstChild);   // başlığın ve girişin altında, ilk bölümün önünde
+    }
+  } catch (e) {}
   acilis(); H.classList.remove("m-ilk");
 })();
