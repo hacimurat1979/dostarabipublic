@@ -1,4 +1,4 @@
-# Dost Arabi (dostarabi.com) — canlı ayna repo
+# Dost Arabî (dostarabi.com) — canlı ayna repo
 
 Bu repo, dostarabi.com'u besleyen canlı aynadır. Buradaki dosyalar başka bir çalışma alanında (kaynak çalışma alanı) üretilir ve buraya kopyalanır;
 burada elle yapılan değişiklik bir sonraki kopyalamada kaybolur. İçerik ya da kod değişikliği isteniyorsa kullanıcıya bunun kaynak çalışma alanında
